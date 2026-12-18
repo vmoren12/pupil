@@ -1,0 +1,308 @@
+/* ---------- Informe: opcions i full A4 ---------- */
+
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.report-options {
+  display: grid;
+  align-content: start;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.report-options .button {
+  justify-self: start;
+}
+
+.report-options > .hint {
+  display: flex;
+  gap: var(--s2);
+}
+
+.paper {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.paper strong {
+  overflow-wrap: anywhere;
+}
+
+.paper p {
+  max-width: none;
+  margin: 0;
+  font-size: inherit;
+}
+
+.paper p + p {
+  margin-top: 0.375rem;
+}
+
+.paper > section {
+  margin-top: 1.75rem;
+}
+
+.paper h2 {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 1.0625rem;
+}
+
+.paper .paper-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.paper .paper-case {
+  margin-top: 0.25rem;
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.paper .paper-small {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+.paper .paper-notice {
+  margin-top: 0.875rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@container page (max-width: 20rem) {
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.facts dt {
+  color: var(--ink-2);
+}
+
+.paper-codes {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.paper-codes li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.paper-codes .code-tile {
+  width: 100%;
+  min-width: 0;
+}
+
+.paper-sessions {
+  overflow-x: auto;
+}
+
+.paper-sessions td:first-child {
+  white-space: nowrap;
+}
+
+.paper-list {
+  display: grid;
+  gap: 0.375rem;
+  padding-left: 1.125rem;
+  list-style: disc;
+}
+
+.paper table {
+  font-size: 0.75rem;
+}
+
+.paper th,
+.paper td {
+  padding: 0.25rem 0.5rem;
+}
+
+.paper tr > :first-child {
+  min-width: 0;
+  padding-left: 0;
+}
+
+.paper thead th {
+  white-space: normal;
+}
+
+.paper-hypothesis + .paper-hypothesis {
+  margin-top: 0.75rem;
+}
+
+.report-figure {
+  position: relative;
+}
+
+.report-figure + .report-figure {
+  margin-top: 1.5rem;
+}
+
+.paper .figure {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.paper .figure-head h3 {
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.paper .figure .table-scroll {
+  margin-inline: 0;
+}
+
+.report-figure-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@container page (min-width: 56rem) {
+  .report {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .paper {
+    max-width: 210mm;
+    padding: 16mm;
+    box-shadow: var(--float);
+  }
+
+  .report-figure-tools {
+    position: absolute;
+    top: -0.25rem;
+    right: -14mm;
+    z-index: 1;
+    flex-direction: column;
+  }
+
+  .report-options textarea {
+    min-height: 7rem;
+  }
+}
+
+/* ---------- Impressió ---------- */
+
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+}
+
+/* Mida real del full: els gràfics es dibuixen a l'amplada que tindran impresos. */
+[data-printing] .report {
+  display: block;
+}
+
+[data-printing] .paper {
+  width: 178mm;
+  max-width: none;
+  padding: 0;
+}
+
+@media print {
+  :root,
+  body {
+    background: #fff;
+  }
+
+  .nav,
+  .topbar,
+  .skip,
+  .toasts,
+  .banner,
+  .back,
+  .page-header,
+  .report-options,
+  .screen-only {
+    display: none !important;
+  }
+
+  .shell,
+  .report {
+    display: block;
+  }
+
+  .shell > main {
+    padding: 0;
+  }
+
+  .page {
+    container: none;
+    max-width: none;
+  }
+
+  .paper {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .paper h2,
+  .paper h3 {
+    break-after: avoid;
+  }
+
+  .paper p,
+  .paper li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .report-figure > .figure > :not(.table-scroll),
+  .paper-codes li,
+  .paper-hypothesis,
+  .paper tr {
+    break-inside: avoid;
+  }
+
+  .report-figure:not(:has(.table-scroll)) {
+    break-inside: avoid;
+  }
+
+  .paper .table-scroll {
+    overflow: visible;
+  }
+
+  .paper .figure .data-table tr > :first-child {
+    position: static;
+  }
+}

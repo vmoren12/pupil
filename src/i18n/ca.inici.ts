@@ -1,0 +1,67 @@
+/** Benvinguda, contrasenya d'accés i ajuda. */
+export const start = {
+  'onboarding.step': '{n} de {total}',
+  'onboarding.skip': 'Ometre',
+  'onboarding.next': 'Continuar',
+  'onboarding.back': 'Tornar',
+  'onboarding.what': 'Observar amb mètode',
+  'onboarding.what.text':
+    'Defineixes les conductes que vols observar, les registres amb un toc mentre passen i PUPIL en fa el resum, les figures i l’informe.',
+  'onboarding.where': 'Les dades no surten d’aquest dispositiu',
+  'onboarding.where.text': 'No hi ha comptes ni cap servidor. Per això:',
+  'onboarding.where.device':
+    'Si comparteixes el dispositiu, posa una contrasenya des de Configuració.',
+  'onboarding.where.codes': 'Escriu codis, com ara A01, i no noms d’alumnes.',
+  'onboarding.where.backup':
+    'Fes una còpia de seguretat de tant en tant: si perds el dispositiu, no hi ha cap altra manera de recuperar les dades.',
+  'onboarding.start': 'Per on vols començar?',
+  'onboarding.start.text': 'La resta ho tindràs a mà quan vulguis.',
+  'onboarding.start.template': 'Triar una plantilla',
+  'onboarding.start.template.text': 'Conductes ja definides, que pots adaptar.',
+  'onboarding.start.blank': 'Crear un protocol en blanc',
+  'onboarding.start.blank.text': 'Amb les teves conductes i el mètode que triïs.',
+  'onboarding.start.example': 'Veure dades d’exemple',
+  'onboarding.start.example.text': 'Dos casos inventats, amb sessions, figures i informe.',
+
+  'lock.section': 'Contrasenya d’accés',
+  'lock.off':
+    'Ara mateix, qui pugui obrir aquest navegador pot veure les dades. Amb una contrasenya, PUPIL la demana en obrir-se i xifra el que hi ha desat.',
+  'lock.on': 'Les dades d’aquest dispositiu estan xifrades i cal la contrasenya per obrir-les.',
+  'lock.enable': 'Posar una contrasenya',
+  'lock.enable.done': 'Les dades d’aquest dispositiu ja estan xifrades',
+  'lock.change': 'Canviar la contrasenya',
+  'lock.change.done': 'S’ha canviat la contrasenya',
+  'lock.disable': 'Treure la contrasenya',
+  'lock.disable.text': 'Les dades tornaran a quedar sense xifrar en aquest dispositiu.',
+  'lock.disable.done': 'S’ha tret la contrasenya',
+  'lock.current': 'Contrasenya actual',
+  'lock.new': 'Contrasenya nova',
+  'lock.new.hint':
+    'Com a mínim, {n} caràcters. Una frase de quatre o cinc paraules protegeix molt més que un número.',
+  'lock.again': 'Repetir la contrasenya nova',
+  'lock.warning':
+    'Si l’oblides, ningú no la pot recuperar i caldrà esborrar les dades. Fes abans una còpia de seguretat i guarda-la en un lloc segur.',
+  'lock.short': 'Hi calen {n} caràcters o més.',
+  'lock.different': 'Les dues contrasenyes no coincideixen.',
+  'lock.working': 'Un moment',
+  'lock.after': 'Blocar si no es fa servir durant',
+  'lock.minutes': '{n} min',
+  'lock.never': 'Mai',
+  'lock.now': 'Blocar ara',
+  'lock.title': 'PUPIL està blocada',
+  'lock.password': 'Contrasenya',
+  'lock.open': 'Desblocar',
+  'lock.opening': 'S’està obrint',
+  'lock.wrong': 'La contrasenya no és correcta.',
+  'lock.forgot': 'He oblidat la contrasenya',
+  'lock.forgot.text':
+    'Sense la contrasenya, les dades no es poden llegir de cap manera. Pots esborrar-ho tot i, si tens una còpia de seguretat, recuperar-la després.',
+  'lock.where': 'Les dades són només en aquest dispositiu, xifrades.',
+
+  'help.title': 'Ajuda',
+  'help.guide': 'Guia d’ús',
+  'help.guide.text': 'De preparar l’observació a imprimir l’informe.',
+  'help.method': 'Mètode i fórmules',
+  'help.method.text': 'Com es calcula cada resultat i com s’ha d’interpretar.',
+  'help.contents': 'Contingut',
+} as const;

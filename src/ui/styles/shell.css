@@ -1,0 +1,314 @@
+/* Mòbil: barra superior i navegació inferior. 768 px: columna estreta. 1200 px: columna amb text. */
+.shell {
+  --nav-height: 3.75rem;
+  /* El que tapa la navegació a baix de tot. */
+  --nav-space: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+}
+
+.skip {
+  position: fixed;
+  top: var(--s2);
+  left: var(--s2);
+  z-index: 30;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.shell > main {
+  padding: var(--s3) var(--s3) calc(var(--nav-height) + var(--s5) + env(safe-area-inset-bottom));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3) 0;
+}
+
+.topbar .brand {
+  margin-right: auto;
+}
+
+.topbar .icon-button {
+  text-decoration: none;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.nav > .brand,
+.nav-foot,
+.nav-credits,
+.nav-settings,
+/* Al mòbil només hi caben cinc destins: les sessions són a l’inici i a cada cas. */
+.nav-sessions {
+  display: none;
+}
+
+.nav ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--nav-height);
+  color: var(--ink-2);
+  /* Cinc etiquetes han de cabre en 360 px amb qualsevol mida de text. */
+  font-size: min(var(--text-xs), 3vw);
+  text-align: center;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav a:focus-visible {
+  border-radius: var(--radius);
+  outline-offset: -3px;
+}
+
+/* Observar és l'acció principal: ocupa el centre de la barra, a l'abast del polze. */
+.nav-observe {
+  order: 1;
+}
+
+.nav li:nth-child(n + 4) {
+  order: 2;
+}
+
+.nav-observe .icon {
+  box-sizing: content-box;
+  width: min(1.5rem, 8vw);
+  height: 1.5rem;
+  padding: 0.25rem min(0.875rem, 3.5vw);
+  border-radius: 0;
+  background: var(--accent);
+  fill: var(--on-accent);
+}
+
+.toasts {
+  position: fixed;
+  inset: auto var(--s3) calc(var(--nav-height) + var(--s3) + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fullscreen .toasts {
+  bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    --nav-space: 0px;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .shell > main {
+    padding: var(--s4) var(--s4) var(--s5);
+  }
+
+  .topbar {
+    display: none;
+  }
+
+  .nav {
+    position: sticky;
+    inset: 0 auto auto;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    height: 100dvh;
+    padding: var(--s3) var(--s2);
+    overflow-y: auto;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .nav > .brand {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav > .brand span {
+    display: none;
+  }
+
+  .nav ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .nav li:nth-child(n + 4) {
+    order: 0;
+  }
+
+  .nav-observe {
+    order: 0;
+    margin-bottom: var(--s2);
+  }
+
+  .nav-settings,
+  .nav-sessions,
+  .nav-foot {
+    display: block;
+  }
+
+  .nav-foot {
+    margin: auto auto 0;
+  }
+
+  /* A la columna estreta, només el nom i la versió; la resta, quan hi ha lloc per al text. */
+  .nav-credits {
+    display: grid;
+    gap: 0.125rem;
+    padding: var(--s3) var(--s1) 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .nav-credits-wide {
+    display: none;
+  }
+
+  .nav a {
+    min-height: 3.5rem;
+    border-radius: 0;
+    font-size: var(--text-xs);
+  }
+
+  .nav a:hover {
+    background: var(--canvas);
+  }
+
+  .nav a[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .toasts {
+    inset: auto var(--s4) var(--s4) 7.5rem;
+  }
+
+  .fullscreen .toasts {
+    inset: auto var(--s3) 6rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .shell {
+    grid-template-columns: min(14rem, 24vw) minmax(0, 1fr);
+  }
+
+  .shell > main {
+    padding: 2rem var(--s5) var(--s5);
+  }
+
+  .nav {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .nav > .brand {
+    justify-content: flex-start;
+    padding: 0 0.5rem;
+  }
+
+  .nav > .brand span {
+    display: inline;
+  }
+
+  .nav a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    padding: 0 0.625rem;
+    border-radius: var(--radius);
+    font-size: var(--text-s);
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .nav .nav-observe a,
+  .nav .nav-observe a:hover {
+    min-height: 2.5rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .nav .nav-observe a:hover {
+    background: var(--accent-hover);
+  }
+
+  .nav-observe .icon {
+    width: var(--icon);
+    height: var(--icon);
+    padding: 0;
+    background: none;
+    fill: currentColor;
+  }
+
+  .nav-foot {
+    margin-left: 0;
+  }
+
+  .nav-credits {
+    padding-inline: 0.625rem;
+    text-align: start;
+  }
+
+  .nav-credits-author {
+    margin-bottom: 0.125rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .nav-credits-wide {
+    display: block;
+  }
+
+  .toasts {
+    left: min(15rem, 26vw);
+  }
+}

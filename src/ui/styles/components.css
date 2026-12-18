@@ -1,0 +1,1525 @@
+/* ---------- Pàgina ---------- */
+
+/* Les columnes depenen de l’espai real en rem: amb el text al 200% se’n fan menys. */
+.page {
+  container: page / inline-size;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2rem;
+  margin: -0.5rem 0 var(--s1) -0.25rem;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.page-header > div:first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin-top: var(--s2);
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.5rem;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.meta .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.meta a {
+  color: inherit;
+}
+
+.lead {
+  margin-bottom: var(--s3);
+  color: var(--ink-2);
+}
+
+/* Cada apartat és un full blanc sobre el fons. */
+.section,
+.panel {
+  margin-bottom: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.panel {
+  padding: 1.25rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  min-height: 3.25rem;
+  padding: var(--s2) var(--s2) var(--s2) 1.25rem;
+}
+
+.section-header > .actions {
+  min-width: 0;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.section-header h2 .icon {
+  color: var(--accent);
+}
+
+.section-header > .actions > a:not(.button) {
+  padding: var(--s1) 0.75rem;
+  font-size: var(--text-s);
+}
+
+.section-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  justify-items: start;
+  padding: var(--s1) 1.25rem 1.25rem;
+}
+
+.section-body > :is(ul, ol, div, form, .etogram-scroll) {
+  width: 100%;
+  min-width: 0;
+}
+
+.section-flush > .section-body {
+  display: block;
+  padding: 0;
+}
+
+.empty {
+  display: grid;
+  gap: var(--s2);
+  justify-items: center;
+  margin-bottom: var(--s3);
+  padding: var(--s5) var(--s4);
+  border: 1px dashed var(--line-button);
+  border-radius: var(--radius-l);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 48ch;
+  color: var(--ink-2);
+}
+
+.empty .button {
+  margin-top: var(--s2);
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s2);
+  max-width: none;
+  margin-bottom: var(--s3);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: var(--text-s);
+}
+
+.note > span {
+  flex: 1 1 10rem;
+}
+
+.note .icon {
+  color: var(--accent-ink);
+}
+
+.note a {
+  color: var(--accent-ink);
+}
+
+.loading {
+  color: var(--ink-2);
+  /* No fa pampallugues quan la càrrega és immediata. */
+  animation: appear 0s 300ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.error-screen,
+.interrupted {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  max-width: 36rem;
+  margin: 12vh auto;
+  padding: var(--s4);
+}
+
+/* ---------- Llistes ---------- */
+
+.list > li,
+.codes > li,
+.definitions > li {
+  border-top: 1px solid var(--line);
+}
+
+.panel-list {
+  overflow: hidden;
+  margin-top: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.panel-list > li:first-child {
+  border-top: 0;
+}
+
+.section-flush > .section-body > .list:last-child > li:last-child > .list-row {
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+}
+
+.list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--speed);
+}
+
+.list-row > .icon {
+  color: var(--ink-2);
+}
+
+a.list-row:hover {
+  background: var(--canvas);
+}
+
+a.list-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.list-text {
+  overflow-wrap: anywhere;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.list-title {
+  overflow-wrap: anywhere;
+  display: block;
+  font-weight: 500;
+}
+
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.list-counts {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: var(--s3);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.list-time {
+  min-width: 3.25rem;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-align: end;
+}
+
+.session-row .etogram {
+  flex: 0 1 18rem;
+  min-width: 8rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0.125rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.tag .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tag-live::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Inici ---------- */
+
+.welcome {
+  display: grid;
+  gap: var(--s4);
+  margin-bottom: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.welcome-text {
+  display: grid;
+  gap: var(--s3);
+  align-content: center;
+  justify-items: start;
+}
+
+.welcome-text h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.welcome-text p {
+  color: var(--ink-2);
+}
+
+.welcome-sample {
+  align-self: center;
+  min-width: 0;
+}
+
+.welcome-sample figcaption {
+  margin-top: var(--s2);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2px;
+  padding: 0 var(--s2) var(--s2);
+}
+
+.starts li {
+  min-width: 0;
+}
+
+.starts a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--speed);
+}
+
+.starts a:hover {
+  background: var(--canvas);
+}
+
+.starts a > .icon {
+  color: var(--ink-2);
+}
+
+.starts a:hover > .icon {
+  color: var(--accent);
+}
+
+.start-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------- Codis: els únics colors vius de la interfície ---------- */
+
+.code-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 40%);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* Com a l'etograma: un estat és una barra llarga; un codi puntual, una marca curta. */
+.code-tile-state {
+  min-width: 3.5rem;
+}
+
+.code-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.list-row > .code-strip {
+  flex: 1 1 16rem;
+  justify-content: flex-end;
+}
+
+.code-cell {
+  display: flex;
+  min-width: 11rem;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.code-cell .code-tile {
+  width: 3.5rem;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding-right: var(--s2);
+}
+
+.code-header {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.875rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.code-header:hover,
+.codes > li[data-open='true'] .code-row {
+  background: var(--canvas);
+}
+
+.code-header:focus-visible {
+  outline-offset: -2px;
+}
+
+.code-header > .icon {
+  color: var(--ink-2);
+  transition: rotate var(--speed);
+}
+
+.code-header[aria-expanded='true'] > .icon {
+  rotate: 180deg;
+}
+
+.code-header .code-tile {
+  width: 3.5rem;
+}
+
+.code-name {
+  flex: 1 1 9rem;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.code-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.code-meta .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.code-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: var(--s3) 1.25rem var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.code-main,
+.code-descriptions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.swatches label {
+  position: relative;
+}
+
+.swatches span {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--surface);
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--line-button);
+}
+
+.swatches input:checked + span {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.inline-form .field {
+  flex: 1 1 18rem;
+  max-width: 34rem;
+}
+
+.section-flush .inline-form {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.definitions > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--s1) 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.definitions > li > .code-meta {
+  grid-column: 2;
+}
+
+.definitions > li > div {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.definitions .code-tile {
+  width: 100%;
+  min-width: 0;
+}
+
+.definitions summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2rem;
+  color: var(--accent);
+  font-size: var(--text-s);
+  list-style: none;
+}
+
+.definitions summary::-webkit-details-marker {
+  display: none;
+}
+
+.definitions details[open] .icon {
+  rotate: 180deg;
+}
+
+.definitions dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem var(--s4);
+  font-size: var(--text-s);
+}
+
+.definitions dt {
+  font-weight: 600;
+}
+
+/* ---------- Revisió del protocol ---------- */
+
+.review {
+  display: grid;
+  gap: var(--s3);
+  align-self: start;
+  margin-bottom: var(--s3);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  font-size: var(--text-s);
+}
+
+.review h3,
+.review-ready {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-s);
+}
+
+.review li {
+  margin-top: var(--s2);
+}
+
+.review .link {
+  min-height: 1.5rem;
+  color: var(--ink);
+}
+
+.issues-error h3 {
+  color: var(--danger);
+}
+
+.issues-warning h3 {
+  color: var(--warn);
+}
+
+.review-ready .icon {
+  color: var(--accent);
+}
+
+/* ---------- Subjectes, fases i llistes editables ---------- */
+
+.edit-list {
+  display: grid;
+  gap: var(--s3);
+}
+
+.edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s2);
+}
+
+.edit-row + .edit-row {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.edit-row > .icon-button,
+.comments > li > .icon-button {
+  margin-top: 1.5rem;
+}
+
+.edit-fields {
+  display: grid;
+  /* 9,5rem és el mínim perquè una data no surti tallada. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.abc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--s2) var(--s4);
+}
+
+.abc-list-fn {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.abc-list > li,
+.comments > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+}
+
+.comments {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.timeline {
+  position: relative;
+  height: 3.25rem;
+}
+
+.timeline li {
+  position: absolute;
+  inset-block: 0;
+  overflow: hidden;
+  padding: var(--s1) var(--s2);
+  border-left: 2px solid var(--ink-2);
+  background: var(--fill);
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline li[data-kind='b'] {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.timeline-name {
+  margin-left: var(--s2);
+}
+
+.timeline-range {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.storage {
+  display: grid;
+  gap: var(--s2);
+  justify-items: start;
+  padding: 0 1.25rem 0.75rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Preparació ---------- */
+
+.prepare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0 var(--s3);
+}
+
+.prepare > * {
+  min-width: 0;
+}
+
+.protocol-peek {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.protocol-peek p {
+  display: flex;
+  gap: var(--s2);
+  font-size: var(--text-s);
+}
+
+.prepare-start {
+  position: sticky;
+  bottom: var(--nav-space);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding: 0.75rem 0;
+  background: var(--canvas);
+}
+
+.prepare-start .button {
+  min-height: 2.75rem;
+  padding-inline: 1rem 1.5rem;
+  font-size: var(--text-m);
+}
+
+/* ---------- Taules ---------- */
+
+/* La posició relativa reté els textos ocults de dins: si no, eixamplarien la pàgina. */
+.table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 1.25rem;
+}
+
+thead th {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+.number-cell {
+  text-align: end;
+}
+
+.details-cell {
+  min-width: 12rem;
+  max-width: 24rem;
+  color: var(--ink-2);
+}
+
+tr[data-selected='true'] {
+  background: var(--accent-soft);
+}
+
+/* ---------- Importació ---------- */
+
+.drop {
+  display: grid;
+  gap: var(--s2);
+  justify-items: center;
+  margin-bottom: var(--s3);
+  padding: var(--s5) var(--s3);
+  border: 1px dashed var(--line-control);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.drop[data-over='true'] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.problems li {
+  display: grid;
+  gap: 0 var(--s3);
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-s);
+}
+
+.mapping {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s3);
+  width: 100%;
+}
+
+@container page (min-width: 40rem) {
+  .problems li {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+/* ---------- Revisió d'una sessió ---------- */
+
+.filter {
+  margin-bottom: var(--s3);
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  width: 100%;
+}
+
+.page > .editor {
+  margin-bottom: var(--s3);
+  padding: 0.75rem 1.25rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.event-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.panel-head > .icon-button,
+.panel-head > .button {
+  margin-left: auto;
+}
+
+.panel-head > .button + .icon-button {
+  margin-left: 0;
+}
+
+.history {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--text-s);
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
+/* ---------- Etograma ---------- */
+
+.etogram {
+  --label: min(11rem, 45%);
+  display: grid;
+  gap: 0.375rem;
+}
+
+.etogram-row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  align-items: center;
+}
+
+.etogram-label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  overflow: hidden;
+  padding-right: 0.75rem;
+  background: var(--surface);
+  font-size: var(--text-s);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.etogram-track {
+  position: relative;
+  height: 1.5rem;
+  border-radius: 5px;
+  background: var(--canvas);
+}
+
+.mark {
+  position: absolute;
+  bottom: 0;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 35%);
+}
+
+.mark-point {
+  width: 5px;
+  margin-left: -2px;
+  border-radius: 3px;
+}
+
+/* Zona de toc més gran que la marca. */
+.mark-point[data-editable]::after {
+  content: '';
+  position: absolute;
+  inset: 0 -8px;
+}
+
+.mark[data-editable] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.mark[data-selected='true'] {
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.etogram-axis {
+  container-type: inline-size;
+  position: relative;
+  height: 1.25rem;
+  margin-left: var(--label);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.etogram-axis span {
+  position: absolute;
+  translate: -50%;
+}
+
+.etogram-axis span:first-child {
+  translate: 0;
+}
+
+.etogram-axis span:last-child:not(:first-child) {
+  translate: -100%;
+}
+
+@container (max-width: 26rem) {
+  .etogram-axis[data-dense] span:nth-child(even) {
+    display: none;
+  }
+}
+
+@container (max-width: 13rem) {
+  .etogram-axis[data-dense] span:nth-child(4n + 3) {
+    display: none;
+  }
+}
+
+.etogram-scroll {
+  overflow-x: auto;
+}
+
+.etogram-mini {
+  gap: 2px;
+}
+
+.etogram-mini .etogram-row {
+  display: block;
+}
+
+.etogram-mini .etogram-track {
+  height: 5px;
+  border-radius: 2px;
+}
+
+.etogram-mini .mark {
+  border-radius: 2px;
+}
+
+.etogram-mini .mark-point {
+  width: 3px;
+  margin-left: -1px;
+}
+
+/* ---------- Avisos ---------- */
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  margin-bottom: var(--s3);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.banner-error {
+  background: var(--danger-soft);
+}
+
+.toast {
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s1) var(--s1) var(--s3);
+  border-radius: var(--radius-l);
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: var(--float);
+  font-size: var(--text-s);
+  pointer-events: auto;
+  animation: rise var(--speed) ease-out;
+}
+
+.toast .icon-button,
+.toast-action,
+.toast .icon-button:hover:not(:disabled) {
+  background: none;
+  color: inherit;
+}
+
+.toast-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--control);
+  padding: 0 var(--s2);
+  border: 0;
+  font-weight: 600;
+}
+
+.toast-action:hover {
+  text-decoration: underline;
+}
+
+.toast :focus-visible {
+  outline-color: var(--surface);
+  outline-offset: -3px;
+}
+
+/* ---------- Tauleta i escriptori ---------- */
+
+@container page (max-width: 38.9rem) {
+  .etogram {
+    --label: min(8.5rem, 42%);
+  }
+
+  .etogram-label {
+    padding-right: 0.5rem;
+    font-size: var(--text-xs);
+    line-height: 1.2;
+  }
+
+  .edit-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edit-row > .icon-button {
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  .subject-fields > :last-child,
+  .phase-fields > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .list-row > .code-strip {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .list-counts {
+    flex-basis: 100%;
+    padding-left: 2rem;
+  }
+
+  .session-row .etogram {
+    order: 1;
+    flex: 1 1 100%;
+  }
+}
+
+/* Mòbil amb el text molt gran. */
+@container page (max-width: 16rem) {
+  .definitions > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .definitions > li > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .definitions > li > div {
+    grid-row: auto;
+  }
+
+  .definitions .code-tile {
+    justify-self: start;
+    width: 3.5rem;
+  }
+
+  .code-cell {
+    min-width: 0;
+  }
+}
+
+@container page (min-width: 39rem) {
+  .code-main {
+    grid-template-columns: minmax(0, 1fr) 8rem 6rem;
+  }
+
+  .code-descriptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abc-list-fn > li {
+    grid-template-columns: minmax(0, 1fr) 13rem auto;
+  }
+
+  .definitions > li {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  }
+
+  .definitions > li > .code-meta {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--s5);
+    padding: 2rem;
+  }
+}
+
+@container page (min-width: 54rem) {
+  .prepare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prepare > .note,
+  .prepare > .prepare-start {
+    grid-column: 1 / -1;
+  }
+}
+
+@container page (min-width: 56rem) {
+  .with-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--s3);
+  }
+
+  .review {
+    position: sticky;
+    top: var(--s4);
+    margin-top: 3.5rem;
+  }
+
+  .subject-fields {
+    grid-template-columns: 1fr 1.3fr 1fr 1fr 2fr;
+  }
+
+  .phase-fields {
+    grid-template-columns: 0.6fr 1.4fr 1.2fr 1.2fr 2fr;
+  }
+}
+
+/* ---------- Benvinguda ---------- */
+
+.onboarding {
+  width: min(34rem, calc(100vw - 2 * var(--s3)));
+}
+
+.onboarding[open] {
+  display: grid;
+  gap: var(--s3);
+}
+
+.onboarding h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  outline: none;
+}
+
+.onboarding-count {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.onboarding .actions > :first-child {
+  margin-right: auto;
+}
+
+.onboarding-points {
+  display: grid;
+  gap: var(--s3);
+}
+
+.onboarding-points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.onboarding-points .icon {
+  color: var(--accent);
+}
+
+.onboarding-choices {
+  display: grid;
+  gap: var(--s2);
+}
+
+.onboarding-choices button {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+
+.onboarding-choices button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.onboarding-choices .icon:first-child {
+  color: var(--accent);
+}
+
+.onboarding-choices .list-text {
+  flex: 1;
+}
+
+/* ---------- Pantalla de bloqueig ---------- */
+
+.lock-screen {
+  display: grid;
+  gap: var(--s3);
+  align-content: center;
+  width: min(22rem, 100% - 2 * var(--s3));
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: var(--s4);
+}
+
+.lock-screen h1 {
+  font-size: var(--text-xl);
+}
+
+.lock-screen form {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.lock-screen summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.lock-screen details p {
+  margin-block: var(--s2) var(--s3);
+  color: var(--ink-2);
+}
+
+/* ---------- Manual ---------- */
+
+.manual {
+  display: grid;
+  gap: var(--s4);
+}
+
+.manual nav button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+}
+
+.manual nav button:hover {
+  text-decoration: underline;
+}
+
+.manual article {
+  max-width: 44rem;
+  min-width: 0;
+}
+
+.manual article > * + * {
+  margin-top: var(--s3);
+}
+
+.manual h2 {
+  scroll-margin-top: var(--s3);
+  font-size: var(--text-l);
+}
+
+.manual article > * + h2 {
+  margin-top: 2.5rem;
+}
+
+.manual h3 {
+  font-size: var(--text-m, 1rem);
+}
+
+.manual article > * + h3 {
+  margin-top: 1.75rem;
+}
+
+.manual h2:focus,
+.manual h3:focus {
+  outline: none;
+}
+
+.manual article ul,
+.manual article ol {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.25rem;
+}
+
+.manual article ul {
+  list-style: disc;
+}
+
+.manual article ol {
+  list-style: decimal;
+}
+
+.manual li::marker {
+  color: var(--ink-2);
+}
+
+.manual table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.manual th,
+.manual td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.manual th {
+  font-weight: 600;
+}
+
+.manual td:first-child {
+  width: 38%;
+}
+
+@container page (min-width: 56rem) {
+  .manual {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .manual nav {
+    position: sticky;
+    top: var(--s4);
+    align-self: start;
+  }
+}
+
+.after {
+  margin-block: var(--s3);
+}
+
+/* Amb molt poca amplada, cada fila de la taula es llegeix com un títol i un text. */
+@container page (max-width: 20rem) {
+  .manual table,
+  .manual tbody,
+  .manual tr,
+  .manual td {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .manual thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .manual td:first-child {
+    width: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-weight: 600;
+  }
+}
+
+/* Al mòbil, «Més accions» va al costat del títol i no en una fila per a ell sol. */
+@container page (max-width: 26rem) {
+  .page-header {
+    position: relative;
+  }
+
+  .page-header .actions > .icon-button[aria-haspopup='menu'] {
+    position: absolute;
+    top: 0;
+    right: -0.5rem;
+  }
+
+  .page-header:has(.icon-button[aria-haspopup='menu']) h1 {
+    padding-right: 2.5rem;
+  }
+}

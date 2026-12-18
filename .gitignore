@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.eines/
+test-results/
+playwright-report/
+*.local
+
+# Document de partida del projecte: no es publica.
+Prompt per construir*.md
+*.log

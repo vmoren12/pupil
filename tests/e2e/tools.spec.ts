@@ -1,0 +1,214 @@
+import { readFile } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Download, type Page } from '@playwright/test';
+import { choose, loadExample, open, startFrom } from './helpers';
+
+const read = async (download: Download) => readFile(await download.path());
+
+const downloaded = async (page: Page, act: () => Promise<void>) => {
+  const [download] = await Promise.all([page.waitForEvent('download'), act()]);
+  return download;
+};
+
+test.describe('primera vegada', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('la benvinguda es pot recórrer, és accessible i no torna a sortir', async ({ page }) => {
+    await page.goto('/');
+    const dialog = page.getByRole('dialog');
+    for (const title of [
+      'Observar amb mètode',
+      'Les dades no surten d’aquest dispositiu',
+      'Per on vols començar?',
+    ]) {
+      await expect(dialog.getByRole('heading', { name: title })).toBeFocused();
+      const { violations } = await new AxeBuilder({ page }).include('dialog').analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+      const next = dialog.getByRole('button', { name: 'Continuar' });
+      if (await next.isVisible()) await next.click();
+    }
+    await dialog.getByRole('button', { name: /Veure dades d’exemple/ }).click();
+    await expect(page.getByText('Exemple: alumne de 4t').first()).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: 'Inici' })).toBeVisible();
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test('amb Esc s’omet', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: 'Inici' })).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+});
+
+const PASSWORD = 'quatre paraules ben triades';
+
+async function setPassword(page: Page) {
+  await open(page, '#/configuracio');
+  await page.getByRole('button', { name: 'Posar una contrasenya' }).click();
+  await page.getByLabel('Contrasenya nova', { exact: true }).fill(PASSWORD);
+  await page.getByLabel('Repetir la contrasenya nova').fill(PASSWORD);
+  await page.getByRole('dialog').getByRole('button', { name: 'Posar una contrasenya' }).click();
+  await expect(page.getByText('ja estan xifrades')).toBeVisible();
+}
+
+const locked = (page: Page) => page.getByRole('heading', { name: 'PUPIL està blocada' });
+
+async function unlock(page: Page, password = PASSWORD) {
+  await page.getByLabel('Contrasenya').fill(password);
+  await page.keyboard.press('Enter');
+}
+
+test('amb contrasenya, les dades es xifren, la demana en obrir i es pot treure', async ({
+  page,
+  context,
+}) => {
+  await loadExample(page);
+  const other = await context.newPage();
+  await open(other, '#/casos');
+  await setPassword(page);
+  // Una altra pestanya oberta també queda blocada.
+  await expect(locked(other)).toBeVisible();
+  await other.close();
+
+  const stored = await page.evaluate(
+    () =>
+      new Promise<string>((resolve, reject) => {
+        const request = indexedDB.open('pupil');
+        request.onerror = () => {
+          reject(new Error('No s’ha pogut obrir'));
+        };
+        request.onsuccess = () => {
+          const get = request.result.transaction('cases').objectStore('cases').getAll();
+          get.onsuccess = () => {
+            resolve(Object.keys((get.result as object[])[0] ?? {}).join());
+          };
+        };
+      }),
+  );
+  expect(stored).not.toContain('name');
+  expect(stored).toContain('sealed');
+
+  await page.getByRole('button', { name: 'Blocar ara' }).last().click();
+  await expect(locked(page)).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await unlock(page, 'una altra cosa');
+  await expect(page.getByText('La contrasenya no és correcta.')).toBeVisible();
+  await unlock(page);
+  await expect(page.getByRole('heading', { level: 1, name: 'Configuració' })).toBeVisible();
+  await open(page, '#/casos');
+  // `open` navega dins de la mateixa pàgina: la clau encara hi és.
+  await expect(page.getByText('Exemple: alumne de 4t').first()).toBeVisible();
+
+  await open(page, '#/configuracio');
+  await page.getByRole('button', { name: 'Treure la contrasenya' }).click();
+  await page.getByLabel('Contrasenya actual').fill(PASSWORD);
+  await page.getByRole('dialog').getByRole('button', { name: 'Treure la contrasenya' }).click();
+  await expect(page.getByText('S’ha tret la contrasenya')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'Configuració' })).toBeVisible();
+});
+
+test('un registre interromput es recupera encara que hi hagi contrasenya', async ({ page }) => {
+  await setPassword(page);
+  await startFrom(page, 'disruptives');
+  await page.locator('.code-button', { hasText: 'Interrompre' }).click();
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(locked(page)).toBeVisible();
+  await unlock(page);
+  await expect(page.locator('.code-button, .interrupted').first()).toBeVisible();
+});
+
+test('sense fer-hi res, es bloca sola, però no durant un registre', async ({ page }) => {
+  await page.clock.install();
+  await setPassword(page);
+  await page.evaluate(() => {
+    const key = 'pupil-preferencies';
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}') as { state: object };
+    saved.state = { ...saved.state, lockMinutes: 5 };
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.reload();
+  await unlock(page);
+  await startFrom(page, 'disruptives');
+  await page.clock.runFor('06:00');
+  await expect(page.locator('.recorder')).toBeVisible();
+  await page.getByRole('button', { name: 'Acabar' }).click();
+  await expect(page.getByRole('heading', { name: 'Resum' })).toBeVisible();
+  await page.clock.runFor('06:00');
+  await expect(locked(page)).toBeVisible();
+});
+
+test('si s’oblida la contrasenya, es pot esborrar tot i tornar a començar', async ({ page }) => {
+  await loadExample(page);
+  await setPassword(page);
+  await page.reload();
+  await page.getByText('He oblidat la contrasenya').click();
+  await page.getByRole('button', { name: 'Esborrar totes les dades' }).click();
+  await page.getByLabel(/Escriu ESBORRAR/).fill('esborrar');
+  await page.getByRole('dialog').getByRole('button', { name: 'Esborrar totes les dades' }).click();
+  await expect(locked(page)).toHaveCount(0);
+  await open(page, '#/casos');
+  await expect(page.getByText('Exemple: alumne de 4t')).toHaveCount(0);
+});
+
+test('importa un protocol d’un full de càlcul i explica què cal revisar', async ({ page }) => {
+  await open(page, '#/protocols/importar');
+  const template = await downloaded(page, () =>
+    page.getByRole('button', { name: 'Baixar la plantilla' }).click(),
+  );
+  expect((await read(template)).subarray(0, 2).toString()).toBe('PK');
+  await page.setInputFiles('input[type=file]', {
+    name: 'codis.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('Nom;Tipus;Definició\r\nCridar;Puntual;Alça la veu\r\n;Estat;\r\n'),
+  });
+  await expect(page.getByText('Cridar').first()).toBeVisible();
+  await expect(page.locator('.problems')).toBeVisible();
+  await page.getByRole('button', { name: 'Importar el protocol' }).click();
+  await expect(page.locator('.code-header', { hasText: 'Cridar' })).toBeVisible();
+});
+
+test('un cas viatja sencer d’un dispositiu a un altre', async ({ page, browser, baseURL }) => {
+  await loadExample(page);
+  await open(page, '#/casos/exemple-alumne');
+  await choose(page, 'Exportar');
+  await page.getByRole('radio', { name: 'PUPIL' }).check();
+  const file = await read(
+    await downloaded(page, () => page.getByRole('button', { name: 'Baixar el fitxer' }).click()),
+  );
+
+  const device = await browser.newContext({ ...(baseURL ? { baseURL } : {}), locale: 'ca-ES' });
+  const second = await device.newPage();
+  await open(second, '#/casos');
+  const [chooser] = await Promise.all([
+    second.waitForEvent('filechooser'),
+    second.getByRole('button', { name: 'Obrir un cas' }).click(),
+  ]);
+  await chooser.setFiles({ name: 'cas.json', mimeType: 'application/json', buffer: file });
+  await second.getByRole('dialog').getByRole('button').last().click();
+  await open(second, '#/analisi?cas=exemple-alumne');
+  await expect(second.locator('.figure').first()).toBeVisible();
+  await device.close();
+});
+
+test('les figures triades surten a l’informe, i el que s’hi escriu es desa', async ({ page }) => {
+  await loadExample(page);
+  await open(page, '#/analisi?cas=exemple-alumne');
+  const figure = page.locator('.figure').first();
+  const title = (await figure.getByRole('heading').textContent()) ?? '';
+  await open(page, '#/casos/exemple-alumne/informe');
+  await expect(page.locator('.paper').getByText(title).first()).toBeVisible();
+  const notes = page.getByRole('textbox').last();
+  await notes.fill('Text de prova per a l’equip');
+  await notes.blur();
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(page.locator('.paper')).toContainText('Text de prova per a l’equip');
+});

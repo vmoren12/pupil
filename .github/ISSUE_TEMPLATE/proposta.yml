@@ -1,0 +1,15 @@
+name: Proposta
+description: Una millora o una funció nova.
+labels: [proposta]
+body:
+  - type: textarea
+    id: necessitat
+    attributes:
+      label: Què necessites fer
+      description: Explica la situació a l'aula o al despatx, més que la solució.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Com t'imagines que podria funcionar

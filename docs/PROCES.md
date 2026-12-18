@@ -1,0 +1,275 @@
+# Registre del procés
+
+Aquest document explica com es construeix PUPIL: què s'ha fet a cada fase, quines decisions s'han pres, quins problemes han sortit i què queda pendent. El punt de partida és el document «Prompt per construir l'aplicació d'observació conductual», que demana cinc fases i aturar-se al final de cadascuna per revisar-la.
+
+| Fase                   | Estat                                                    |
+| ---------------------- | -------------------------------------------------------- |
+| 1. Base                | Feta                                                     |
+| 2. Registre            | Feta                                                     |
+| 3. Plantilles i Excel  | Feta. La persona responsable ha validat les plantilles   |
+| 4. Anàlisi             | Feta                                                     |
+| 5. Informes i poliment | Feta. Falten les proves amb dispositius i persones reals |
+
+Totes les fases són del 17 de desembre de 2026. Després de la segona es va demanar acabar-ho tot sense aturades, i la resta s'ha fet seguida. També es va concretar que l'app es farà servir sobretot amb ordinadors i mòbils, i que les tauletes són Android.
+
+## Fase 1. Base
+
+> L’aspecte descrit aquí es va refer a la fase 2, i la pantalla d’anàlisi buida es va treure. Les xifres de proves són les d’aquell moment.
+
+**Criteri del prompt:** «Es pot crear un cas i un protocol, tancar l'app i recuperar-los.» Es compleix. Una prova automàtica ho fa amb el Chrome de veritat: crea les dades, tanca el navegador del tot, el torna a obrir i comprova que hi siguin.
+
+### Què s'ha fet
+
+1. **Preparació.** L'ordinador no tenia Node.js. Se n'ha baixat una còpia portàtil del web oficial, se n'ha verificat la suma SHA-256 i s'ha deixat a `.eines/node`, sense instal·lar res al sistema.
+2. **Model de dades.** Totes les entitats del prompt estan definides, també les de les fases següents (sessions, esdeveniments, intervals i comentaris), per no haver de refer la base de dades més endavant.
+3. **Persistència.** Desament automàtic, paperera de 30 dies, esborrat complet i migracions de l'esquema.
+4. **Sistema de disseny.** Temes clar i fosc, mida de text fins al 200%, components accessibles i disposicions per a mòbil, tauleta i escriptori.
+5. **Pantalles.**
+   - Inici, amb una guia de dos passos fins que hi ha un protocol i un cas.
+   - Casos: dades, subjectes i fases sobre una línia de temps.
+   - Protocols: nom, descripció, mètode i codis amb definició operativa. Una revisió contínua assenyala què falta.
+   - Configuració, paperera i privadesa.
+   - Anàlisi, de moment només amb un text que explica que encara no hi ha sessions.
+6. **Funcionament sense connexió.** L'app s'instal·la i funciona sense xarxa.
+
+### Decisions de disseny
+
+- **Color.** Fons blanc, text quasi negre i un sol accent, verd pissarra. Els únics colors vius són els dels codis de conducta.
+- **L'etograma com a motiu.** A les llistes, un codi d'estat es dibuixa com una barra llarga i un de puntual com una marca curta, igual que a la línia de temps on es registraran.
+- **Paleta calculada.** Els 12 colors dels codis s'han obtingut amb un programa que maximitza la diferència entre ells amb visió normal i amb tres tipus de daltonisme simulats. Una prova impedeix que algú hi posi un color que es confongui. Tot i això, cap codi depèn només del color: sempre porta l'abreviatura.
+- **Files en lloc de targetes.** Caben més casos a la pantalla i es llegeixen de dalt a baix.
+
+### Decisions de contingut
+
+- Cada un dels 13 mètodes de registre té la seva explicació: què és, quan fer-lo servir i com interpretar-lo. **Convé que les revisi algú de l'equip d'orientació.**
+- L'app avisa, sense bloquejar, si un codi d'alumne sembla un nom real. Compara el text amb una llista de noms freqüents i, per tant, no els detecta tots.
+- La pàgina de privadesa diu clarament que, en aquesta versió, les dades no estan xifrades, que no hi ha PIN i que no es poden fer còpies.
+
+### Problemes trobats
+
+| Problema                                                                              | Com s'ha trobat            | Solució                                                    |
+| ------------------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------- |
+| Si es recarregava la pàgina just després d'escriure, l'últim canvi es perdia          | Prova automàtica           | Diari de seguretat que es recupera en tornar a obrir l'app |
+| Després de crear un element, el focus del teclat no anava al títol                    | Prova automàtica           | Corregit el càlcul de la primera pantalla                  |
+| Al mòbil, les dates de les fases sortien tallades                                     | Revisió visual de captures | Nova graella, amb una amplada mínima per a les dates       |
+| «Configuració» quasi tocava la vora en pantalles de 360 px                            | Revisió visual de captures | Text una mica més petit a la navegació inferior            |
+| Vitest no arrencava si la carpeta s'obria com a `c:\` en minúscula, com fa el VS Code | En executar les proves     | `scripts/vitest.mjs` corregeix la ruta                     |
+
+### Comprovacions
+
+`npm run verifica` executa format, lint, tipus, compilació i proves:
+
+- **56 proves unitàries:** regles de protocols, casos i fases amb resultats calculats a mà, repositoris, paperera, versions, migracions, diari, paleta, textos, absència d'emojis i d'adreces externes.
+- **18 proves al navegador:**
+  - Persistència: tancament complet, recàrrega immediata, manca d'espai i ús sense connexió.
+  - Privadesa: cap petició a fora.
+  - Accessibilitat: cap error d'axe a cap pantalla, en clar i en fosc.
+  - Disposició: res no desborda a 360, 768, 1024 i 1280 px, amb text al 100% i al 200%.
+
+**No s'ha comprovat:**
+
+- Cap dispositiu físic, ni Safari ni Firefox. Les proves es fan amb Chrome d'escriptori, simulant les mides de pantalla.
+- Cap lector de pantalla real.
+- Lighthouse, que el prompt situa a la fase 5.
+
+### Diferències respecte del prompt
+
+- **«Nova observació» no hi és.** No hi ha cap registre per obrir. S'hi posarà a la fase 2, en lloc de mostrar ara un botó que no fa res.
+- **No hi ha selector d'idioma**, perquè només hi ha català. Els textos ja estan separats del codi.
+- **L'editor de protocols és parcial.** El prompt situa l'editor complet a la fase 2.
+- **L'app no diu encara si un cas arriba al màxim de 35 subjectes.** El límit és per sessió i es comprovarà en preparar-la.
+
+## Fase 2. Registre i redisseny
+
+En acabar la fase 1 es va demanar continuar amb criteri tècnic propi, sense seguir el prompt al peu de la lletra, i refer el disseny: més treballat, amb botons més petits, icones sempre que fos possible i desplegables nous.
+
+### Redisseny
+
+| Què                | Abans                         | Ara                                                                                                                                       |
+| ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Botons i camps     | 44 px o més a tot arreu       | 36 px amb ratolí i 44 px amb els dits. Els botons de registre continuen sent grans, 56 px com a mínim, perquè es toquen sense mirar       |
+| Icones             | Només a la navegació          | A tots els botons, pestanyes, apartats i mètodes. El tema es canvia amb tres icones, sempre a la vista. No hi ha cap emoji                |
+| Desplegables       | Els del navegador             | Propis, amb icona, color o descripció de cada opció. Funcionen amb el teclat i escrivint les primeres lletres. Al mòbil pugen des de baix |
+| Pantalles llargues | Tot seguit en una sola pàgina | Pestanyes als casos i als protocols. Les accions poc freqüents són en un menú                                                             |
+| Fons               | Blanc, amb línies             | Fulls blancs sobre un fons lleugerament verd                                                                                              |
+| Inici              | Guia de dos passos            | Un exemple d’etograma i totes les plantilles, a un toc                                                                                    |
+
+Es mantenen un sol color d'accent, els colors vius reservats als codis i l'etograma com a motiu visual.
+
+### Què s'ha fet
+
+1. **Preparació.** Es tria protocol o plantilla, cas i alumnes. L'app omple la resta amb el que es va fer servir l'última vegada. Des d'Inici es comença a registrar amb dos tocs.
+2. **Registre amb els 13 mètodes:** continu, durada, intervals, alumne de comparació, escombrat, rotació, mostreig de grup, ABC i valoració. Tots es poden provar sense desar res.
+3. **Mentre es registra:** pausa, desfer, comentaris, tecles, avisos amb so i vibració, i detalls en mantenir premut un botó. Cap finestra no tapa els botons.
+4. **Recuperació.** Cada toc es desa a l'instant. Si l'app es tanca, en tornar-hi es pot continuar o acabar la sessió on era. El temps que l'app ha estat tancada no compta.
+5. **Revisió.** Línia de temps amb marques que es poden arrossegar, resum per conducta, correcció d'esdeveniments i historial de canvis. També es pot introduir una sessió ja passada.
+6. **Editor complet de protocols:** paràmetres, grups, modificadors, variables i llistes ABC.
+7. **Avançat de la fase 3:** 10 plantilles i còpies de seguretat, amb contrasenya opcional. Amb contrasenya, el fitxer es xifra amb AES-GCM.
+
+### Decisions pròpies
+
+- **S'han avançat les plantilles.** Sense plantilles, el primer registre exigia redactar un protocol sencer.
+- **S'han avançat les còpies.** Ara que es registren sessions, perdre el dispositiu vol dir perdre feina.
+- **No hi ha PIN** (ja no és així: vegeu la fase 5). Les dades del navegador no estan xifrades. Un PIN només taparia la pantalla i faria creure que estan protegides. Per fer-ho bé cal xifrar tota la base de dades.
+- **«Anàlisi» ha sortit del menú** fins que hi hagi alguna cosa a ensenyar. El seu lloc l'ocupa «Sessions».
+- **Un interval sense marcar vol dir absència de la conducta**, però només quan s'observa un sol alumne. Amb diversos alumnes pot voler dir que no s'ha arribat a mirar i, per tant, no compta.
+- **La sessió guarda una còpia del protocol.** Canviar el protocol més endavant no altera les sessions fetes.
+- **Les correccions queden a l'historial.** El que es desfà durant el registre, no.
+
+### Problemes trobats
+
+| Problema                                                                          | Com s'ha trobat            | Solució                                                             |
+| --------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------- |
+| En corregir o esborrar un esdeveniment, es desava bé però la pantalla no canviava | Prova automàtica           | La funció que tradueix errors feia perdre el fil a la base de dades |
+| Desfer el tancament d'una conducta esborrava el comentari escrit després          | Relectura del codi         | Desfer només reverteix el que havia canviat l'acció                 |
+| Una sessió interrompuda només es trobava a la llista de sessions                  | Prova automàtica           | Avís a Inici amb un enllaç per tornar-hi                            |
+| Al mòbil, la pàgina d'una sessió era més ampla que la pantalla                    | Revisió visual de captures | Les taules retenen el seu contingut                                 |
+| Amb el text al 200% se sortien de lloc botons, taules i formularis                | Mesura automàtica          | Les columnes depenen de l'espai real                                |
+| Les pestanyes no responien a les tecles Inici i Fi                                | Prova automàtica           | Afegides                                                            |
+
+### Comprovacions
+
+`npm run verifica` passa sencer, amb **105 proves unitàries** i **34 al navegador**. Les principals novetats:
+
+- El resum es compara amb valors calculats a mà: freqüència, taxa, durades, latència i percentatges. Inclou sessions buides, de durada zero, amb pauses i amb diversos alumnes.
+- Pausa, recuperació, continuació, correcció, sessió ja passada i còpia xifrada es proven de punta a punta.
+- Les 10 plantilles són completes, i es poden obrir i acabar sense errors.
+- Axe no troba cap error en 31 estats de pantalla, en clar i en fosc.
+- Res no desborda a 360, 768, 1024 i 1366 px, amb text al 100% i al 200%.
+
+**No s'ha comprovat:**
+
+- Cap dispositiu físic, ni Safari ni Firefox. Importa sobretot per al so, la vibració i l'apagada de la pantalla durant el registre.
+- Cap lector de pantalla real, ni Lighthouse.
+- Cap observació real a l'aula. La mida i l'ordre dels botons s'haurien de validar fent-ne una.
+
+## Fase 3. Fitxers
+
+### Què s'ha fet
+
+1. **Importar protocols** des d'Excel, OpenDocument, CSV o un fitxer de PUPIL. L'app ensenya què ha llegit, què ha corregit i què cal revisar abans de desar res.
+2. **Plantilla d'Excel** per omplir, amb llistes desplegables i un full d'instruccions.
+3. **Exportar un cas** a Excel, CSV o en format de PUPIL, amb contrasenya opcional.
+4. **Importar sessions** fetes amb altres programes: l'app proposa què hi ha a cada columna i es pot corregir.
+5. **Obrir un cas** en un altre dispositiu. Es fusiona amb el que ja hi ha.
+
+### Decisions pròpies
+
+- **Els fitxers d'Excel els escriu codi propi.** La versió lliure de SheetJS no pot desar llistes desplegables ni formats. Només es fa servir per llegir, i es carrega quan cal.
+- **El CSV fa servir punt i coma i coma decimal**, que és el que espera l'Excel en català. Un text que comença per `=` es neutralitza perquè no s'executi com a fórmula.
+- **Un cas exportat té el mateix format que una còpia de seguretat.** Així hi ha un sol lector, ja provat.
+
+### Problemes trobats
+
+| Problema                                                             | Com s'ha trobat         | Solució                                       |
+| -------------------------------------------------------------------- | ----------------------- | --------------------------------------------- |
+| El temps per registrar d'un protocol es perdia en passar per l'Excel | Prova d'anada i tornada | Columna nova a la plantilla                   |
+| Els termes ABC escrits de manera diferent no es reconeixien          | Prova unitària          | Es reconeixen per la primera lletra del tipus |
+
+## Fase 4. Anàlisi
+
+### Què s'ha fet
+
+1. **Sis apartats:** resum, evolució, funcional, seqüències, acord i grup, amb filtres de subjecte, fase, context i sessió.
+2. **Cada figura es llegeix sola.** El títol diu què s'ha trobat, la frase en dona les xifres i un botó explica la mesura. Totes tenen taula i es poden baixar en PNG o SVG.
+3. **Mode expert** per a les seqüències i els índexs que necessiten formació.
+4. **Dades d'exemple:** dos casos inventats, amb sessions, fases i dos observadors.
+5. **Document de mètode**, amb fórmules, límits i referències. És a [METODOLOGIA.md](METODOLOGIA.md) i també dins l'app.
+
+### Decisions pròpies
+
+- **Els gràfics són propis, en SVG.** Així comparteixen colors, textos i taules amb la resta, i cap llibreria no fa créixer l'app.
+- **Les conclusions porten avisos.** Amb poques sessions o pocs episodis, l'app ho diu al costat del resultat.
+- **L'anàlisi ABC proposa una hipòtesi**, editable i sempre presentada com a hipòtesi. Els llindars d'evidència són una regla pràctica pròpia i el document de mètode ho diu.
+- **Els residus es corregeixen quan no es compten les repeticions.** La fórmula habitual deixa de ser certa amb la diagonal buida.
+- **De dues sessions simultànies només en compta una**, perquè cada conducta no surti dues vegades.
+
+## Fase 5. Informe i poliment
+
+### Què s'ha fet
+
+1. **Informe en A4** amb les figures triades, definicions, sessions, interpretació i recomanacions. Es desa en PDF des de la impressió del navegador.
+2. **Contrasenya amb xifratge de debò.** És opcional. Bloca l'app en obrir-la, en prémer un botó o quan fa estona que no es toca, però mai durant un registre.
+3. **Benvinguda** de tres pantalles, que es pot ometre.
+4. **Guia d'ús** dins l'app. És el mateix text que [GUIA.md](GUIA.md): només cal mantenir-lo en un lloc.
+5. **Càrrega per parts.** El codi principal ha passat de 761 a uns 690 kB. Anàlisi, informe, fitxers i ajuda es carreguen quan s'obren, i també funcionen sense connexió.
+6. **Classes de fins a 35 alumnes.** Al mòbil, la llista es fa d'una sola fila i segueix l'alumne que toca.
+
+### Com funciona el xifratge
+
+- Una clau aleatòria xifra cada fila de la base de dades amb XChaCha20-Poly1305. La clau es guarda tancada amb la contrasenya (PBKDF2, 600.000 iteracions, i AES-GCM).
+- El xifratge és just a sobre d'IndexedDB. La resta de l'app no en sap res, i per això no hi ha cap pantalla que se'l pugui saltar.
+- **Queda sense xifrar** el que la base de dades necessita per buscar: identificadors, data de cada sessió i instant de cada registre. La pàgina de privadesa ho diu. Tampoc no es xifren les preferències, que inclouen el nom de qui observa.
+- Posar, canviar o treure la contrasenya és tot o res. Si s'interromp, les dades queden com estaven.
+- Blocar és recarregar la pàgina: així la clau i les dades desapareixen de la memòria.
+- Si s'oblida la contrasenya, no hi ha cap manera d'entrar. Només es pot esborrar tot i recuperar una còpia.
+- **Límit per a versions futures:** una actualització que hagi de transformar contingut xifrat ho haurà de fer després de desblocar, i no en obrir la base de dades.
+
+### Problemes trobats
+
+| Problema                                                                            | Com s'ha trobat                | Solució                                    |
+| ----------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------ |
+| Si el navegador no pot emetre so, la sessió no començava                            | Proves amb el motor del Safari | Sense so, el registre continua igual       |
+| Amb 35 alumnes, els botons de conducta quedaven fora de la pantalla                 | Prova amb una classe sencera   | Llista d'una fila i línia de temps amagada |
+| Amb el text al 200% en un mòbil estret, sobresortien l'anàlisi, l'informe i la guia | Mesura automàtica              | Les columnes s'apilen                      |
+| A l'anàlisi, els títols saltaven un nivell                                          | Axe                            | Corregit                                   |
+| La icona de configuració s'encavalcava amb el selector de tema                      | Revisió visual                 | La capçalera passa a dues files            |
+
+### Comprovacions
+
+`npm run verifica` passa sencer, amb **158 proves unitàries** i **43 al navegador**.
+
+- Axe no troba cap error en 43 estats de pantalla, en clar i en fosc.
+- Res no desborda a 360, 768, 1024 i 1366 px, amb text al 100% i al 200%.
+- El registre, la persistència, la contrasenya, els fitxers i l'informe també passen amb el **Firefox** i amb **WebKit**, el motor del Safari. Es van executar a part: no formen part de `verifica`.
+- La prova que tanca el Chrome i recupera les dades va esgotar el temps una vegada. Repetida 12 vegades, va passar sempre. Ara té més marge.
+- Els valors de les anàlisis es comparen amb càlculs fets a mà.
+
+**No s'ha comprovat:**
+
+- **Cap dispositiu físic.** Importa sobretot per al so, la vibració i la pantalla encesa durant el registre.
+- **Obrir els fitxers amb l'Excel.** L'estructura és vàlida i un altre lector els obre bé, però no s'ha pogut provar amb el programa.
+- **Cap lector de pantalla real.**
+- **Cap observació real a l'aula**, ni cap auditoria de seguretat externa del xifratge.
+
+## Canvis després de la primera prova
+
+Quatre peticions després de provar-la en local.
+
+### Historial dels detalls durant l'observació
+
+- **El plafó de detalls mostra tot el que s'ha registrat.** Sota el nom de la conducta hi ha l'anterior, el següent i la posició («3 de 7»). A baix, la llista sencera, el més recent al damunt, amb l'antecedent, la conseqüència i el comentari de cadascun. Els que encara no en tenen diuen «Sense detalls».
+- **La línia de temps respon.** Amb un registre obert, les files creixen una mica, la marca triada queda envoltada del color principal i les altres conductes perden el color. Si el registre és més antic que el que es veu, la línia de temps hi va. Tocar una marca obre els seus detalls.
+- **La línia de temps conté tota la sessió.** Es veuen els dos últims minuts (o vint intervals) i es pot desplaçar enrere, amb el dit, el ratolí o el teclat. Segueix el present mentre no s'hi torni enrere a mà, i hi torna en tancar els detalls. A l'ordinador, les files són més gruixudes (10 px) i hi ha un eix de temps. Al mòbil no hi ha eix: l'espai és per als botons.
+- **«Registrat fins ara» comença plegat.** Ocupava massa lloc i les fletxes ja permeten passar d'un registre a l'altre. Si s'obre, es manté obert fins que s'acaba la sessió.
+- **El botó Detalls porta la marca del codi** de l'última conducta (o de la que és oberta) i el seu nom a sota, com Desfer. Prémer-lo amb el plafó obert el tanca.
+- Ara la línia de temps també surt en l'ABC: és on més s'omplen antecedents i conseqüències.
+- A l'ordinador, el plafó ocupa tota l'alçada, també al costat de la línia de temps. El nom i les fletxes queden a dalt i l'historial a baix, amb alçada fixa. Entremig, els camps es desplacen sols i no queden mai tapats. Al mòbil, tot el plafó es desplaça.
+- La zona dels botons de registre es pot enfocar amb el teclat. Quan no hi cap, s'ha de poder desplaçar sense ratolí, també abans que hi hagi cap botó actiu, com en l'escombrat.
+
+### Aspecte
+
+- **Color principal: salmó rosat** (`#b5405a`; en fosc, `#ff9cae`). Es van provar abans un gerd i un salmó torrat. Aquest queda entre tots dos, més a prop del gerd. Cap dels dotze colors dels codis és d'aquest to. Un rosa més clar no arriba a 4,5:1 com a text sobre blanc. Els grisos tenen un punt rosat a joc. El color de perill és vermelló (`#b23c00`), que tira a taronja, perquè esborrar no s'assembli a l'acció principal. Tots els textos superen 4,5:1.
+- **Botons i camps amb cantonades rectes**, també els interruptors, les fitxes i les marques dels codis. Els contenidors (seccions, diàlegs, avisos) mantenen un arrodoniment de 6 px.
+- **El tema només es canvia a Configuració**: ja no és ni a la barra lateral ni a la barra de dalt del mòbil.
+- **Peu d'autoria al menú lateral de l'ordinador**: nom, professió, llicències (codi MIT, continguts CC BY 4.0) i versió, que surt del `package.json`. A la columna estreta (de 768 a 1199 px) només hi caben el nom i la versió. Els fitxers `LICENSE` i `LICENSE-CONTINGUTS.md` ara també porten el nom de l'autor.
+- Les icones de la PWA s'han tornat a generar amb el color nou.
+
+### Comprovacions
+
+158 proves unitàries i 44 al navegador, totes bé. També s'ha provat a mà una sessió de cinc minuts, amb el rellotge accelerat: la línia de temps segueix el present, va al registre triat i hi torna en tancar. La nova prova completa els detalls d'un registre anterior des de la llista i les fletxes. Axe també revisa ara el registre amb l'historial obert, en clar i en fosc.
+
+## Nom, logotip i publicació (1.1.0)
+
+- **Nom: PUPIL.** Fins aquí l'app es deia Observia; aquest document ja fa servir el nom nou.
+- **Logotip:** una P de traç arrodonit. La corba de baix fa de nas i el bucle, d'ull, amb una pupil·la i una espurna. Es llegeix fins a 16 px. És el mateix SVG a la pestanya, a la barra lateral, a la pantalla de bloqueig i a les icones de la PWA.
+- **Identificadors interns** (base de dades, preferències, formats de fitxer) passen a `pupil`. Les còpies de seguretat i els protocols exportats amb el format `observia-*` es continuen llegint, i hi ha proves que ho comproven. Les dades que hi hagués al navegador amb el nom anterior no es traspassen: l'app no s'havia publicat, de manera que només afecta proves locals.
+- **Publicació:** a <https://vmoren12.github.io/pupil/>, amb GitHub Pages. A cada canvi a `main`, una acció de GitHub passa el lint i les proves unitàries, compila i publica. Una altra acció passa totes les proves, també les del navegador, a cada canvi i a cada petició d'incorporació.
+- **Repositori:** guia per contribuir, codi de conducta, política de seguretat amb avisos privats, plantilles d'incidència i de petició, registre de canvis i actualitzacions mensuals de dependències amb Dependabot. Les plantilles recorden que no s'hi han de posar mai dades d'alumnes.
+- El document de partida (el prompt) es queda fora del repositori.
+
+## Per decidir
+
+1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.
+2. **Prova pilot.** Abans d'estendre-la, convé fer dues o tres observacions reals, amb un ordinador i un mòbil dels que es faran servir.
+3. **Protecció de dades.** Que les dades no surtin del dispositiu no eximeix el centre de les seves obligacions. Cal consultar-ho amb qui se n'ocupi.

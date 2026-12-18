@@ -1,0 +1,36 @@
+name: Alguna cosa no funciona
+description: Explica què ha passat i com es pot repetir.
+labels: [error]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No hi enganxis mai dades reals d'alumnes**: ni noms, ni codis, ni comentaris, ni fitxers exportats. Si cal un exemple, fes servir les dades d'exemple de l'app.
+  - type: textarea
+    id: que
+    attributes:
+      label: Què ha passat
+      description: I què esperaves que passés.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Com es repeteix
+      placeholder: |
+        1. Obre Observar amb la plantilla «Conductes disruptives a l'aula»
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: dispositiu
+    attributes:
+      label: Dispositiu i navegador
+      placeholder: Per exemple, tauleta Android 14 amb Chrome
+    validations:
+      required: true
+  - type: input
+    id: versio
+    attributes:
+      label: Versió de PUPIL
+      description: Surt al peu del menú lateral i al final de Configuració.

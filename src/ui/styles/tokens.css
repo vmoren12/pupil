@@ -1,0 +1,88 @@
+/* Únic lloc on es defineixen colors, mides i espais. El tema es decideix a state/preferences.ts. */
+:root {
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.0625rem;
+  --text-xl: 1.5rem;
+
+  /* Retícula de 8 px (en rem, perquè creixi amb el text). */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+
+  /* Compacte amb ratolí; amb els dits, els controls creixen (vegeu més avall). */
+  --control: 2.25rem;
+  --icon: 1.25rem;
+  /* Botons i camps amb cantonades rectes; els contenidors, amb un arrodoniment discret. */
+  --radius: 0;
+  --radius-l: 6px;
+  --speed: 160ms;
+}
+
+/* `data-theme` també es pot posar en una part de la pàgina: l’informe és sempre paper blanc. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  /* Neutres amb un punt rosat, a joc amb el color principal. */
+  --canvas: #f6f4f5;
+  --surface: #ffffff;
+  --fill: #eeeaec;
+  --ink: #1d181b;
+  --ink-2: #5f585c;
+  --line: #e6e0e3;
+  --line-button: #d0c8cc;
+  --line-control: #8b8388;
+  /* Salmó rosat: cap codi de conducta fa servir aquest to, i el color principal no s'hi confon. */
+  --accent: #b5405a;
+  --accent-hover: #93324a;
+  --on-accent: #ffffff;
+  --accent-soft: #fdebef;
+  --accent-ink: #93324a;
+  /* Vermelló, que tira a taronja, perquè esborrar no s'assembli a l'acció principal. */
+  --danger: #b23c00;
+  --danger-hover: #8f3000;
+  --danger-soft: #fdece4;
+  --on-danger: #ffffff;
+  --warn: #7a4b00;
+  /* Parella per a dues sèries o dos signes, validada per a visió reduïda del color. */
+  --one: #1f6fb0;
+  --two: #b8560f;
+  --muted-mark: #a39a9f;
+  --float: 0 1px 2px rgb(40 18 26 / 8%), 0 8px 24px rgb(40 18 26 / 14%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #141113;
+  --surface: #1d191b;
+  --fill: #2b2629;
+  --ink: #efe9ec;
+  --ink-2: #b3aaaf;
+  --line: #352f32;
+  --line-button: #4b4347;
+  --line-control: #8a8185;
+  --accent: #ff9cae;
+  --accent-hover: #ffb8c5;
+  --on-accent: #3d0c18;
+  --accent-soft: #3d1a24;
+  --accent-ink: #ffc0cb;
+  --danger: #ff9e5e;
+  --danger-hover: #ffb889;
+  --danger-soft: #3a1f12;
+  --on-danger: #3a1a0c;
+  --warn: #f0bb62;
+  --one: #4a94d6;
+  --two: #cc7226;
+  --muted-mark: #6e666a;
+  --float: 0 1px 2px rgb(0 0 0 / 40%), 0 10px 28px rgb(0 0 0 / 50%);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 2.75rem;
+  }
+}

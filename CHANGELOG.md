@@ -1,0 +1,35 @@
+# Registre de canvis
+
+Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Changelog](https://keepachangelog.com/ca/1.1.0/) i la numeració [semàntica](https://semver.org/lang/ca/).
+
+## [Sense publicar]
+
+## [1.1.0] - 2026-12-18
+
+### Canviat
+
+- L'app es diu **PUPIL** i té un logotip nou: una P amb una pupil·la dins.
+- Color principal salmó rosat. Botons i camps amb cantonades rectes.
+- El tema es canvia només a Configuració.
+- La línia de temps del registre és més gruixuda a l'ordinador, té eix de temps i es pot desplaçar enrere per tota la sessió.
+
+### Afegit
+
+- Historial dels registres al plafó de detalls, per completar l'antecedent, la conseqüència i el comentari de qualsevol registre anterior sense aturar el rellotge. La llista es plega.
+- El registre triat queda ressaltat a la línia de temps, i tocar-ne una marca n'obre els detalls.
+- El botó Detalls porta la marca de la conducta.
+- Peu d'autoria i llicències al menú lateral de l'ordinador.
+- Publicació automàtica a GitHub Pages i proves a cada canvi.
+
+### Compatibilitat
+
+- Les còpies de seguretat i els protocols exportats amb el nom anterior (Observia) es poden continuar important.
+- Les dades desades al navegador amb el nom anterior no es traspassen soles. Abans d'aquesta versió l'app no s'havia publicat, de manera que només afecta proves locals.
+
+## [1.0.0] - 2026-12-17
+
+Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
+
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/vmoren12/pupil/releases/tag/v1.1.0
+[1.0.0]: https://github.com/vmoren12/pupil/blob/main/docs/PROCES.md
