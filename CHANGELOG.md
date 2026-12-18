@@ -4,6 +4,12 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.2.1] - 2026-12-18
+
+### Corregit
+
+- La línia del moment present tremolava lleugerament mentre corria el temps. Ara és quieta.
+
 ## [1.2.0] - 2026-12-18
 
 ### Canviat
@@ -42,7 +48,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/vmoren12/pupil/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/vmoren12/pupil/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/vmoren12/pupil/releases/tag/v1.1.0
 [1.0.0]: https://github.com/vmoren12/pupil/blob/main/docs/PROCES.md

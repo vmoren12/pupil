@@ -171,6 +171,21 @@
   pointer-events: none;
 }
 
+/* Quiets al centre de la pantalla mentre la cinta segueix el present. */
+.live-fixed {
+  top: 0;
+  bottom: auto;
+  height: calc(var(--tape, 100%) - var(--s1));
+}
+
+.live-future.live-fixed {
+  left: 50%;
+}
+
+.live-now.live-fixed {
+  left: 50%;
+}
+
 .live-now::before {
   content: '';
   position: absolute;

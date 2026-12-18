@@ -97,6 +97,7 @@ function Live({
   const from = -half;
   const span = ms + window;
   const rows = etogramRows(state, subjects, ms);
+  const frame = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const following = useRef(true);
   const [behind, setBehind] = useState(false);
@@ -107,6 +108,8 @@ function Live({
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
+    // La línia fixa fa l'alçada de la cinta, sense la barra de desplaçament.
+    frame.current?.style.setProperty('--tape', `${String(el.clientHeight)}px`);
     if (selectedId !== shown.current) {
       shown.current = selectedId;
       // En tancar els detalls, es torna al moment present.
@@ -124,7 +127,7 @@ function Live({
   if (rows.length === 0 || rows.length > MAX_ROWS) return null;
   const now = (ms - from) / span;
   return (
-    <div className="live">
+    <div className="live" ref={frame}>
       <div
         ref={box}
         className="live-scroll"
@@ -152,10 +155,25 @@ function Live({
             {...(onSelect ? { onSelect } : {})}
           />
           <div className="live-blank" style={{ width: share(half / span) }} />
-          <div className="live-blank live-future" style={{ left: share(now) }} />
-          <div className="live-now" style={{ left: share(now) }} />
+          {behind && (
+            <>
+              <div className="live-blank live-future" style={{ left: share(now) }} />
+              <div className="live-now" style={{ left: share(now) }} />
+            </>
+          )}
         </div>
       </div>
+      {/*
+       * Mentre segueix el present, la línia i el futur no van amb la cinta sinó quiets al centre:
+       * el desplaçament s'arrodoneix a píxels sencers i la línia hi tremolaria. La cinta ja hi
+       * queda centrada (vegeu `from` i `span`).
+       */}
+      {!behind && (
+        <>
+          <div className="live-blank live-future live-fixed" />
+          <div className="live-now live-fixed" />
+        </>
+      )}
       {behind && (
         <div className="live-present">
           <IconButton
