@@ -39,7 +39,9 @@ import { LastEventButton, MethodPad } from './pads';
 import { Roster } from './Roster';
 
 /** Amb una classe sencera seria il·legible i prendria el lloc dels botons. */
-const MAX_ROWS = 16;
+const MAX_ROWS = 24;
+/** A partir d'aquí, les files s'aprimen perquè la línia de temps no creixi massa. */
+const DENSE_ROWS = 12;
 const CONTINUOUS_WINDOW = 120_000;
 const INTERVAL_WINDOW = 20;
 
@@ -127,7 +129,7 @@ function Live({
   if (rows.length === 0 || rows.length > MAX_ROWS) return null;
   const now = (ms - from) / span;
   return (
-    <div className="live" ref={frame}>
+    <div className="live" ref={frame} data-dense={rows.length > DENSE_ROWS || undefined}>
       <div
         ref={box}
         className="live-scroll"

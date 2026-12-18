@@ -63,7 +63,7 @@ export const recording = {
   'record.live.present': 'Tornar al moment present',
   'record.pause': 'Pausa',
   'record.resume': 'Continuar',
-  'record.paused': 'Sessió en pausa. El temps no compta.',
+  'record.paused': 'Sessió en pausa',
   'record.finish': 'Acabar',
   'record.finished': 'Sessió acabada i desada',
   'record.details': 'Detalls',

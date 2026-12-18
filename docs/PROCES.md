@@ -281,6 +281,13 @@ Tres peticions després de fer-la servir al mòbil i a l'ordinador.
 
 159 proves unitàries i 44 al navegador, totes bé. També s'ha provat amb el rellotge accelerat en mode continu i per intervals, al mòbil (360 i 390 px) i a l'ordinador (1024 i 1366 px), en clar i en fosc.
 
+### Ajustos (1.2.2)
+
+- **L'avís de pausa diu només «Sessió en pausa».** La segona frase («El temps no compta») sobrava: el rellotge aturat ja ho diu.
+- **L'eix de temps també surt al mòbil**, amb una marca cada 30 segons. Ocupa una línia de text petit i fa més fàcil situar cada registre respecte de la línia del present.
+- **Fins a 24 files a la línia de temps.** Abans s'amagava amb més de 16, i un protocol de 20 conductes es quedava sense línia de temps. Ara, a partir de 13 files, s'aprimen (5 px al mòbil, 8 px a l'ordinador) perquè no s'enduguin l'espai dels botons. Amb més de 24 (una classe sencera com a subjectes) continua amagada.
+- Per provar-ho s'ha fet un protocol de 20 conductes en quatre grups, que no forma part de l'app ni del repositori: s'importa a mà.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

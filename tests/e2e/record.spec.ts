@@ -28,7 +28,7 @@ test('pausa, desfer i tecles', async ({ page }) => {
 
   await page.clock.runFor(10_000);
   await page.keyboard.press('Space');
-  await expect(page.getByText('Sessió en pausa. El temps no compta.')).toBeVisible();
+  await expect(page.getByText('Sessió en pausa')).toBeVisible();
   await expect(talk).toBeDisabled();
   const shown = await page.getByRole('timer').textContent();
   await page.clock.runFor(60_000);

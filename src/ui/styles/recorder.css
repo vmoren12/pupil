@@ -219,10 +219,13 @@
   box-shadow: var(--float);
 }
 
-/* L'eix només a l'ordinador: al mòbil, l'espai és per als botons. */
 .live .etogram-axis {
-  display: none;
   height: 1rem;
+}
+
+/* L'etiqueta del començament (0:00) queda sencera. */
+.live-blank:not(.live-future) {
+  bottom: 1rem;
 }
 
 .live .etogram-axis span:first-child,
@@ -1075,6 +1078,19 @@
   cursor: pointer;
 }
 
+/* Amb moltes conductes (més de 12), files més primes: la línia de temps no s'enduu els botons. */
+.live[data-dense] .etogram {
+  gap: 2px;
+}
+
+.live[data-dense] .etogram-track {
+  height: 5px;
+}
+
+.live[data-dense] .etogram[data-focus] .etogram-track {
+  height: 8px;
+}
+
 @media (min-width: 900px) {
   .live .etogram {
     gap: 4px;
@@ -1094,13 +1110,16 @@
     margin-left: -3px;
   }
 
-  .live .etogram-axis {
-    display: block;
+  .live[data-dense] .etogram {
+    gap: 3px;
   }
 
-  /* L'etiqueta del començament (0:00) queda sencera. */
-  .live-blank:not(.live-future) {
-    bottom: 1rem;
+  .live[data-dense] .etogram-track {
+    height: 8px;
+  }
+
+  .live[data-dense] .etogram[data-focus] .etogram-track {
+    height: 11px;
   }
 }
 
