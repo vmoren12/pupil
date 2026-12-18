@@ -268,6 +268,18 @@ Quatre peticions després de provar-la en local.
 - **Repositori:** guia per contribuir, codi de conducta, política de seguretat amb avisos privats, plantilles d'incidència i de petició, registre de canvis i actualitzacions mensuals de dependències amb Dependabot. Les plantilles recorden que no s'hi han de posar mai dades d'alumnes.
 - El document de partida (el prompt) es queda fora del repositori.
 
+## La línia del present (1.2.0)
+
+Tres peticions després de fer-la servir al mòbil i a l'ordinador.
+
+- **Una línia fixa al centre marca el moment present.** La línia de temps funciona com una cinta que passa per sota de la línia, de dreta a esquerra. Cada registre apareix a la línia i se'n va cap a l'esquerra; una conducta d'estat creix fins a la línia mentre dura. A la dreta hi ha el minut que encara no ha passat, esvaït, i a l'esquerra del començament no hi ha res. Abans, el present era a la vora dreta i la franja saltava un cop per segon: costava veure on queia cada registre. Ara la cinta s'actualitza quatre cops per segon i llisca. La finestra és la mateixa (dos minuts, o vint intervals), però se'n veu la meitat cap enrere i la meitat cap endavant.
+- **La línia no fa trampa.** Si es desplaça la cinta enrere, la línia es mou amb el seu moment, no es queda al centre marcant un temps que no és el present. Mentre es mira enrere apareix un botó a la dreta, «Tornar al moment present». Tancar els detalls també hi torna.
+- **La cinta va de punta a punta** de la pantalla, sense marges, perquè la línia quedi exactament al mig.
+- **Marques més grans.** Al mòbil, files de 9 px i marques de 5 px d'ample (abans, 6 i 3). A l'ordinador, files de 13 px i marques de 7 px (abans, 10 i 3). Amb un registre obert, les files creixen 4 px més.
+- **L'avís de prova al mòbil** és més petit i va a la cantonada superior dreta, al costat del títol, amb més aire sobre el rellotge i els botons. Si no hi cap (amb el text al 200 %), passa a la línia de sota en lloc d'esborrar el títol. Pausa i Acabar mantenen la mida: són els botons que no es poden fallar.
+
+159 proves unitàries i 44 al navegador, totes bé. També s'ha provat amb el rellotge accelerat en mode continu i per intervals, al mòbil (360 i 390 px) i a l'ordinador (1024 i 1366 px), en clar i en fosc.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

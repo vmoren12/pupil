@@ -27,21 +27,25 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 var(--s3);
+  gap: 0.375rem var(--s3);
   padding: var(--s2) var(--s3);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
 
+/* Si el títol i l'avís de prova no hi caben, l'avís passa a sota (amb el text gran). */
 .recorder-title {
   display: flex;
   flex: 1 1 100%;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s2);
+  gap: 0.25rem var(--s2);
   min-width: 0;
 }
 
 .recorder-title h1 {
+  flex: 1 1 0;
+  min-width: 6rem;
   overflow: hidden;
   color: var(--ink-2);
   font-size: var(--text-s);
@@ -51,8 +55,20 @@
   white-space: nowrap;
 }
 
+/* Al mòbil, l'avís de prova és discret i va a la cantonada: no s'acosta als botons. */
 .recorder-title .tag {
   flex: 0 1 auto;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0 0.375rem;
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  white-space: nowrap;
+}
+
+.recorder-title .tag .icon {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .clock {
@@ -93,17 +109,29 @@
   transform-origin: left;
 }
 
-/* Tota la sessió en una franja que es desplaça de costat; es veuen els últims minuts. */
+/*
+ * Tota la sessió en una cinta que passa de dreta a esquerra per sota d'una línia fixa al mig: el
+ * moment present. Va de punta a punta de la pantalla perquè la línia quedi exactament al centre.
+ */
 .live {
+  position: relative;
   grid-area: live;
-  padding: var(--s2) var(--s3) var(--s1);
-  overflow-x: auto;
+  min-width: 0;
   background: var(--surface);
+}
+
+.live-scroll {
+  padding-block: var(--s2) var(--s1);
+  overflow-x: auto;
   scrollbar-width: thin;
 }
 
-.live:focus-visible {
+.live-scroll:focus-visible {
   outline-offset: -3px;
+}
+
+.live-tape {
+  position: relative;
 }
 
 .live .etogram {
@@ -112,13 +140,79 @@
 }
 
 .live .etogram-track {
-  height: 6px;
+  height: 9px;
+  border-radius: 0;
+}
+
+/* Abans del començament i després del present no hi ha res: la cinta s'hi esvaeix. */
+.live-blank {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 3;
+  background: var(--surface);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.live-future {
+  right: 0;
+  width: auto;
+  margin-left: 4px;
+}
+
+.live-now {
+  position: absolute;
+  inset-block: calc(-1 * var(--s2)) 0;
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.live-now::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 8px;
+  height: 5px;
+  background: var(--accent);
+}
+
+/* Les marques passen per sobre de la línia: un registre nou es veu sencer. */
+.live .mark {
+  z-index: 2;
+}
+
+.live .mark[data-selected='true'] {
+  z-index: 4;
+}
+
+.live-present {
+  position: absolute;
+  top: 50%;
+  right: var(--s2);
+  z-index: 5;
+  translate: 0 -50%;
+}
+
+.live-present .icon-button {
+  border: 1px solid var(--line-button);
+  background: var(--surface);
+  box-shadow: var(--float);
 }
 
 /* L'eix només a l'ordinador: al mòbil, l'espai és per als botons. */
 .live .etogram-axis {
   display: none;
   height: 1rem;
+}
+
+.live .etogram-axis span:first-child,
+.live .etogram-axis span:last-child:not(:first-child) {
+  translate: -50%;
 }
 
 .recorder-body {
@@ -678,6 +772,23 @@
   }
 
   .recorder-title h1 {
+    flex: 0 1 auto;
+  }
+
+  .recorder-title .tag {
+    gap: var(--s1);
+    margin-left: 0;
+    padding: 0.125rem 0.5rem;
+    font-size: var(--text-xs);
+    line-height: inherit;
+  }
+
+  .recorder-title .tag .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .recorder-title h1 {
     color: var(--ink);
     font-size: var(--text-m);
   }
@@ -691,7 +802,6 @@
     justify-content: flex-end;
   }
 
-  .live,
   .recorder-body {
     padding-inline: var(--s4);
   }
@@ -917,7 +1027,7 @@
 }
 
 .live .etogram[data-focus] .etogram-track {
-  height: 10px;
+  height: 13px;
 }
 
 .etogram[data-focus] .etogram-row:not([data-active]) .mark {
@@ -940,6 +1050,12 @@
   margin-left: -2px;
 }
 
+.live .mark-point,
+.live .mark-point[data-selected='true'] {
+  width: 5px;
+  margin-left: -2px;
+}
+
 .live .mark {
   cursor: pointer;
 }
@@ -950,15 +1066,26 @@
   }
 
   .live .etogram-track {
-    height: 10px;
+    height: 13px;
   }
 
   .live .etogram[data-focus] .etogram-track {
-    height: 14px;
+    height: 17px;
+  }
+
+  .live .mark-point,
+  .live .mark-point[data-selected='true'] {
+    width: 7px;
+    margin-left: -3px;
   }
 
   .live .etogram-axis {
     display: block;
+  }
+
+  /* L'etiqueta del començament (0:00) queda sencera. */
+  .live-blank:not(.live-future) {
+    bottom: 1rem;
   }
 }
 

@@ -68,10 +68,14 @@ function Clock({ state }: { state: RecorderState }) {
   );
 }
 
+const share = (n: number) => `${String(n * 100)}%`;
+
 /**
- * L'etograma que es va dibuixant mentre s'observa. Hi cap tota la sessió: es veuen els últims
- * minuts i es pot desplaçar enrere. Segueix el temps mentre no s'hi torni enrere a mà. Amb un
- * registre obert als detalls, el ressalta (la resta perd el color) i el porta a la vista.
+ * L'etograma que es va dibuixant mentre s'observa, com una cinta que passa per sota d'una línia fixa
+ * al centre: el moment present. Els registres neixen a la línia i se'n van cap a l'esquerra; a la
+ * dreta hi ha el temps que encara no ha passat. Hi cap tota la sessió i es pot desplaçar enrere;
+ * mentre no s'hi torni a mà, segueix el present. Amb un registre obert als detalls, el ressalta (la
+ * resta perd el color) i el porta al centre.
  */
 function Live({
   state,
@@ -84,13 +88,18 @@ function Live({
   selected?: BehaviorEvent | undefined;
   onSelect?: ((id: Id) => void) | undefined;
 }) {
-  const ms = useElapsed(state.session, 1000);
+  // Prou sovint perquè la cinta llisqui en lloc de saltar.
+  const ms = useElapsed(state.session, 250);
   const timing = intervalTiming(state.session.protocol.method);
   const window = timing ? timing.cycleMs * INTERVAL_WINDOW : CONTINUOUS_WINDOW;
-  const span = Math.max(ms, window);
+  // Mitja finestra abans del començament i mitja després del present: així el present queda al mig.
+  const half = window / 2;
+  const from = -half;
+  const span = ms + window;
   const rows = etogramRows(state, subjects, ms);
   const box = useRef<HTMLDivElement>(null);
   const following = useRef(true);
+  const [behind, setBehind] = useState(false);
   const shown = useRef<Id | null>(null);
   const selectedId = selected?.id ?? null;
   const startMs = selected?.startMs ?? 0;
@@ -103,9 +112,9 @@ function Live({
       // En tancar els detalls, es torna al moment present.
       if (selectedId === null) following.current = true;
       else {
-        const x = (startMs / span) * el.scrollWidth;
-        if (x < el.scrollLeft || x > el.scrollLeft + el.clientWidth - 16)
-          el.scrollLeft = x - el.clientWidth * 0.75;
+        const x = ((startMs - from) / span) * el.scrollWidth;
+        if (x < el.scrollLeft + 16 || x > el.scrollLeft + el.clientWidth - 16)
+          el.scrollLeft = x - el.clientWidth / 2;
         return;
       }
     }
@@ -113,33 +122,55 @@ function Live({
   });
 
   if (rows.length === 0 || rows.length > MAX_ROWS) return null;
+  const now = (ms - from) / span;
   return (
-    <div
-      ref={box}
-      className="live"
-      // Es pot desplaçar amb el teclat.
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-      tabIndex={0}
-      role="region"
-      aria-label={t('record.live')}
-      onScroll={(e) => {
-        const el = e.currentTarget;
-        following.current = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-      }}
-    >
-      <div style={{ width: `${String((span / window) * 100)}%` }}>
-        <Etogram
-          mini
-          axis
-          label={t('record.live')}
-          rows={rows}
-          from={0}
-          to={span}
-          tickSpan={window}
-          selectedId={selectedId}
-          {...(onSelect ? { onSelect } : {})}
-        />
+    <div className="live">
+      <div
+        ref={box}
+        className="live-scroll"
+        // Es pot desplaçar amb el teclat.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        role="region"
+        aria-label={t('record.live')}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          following.current = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+          setBehind(!following.current);
+        }}
+      >
+        <div className="live-tape" style={{ width: share(span / window) }}>
+          <Etogram
+            mini
+            axis
+            label={t('record.live')}
+            rows={rows}
+            from={from}
+            to={ms + half}
+            tickSpan={window}
+            selectedId={selectedId}
+            {...(onSelect ? { onSelect } : {})}
+          />
+          <div className="live-blank" style={{ width: share(half / span) }} />
+          <div className="live-blank live-future" style={{ left: share(now) }} />
+          <div className="live-now" style={{ left: share(now) }} />
+        </div>
       </div>
+      {behind && (
+        <div className="live-present">
+          <IconButton
+            icon="arrow_forward"
+            label={t('record.live.present')}
+            onClick={() => {
+              const el = box.current;
+              if (!el) return;
+              following.current = true;
+              setBehind(false);
+              el.scrollLeft = el.scrollWidth;
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

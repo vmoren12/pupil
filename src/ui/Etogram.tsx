@@ -8,7 +8,8 @@ const STEPS = [5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600].map((s) => s *
 function ticks(from: number, to: number, visible = to - from): number[] {
   const step = STEPS.find((s) => visible / s <= 7) ?? 7_200_000;
   const result: number[] = [];
-  for (let at = Math.ceil(from / step) * step; at <= to; at += step) result.push(at);
+  // No hi ha temps abans del començament.
+  for (let at = Math.max(0, Math.ceil(from / step) * step); at <= to; at += step) result.push(at);
   return result;
 }
 

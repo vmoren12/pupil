@@ -54,7 +54,7 @@ A **Observar** tries el protocol, el cas i el context de la sessió, i comences.
 - **Desfer** treu l’últim registre.
 - **Detalls** porta la marca de l’última conducta registrada i n’obre l’antecedent, la conseqüència i el comentari. Mantenir premuda una conducta fa el mateix.
 - Al plafó de detalls, les fletxes passen d’un registre a l’altre. **Registrat fins ara** desplega la llista sencera: tocant-ne un, en completes els detalls sense aturar el rellotge.
-- La línia de temps de dalt segueix el moment present. Per veure el que ha passat abans, desplaça-la cap a l’esquerra. El registre obert als detalls hi queda marcat i la resta perd el color.
+- A la línia de temps de dalt, la línia vertical del mig és el moment present: cada registre hi apareix i després se’n va cap a l’esquerra. Per veure el que ha passat abans, desplaça-la cap a l’esquerra; el botó de la fletxa la torna al present. El registre obert als detalls hi queda marcat i la resta perd el color.
 - La pausa atura el temps: el que passi mentrestant no compta.
 - Els mètodes per intervals avisen amb un so o una vibració quan toca mirar o anotar.
 

@@ -4,6 +4,18 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.2.0] - 2026-12-18
+
+### Canviat
+
+- La línia de temps del registre té una línia fixa al centre que marca el moment present: els registres hi apareixen i la cinta passa cap a l'esquerra. A la dreta, esvaït, el temps que encara no ha passat.
+- Les marques de la línia de temps són més grans.
+- Al mòbil, l'avís «Prova: no es desa res» és més petit i va a la cantonada superior dreta.
+
+### Afegit
+
+- Botó per tornar al moment present quan s'ha desplaçat la línia de temps enrere.
+
 ## [1.1.0] - 2026-12-18
 
 ### Canviat
@@ -30,6 +42,7 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.1.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/vmoren12/pupil/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/vmoren12/pupil/releases/tag/v1.1.0
 [1.0.0]: https://github.com/vmoren12/pupil/blob/main/docs/PROCES.md

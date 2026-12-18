@@ -60,6 +60,7 @@ export const recording = {
   'record.of': 'de {time}',
   'record.over': 'Temps previst completat',
   'record.live': 'Línia de temps de la sessió',
+  'record.live.present': 'Tornar al moment present',
   'record.pause': 'Pausa',
   'record.resume': 'Continuar',
   'record.paused': 'Sessió en pausa. El temps no compta.',
