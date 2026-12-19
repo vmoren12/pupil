@@ -682,6 +682,35 @@ a.list-row:focus-visible {
   margin-top: 1.5rem;
 }
 
+/* Grups de codis: nom i interruptors en una filera; què fa cada interruptor, a sota. */
+.group-fields {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.group-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
+.group-hints {
+  display: grid;
+  gap: 0.125rem;
+  max-width: 70ch;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  list-style: none;
+}
+
+.group-hints b {
+  font-weight: 600;
+}
+
 .edit-fields {
   display: grid;
   /* 9,5rem és el mínim perquè una data no surti tallada. */
@@ -1156,6 +1185,20 @@ tr[data-selected='true'] {
   .edit-row > .icon-button {
     justify-self: end;
     margin-top: 0;
+  }
+
+  /* Els dos interruptors no hi caben de costat amb l'etiqueta al davant: etiqueta a sobre. */
+  .group-switches {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  }
+
+  .group-switches .switch {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-block: 0.25rem;
   }
 
   .subject-fields > :last-child,

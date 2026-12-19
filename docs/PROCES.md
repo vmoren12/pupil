@@ -302,6 +302,10 @@ Tres peticions després de fer-la servir al mòbil i a l'ordinador.
 
 45 proves al navegador (una de nova, per a desfer un grup) i 159 unitàries, totes bé.
 
+## Grups de codis més nets (1.3.1)
+
+Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el bloc quedava desordenat. Ara el nom i els interruptors van en una sola filera, i les dues ajudes, en lletra petita i encapçalades pel nom de l'interruptor, en una filera a sota. Cada ajuda continua sent la descripció accessible del seu interruptor. Al mòbil no hi caben de costat amb l'etiqueta al davant, així que l'etiqueta va a sobre i els dos interruptors fan dues columnes; amb el text al 200 % passen a una columna. L'interruptor ja no porta ajuda pròpia: la rep per `describedBy`.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

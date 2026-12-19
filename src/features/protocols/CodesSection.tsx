@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { newId } from '../../domain/id';
 import { createCode } from '../../domain/protocol';
 import type { BehaviorCode, CodeGroup, Id, Protocol } from '../../domain/types';
@@ -84,6 +84,7 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
     const fresh: CodeGroup = { id: newId(), name: '', exclusive: true, exhaustive: false };
     onChange((p) => ({ groups: [...p.groups, fresh] }));
   };
+  const hintId = useId();
   const undoToast = useRef(0);
   // «Desfer» actua sobre aquest esborrany: fora de la pantalla ja no tindria efecte segur.
   useEffect(
@@ -133,32 +134,48 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
         <ul className="edit-list">
           {groups.map((g) => (
             <li key={g.id} className="edit-row">
-              <div className="row">
-                <TextField
-                  label={t('groups.name')}
-                  value={g.name}
-                  onChange={(name) => {
-                    patch(g.id, { name });
-                  }}
-                />
-                <Switch
-                  label={t('groups.exclusive')}
-                  hint={t('groups.exclusive.hint')}
-                  checked={g.exclusive}
-                  onChange={(exclusive) => {
-                    patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
-                  }}
-                />
-                {g.exclusive && (
-                  <Switch
-                    label={t('groups.exhaustive')}
-                    hint={t('groups.exhaustive.hint')}
-                    checked={g.exhaustive}
-                    onChange={(exhaustive) => {
-                      patch(g.id, { exhaustive });
+              <div className="group-fields">
+                <div className="row">
+                  <TextField
+                    label={t('groups.name')}
+                    value={g.name}
+                    onChange={(name) => {
+                      patch(g.id, { name });
                     }}
                   />
-                )}
+                  <div className="group-switches">
+                    <Switch
+                      label={t('groups.exclusive')}
+                      describedBy={`${hintId}-${g.id}-a`}
+                      checked={g.exclusive}
+                      onChange={(exclusive) => {
+                        patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
+                      }}
+                    />
+                    {g.exclusive && (
+                      <Switch
+                        label={t('groups.exhaustive')}
+                        describedBy={`${hintId}-${g.id}-b`}
+                        checked={g.exhaustive}
+                        onChange={(exhaustive) => {
+                          patch(g.id, { exhaustive });
+                        }}
+                      />
+                    )}
+                  </div>
+                </div>
+                <ul className="group-hints">
+                  <li>
+                    <b>{t('groups.exclusive')}:</b>{' '}
+                    <span id={`${hintId}-${g.id}-a`}>{t('groups.exclusive.hint')}</span>
+                  </li>
+                  {g.exclusive && (
+                    <li>
+                      <b>{t('groups.exhaustive')}:</b>{' '}
+                      <span id={`${hintId}-${g.id}-b`}>{t('groups.exhaustive.hint')}</span>
+                    </li>
+                  )}
+                </ul>
               </div>
               <IconButton
                 icon="delete"
