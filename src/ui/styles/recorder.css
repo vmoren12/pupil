@@ -132,6 +132,7 @@
 
 .live-tape {
   position: relative;
+  will-change: transform;
 }
 
 .live .etogram {
@@ -219,8 +220,10 @@
   box-shadow: var(--float);
 }
 
+/* Les etiquetes de les vores no fan créixer la cinta: si ho fessin, s'aturaria cada 30 segons. */
 .live .etogram-axis {
   height: 1rem;
+  overflow-x: clip;
 }
 
 /* L'etiqueta del començament (0:00) queda sencera. */

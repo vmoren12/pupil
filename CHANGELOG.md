@@ -4,6 +4,12 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.2.3] - 2026-12-19
+
+### Corregit
+
+- La línia de temps del registre s'aturava un moment cada vegada que hi entrava una marca de temps (cada 30 segons). Ara llisca de manera contínua, fotograma a fotograma.
+
 ## [1.2.2] - 2026-12-18
 
 ### Canviat
@@ -56,7 +62,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.2...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.3...HEAD
+[1.2.3]: https://github.com/vmoren12/pupil/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/vmoren12/pupil/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/vmoren12/pupil/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/vmoren12/pupil/compare/v1.1.0...v1.2.0

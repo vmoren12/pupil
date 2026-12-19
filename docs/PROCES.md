@@ -288,6 +288,12 @@ Tres peticions després de fer-la servir al mòbil i a l'ordinador.
 - **Fins a 24 files a la línia de temps.** Abans s'amagava amb més de 16, i un protocol de 20 conductes es quedava sense línia de temps. Ara, a partir de 13 files, s'aprimen (5 px al mòbil, 8 px a l'ordinador) perquè no s'enduguin l'espai dels botons. Amb més de 24 (una classe sencera com a subjectes) continua amagada.
 - Per provar-ho s'ha fet un protocol de 20 conductes en quatre grups, que no forma part de l'app ni del repositori: s'importa a mà.
 
+### Moviment continu (1.2.3)
+
+- **S'aturava cada 30 segons.** Quan una etiqueta de l'eix (1:00, 1:30…) entrava per la vora dreta, la meitat del text sortia de la cinta i el navegador allargava l'espai desplaçable uns 15 px. Com que la cinta s'alineava amb el final d'aquest espai, saltava endavant i es quedava quieta més d'un segon, fins que l'etiqueta tornava a cabre. Ara l'eix retalla les etiquetes de les vores i la posició es calcula a partir del temps, no del final de l'espai desplaçable.
+- **Ara llisca fotograma a fotograma.** Abans avançava quatre cops per segon, a salts de 3 px. El navegador només desplaça a píxels sencers, i al mòbil això vol dir un salt de píxel cada terç de segon. Ara, a cada fotograma, el desplaçament fa els píxels sencers i una translació fa la resta. El contingut (marques i barres) es redibuixa deu cops per segon i la cinta arriba un segon més enllà del present, perquè sempre hi hagi on avançar. Mesurat a passos de 50 ms des del començament, travessant el 0:30 i l'1:00: avança sempre el mateix tros i la línia del present no es mou ni un píxel.
+- **No se'n va del present per error.** Com que ara la cinta es mou sola a cada fotograma, s'ha de distingir quan la desplaça la persona. Amb el dit o el ratolí a sobre, s'espera. Amb la roda, el teclat o el dit cap enrere, deixa de seguir el present i apareix el botó per tornar-hi. Si el plafó de detalls estreny la cinta, o es toca una marca recent, continua seguint-lo.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

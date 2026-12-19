@@ -71,13 +71,18 @@ function Clock({ state }: { state: RecorderState }) {
 }
 
 const share = (n: number) => `${String(n * 100)}%`;
+/** La cinta arriba una mica més enllà del present: entre dues actualitzacions, s'hi pot avançar. */
+const LEAD_MS = 1000;
 
 /**
  * L'etograma que es va dibuixant mentre s'observa, com una cinta que passa per sota d'una línia fixa
  * al centre: el moment present. Els registres neixen a la línia i se'n van cap a l'esquerra; a la
  * dreta hi ha el temps que encara no ha passat. Hi cap tota la sessió i es pot desplaçar enrere;
- * mentre no s'hi torni a mà, segueix el present. Amb un registre obert als detalls, el ressalta (la
- * resta perd el color) i el porta al centre.
+ * mentre no s'hi toqui, segueix el present. Amb un registre obert als detalls, el ressalta (la resta
+ * perd el color) i el porta al centre.
+ *
+ * El contingut es redibuixa deu cops per segon, però la cinta es mou a cada fotograma: el
+ * desplaçament fa els píxels sencers i una translació, la resta. Així llisca sense salts.
  */
 function Live({
   state,
@@ -90,22 +95,69 @@ function Live({
   selected?: BehaviorEvent | undefined;
   onSelect?: ((id: Id) => void) | undefined;
 }) {
-  // Prou sovint perquè la cinta llisqui en lloc de saltar.
-  const ms = useElapsed(state.session, 250);
-  const timing = intervalTiming(state.session.protocol.method);
+  const { session } = state;
+  const ms = useElapsed(session, 100);
+  const timing = intervalTiming(session.protocol.method);
   const window = timing ? timing.cycleMs * INTERVAL_WINDOW : CONTINUOUS_WINDOW;
   // Mitja finestra abans del començament i mitja després del present: així el present queda al mig.
   const half = window / 2;
   const from = -half;
-  const span = ms + window;
+  const span = ms + window + LEAD_MS;
   const rows = etogramRows(state, subjects, ms);
   const frame = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const tape = useRef<HTMLDivElement>(null);
   const following = useRef(true);
+  /** Hi ha un dit, el ratolí o el teclat a sobre: si la cinta es desplaça, ho fa la persona. */
+  const held = useRef(false);
+  const release = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** Quan la persona ha tocat la cinta per última vegada: un gest encara pot fer-la córrer una estona. */
+  const touched = useRef(-Infinity);
   const [behind, setBehind] = useState(false);
   const shown = useRef<Id | null>(null);
   const selectedId = selected?.id ?? null;
   const startMs = selected?.startMs ?? 0;
+
+  /** Desplaçament que deixa al centre el present d'ara mateix, no el de l'últim dibuix. */
+  const target = useCallback(() => {
+    const el = box.current;
+    if (!el) return 0;
+    const live = effectiveAt(session, Math.max(now(), session.pauses.at(-1)?.endedAt ?? 0));
+    return (live / window) * el.clientWidth;
+  }, [session, window]);
+  const place = useCallback(() => {
+    const el = box.current;
+    if (!el) return;
+    const x = target();
+    el.scrollLeft = Math.floor(x);
+    const rest = Math.min(x - el.scrollLeft, 40);
+    if (tape.current)
+      tape.current.style.transform = rest > 0 ? `translateX(${String(-rest)}px)` : '';
+  }, [target]);
+  const leave = useCallback(() => {
+    following.current = false;
+    if (tape.current) tape.current.style.transform = '';
+    setBehind(true);
+  }, []);
+  const rejoin = useCallback(() => {
+    following.current = true;
+    setBehind(false);
+    place();
+  }, [place]);
+
+  useEffect(() => {
+    let id = 0;
+    const tick = () => {
+      // Amb el dit o el ratolí a sobre, s'espera: si la persona arrossega, no se li treu la cinta.
+      if (following.current && !held.current) place();
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(id);
+      clearTimeout(release.current);
+    };
+  }, [place]);
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -114,22 +166,43 @@ function Live({
     frame.current?.style.setProperty('--tape', `${String(el.clientHeight)}px`);
     if (selectedId !== shown.current) {
       shown.current = selectedId;
-      // En tancar els detalls, es torna al moment present.
-      if (selectedId === null) following.current = true;
+      // En tancar els detalls, es torna al moment present. L'estat depèn del desplaçament, que
+      // només es pot llegir un cop dibuixat.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (selectedId === null) rejoin();
       else {
         const x = ((startMs - from) / span) * el.scrollWidth;
-        if (x < el.scrollLeft + 16 || x > el.scrollLeft + el.clientWidth - 16)
+        if (x < el.scrollLeft + 16 || x > el.scrollLeft + el.clientWidth - 16) {
+          leave();
           el.scrollLeft = x - el.clientWidth / 2;
+        }
         return;
       }
     }
-    if (following.current) el.scrollLeft = el.scrollWidth;
+    if (following.current && !held.current) place();
   });
 
+  /** En deixar anar la cinta: si s'ha tornat fins al present, el torna a seguir. */
+  const letGo = () => {
+    held.current = false;
+    touched.current = performance.now();
+    const el = box.current;
+    if (el && !following.current && el.scrollLeft >= target() - 8) rejoin();
+  };
+  /** La roda i el teclat no tenen final: es dona per acabat quan fa una estona que no hi ha res. */
+  const nudge = () => {
+    held.current = true;
+    touched.current = performance.now();
+    clearTimeout(release.current);
+    release.current = globalThis.setTimeout(letGo, 400);
+  };
+
   if (rows.length === 0 || rows.length > MAX_ROWS) return null;
-  const now = (ms - from) / span;
+  const present = (ms - from) / span;
   return (
     <div className="live" ref={frame} data-dense={rows.length > DENSE_ROWS || undefined}>
+      {/* Els gestos només serveixen per saber si la persona desplaça la cinta. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         ref={box}
         className="live-scroll"
@@ -139,19 +212,41 @@ function Live({
         role="region"
         aria-label={t('record.live')}
         onScroll={(e) => {
-          const el = e.currentTarget;
-          following.current = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-          setBehind(!following.current);
+          // Deixa de seguir el present quan la persona porta la cinta cap enrere (també amb l'impuls
+          // d'un gest just acabat). El que fa el navegador sol, com quan el plafó de detalls
+          // estreny la cinta, no compta.
+          const byHand = held.current || performance.now() - touched.current < 1500;
+          if (byHand && following.current && e.currentTarget.scrollLeft < target() - 8) leave();
+        }}
+        onPointerDown={() => {
+          held.current = true;
+          // Si s'arrossega la barra de desplaçament, el botó es deixa anar fora de la cinta.
+          globalThis.addEventListener('pointerup', letGo, { once: true });
+        }}
+        onTouchStart={() => {
+          held.current = true;
+        }}
+        onTouchEnd={letGo}
+        onTouchCancel={letGo}
+        // La roda i el teclat desplacen amb una animació, que la cinta aturaria si encara seguís el
+        // present: cap enrere, el deixa de seguir de seguida.
+        onWheel={(e) => {
+          nudge();
+          if (e.deltaX < 0 || (e.shiftKey && e.deltaY < 0)) leave();
+        }}
+        onKeyDown={(e) => {
+          nudge();
+          if (['ArrowLeft', 'PageUp', 'Home'].includes(e.key)) leave();
         }}
       >
-        <div className="live-tape" style={{ width: share(span / window) }}>
+        <div ref={tape} className="live-tape" style={{ width: share(span / window) }}>
           <Etogram
             mini
             axis
             label={t('record.live')}
             rows={rows}
             from={from}
-            to={ms + half}
+            to={ms + half + LEAD_MS}
             tickSpan={window}
             selectedId={selectedId}
             {...(onSelect ? { onSelect } : {})}
@@ -159,16 +254,15 @@ function Live({
           <div className="live-blank" style={{ width: share(half / span) }} />
           {behind && (
             <>
-              <div className="live-blank live-future" style={{ left: share(now) }} />
-              <div className="live-now" style={{ left: share(now) }} />
+              <div className="live-blank live-future" style={{ left: share(present) }} />
+              <div className="live-now" style={{ left: share(present) }} />
             </>
           )}
         </div>
       </div>
       {/*
-       * Mentre segueix el present, la línia i el futur no van amb la cinta sinó quiets al centre:
-       * el desplaçament s'arrodoneix a píxels sencers i la línia hi tremolaria. La cinta ja hi
-       * queda centrada (vegeu `from` i `span`).
+       * Mentre segueix el present, la línia i el futur no van amb la cinta sinó quiets al centre, i
+       * és la cinta la que hi llisca per sota.
        */}
       {!behind && (
         <>
@@ -178,17 +272,7 @@ function Live({
       )}
       {behind && (
         <div className="live-present">
-          <IconButton
-            icon="arrow_forward"
-            label={t('record.live.present')}
-            onClick={() => {
-              const el = box.current;
-              if (!el) return;
-              following.current = true;
-              setBehind(false);
-              el.scrollLeft = el.scrollWidth;
-            }}
-          />
+          <IconButton icon="arrow_forward" label={t('record.live.present')} onClick={rejoin} />
         </div>
       )}
     </div>
