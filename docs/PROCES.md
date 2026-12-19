@@ -306,6 +306,11 @@ Tres peticions després de fer-la servir al mòbil i a l'ordinador.
 
 Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el bloc quedava desordenat. Ara el nom i els interruptors van en una sola filera, i les dues ajudes, en lletra petita i encapçalades pel nom de l'interruptor, en una filera a sota. Cada ajuda continua sent la descripció accessible del seu interruptor. Al mòbil no hi caben de costat amb l'etiqueta al davant, així que l'etiqueta va a sobre i els dos interruptors fan dues columnes; amb el text al 200 % passen a una columna. L'interruptor ja no porta ajuda pròpia: la rep per `describedBy`.
 
+## Grups de codis: ajudes un sol cop (1.3.2)
+
+- **Les ajudes surten una vegada**, sota la descripció dels grups: repetides a cada grup, amb dos o tres grups ja eren soroll. Cada interruptor de cada grup apunta a la mateixa ajuda com a descripció accessible.
+- **«Sempre n'hi ha una» sempre es veu.** Abans desapareixia quan «Només una alhora» estava apagat, i la filera canviava de forma. Ara es veu desactivat (etiqueta grisa, interruptor esvaït), però es pot tocar: no canvia i un avís diu «Per fer servir «Sempre n'hi ha una», primer cal activar «Només una alhora».». Es marca amb `aria-disabled` i no amb `disabled`, perquè un control desactivat de debò no rep el toc i no es podria explicar res. L'ajuda també ho diu.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

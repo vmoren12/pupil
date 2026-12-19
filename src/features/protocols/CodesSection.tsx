@@ -129,53 +129,57 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
         </Button>
       }
     >
-      <p className="muted">{t('groups.text')}</p>
+      <div className="group-intro">
+        <p className="muted">{t('groups.text')}</p>
+        <ul className="group-hints">
+          <li>
+            <b>{t('groups.exclusive')}:</b>{' '}
+            <span id={`${hintId}-a`}>{t('groups.exclusive.hint')}</span>
+          </li>
+          <li>
+            <b>{t('groups.exhaustive')}:</b>{' '}
+            <span id={`${hintId}-b`}>{t('groups.exhaustive.hint')}</span>
+          </li>
+        </ul>
+      </div>
       {groups.length > 0 && (
         <ul className="edit-list">
           {groups.map((g) => (
             <li key={g.id} className="edit-row">
-              <div className="group-fields">
-                <div className="row">
-                  <TextField
-                    label={t('groups.name')}
-                    value={g.name}
-                    onChange={(name) => {
-                      patch(g.id, { name });
+              <div className="row">
+                <TextField
+                  label={t('groups.name')}
+                  value={g.name}
+                  onChange={(name) => {
+                    patch(g.id, { name });
+                  }}
+                />
+                <div className="group-switches">
+                  <Switch
+                    label={t('groups.exclusive')}
+                    describedBy={`${hintId}-a`}
+                    checked={g.exclusive}
+                    onChange={(exclusive) => {
+                      patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
                     }}
                   />
-                  <div className="group-switches">
-                    <Switch
-                      label={t('groups.exclusive')}
-                      describedBy={`${hintId}-${g.id}-a`}
-                      checked={g.exclusive}
-                      onChange={(exclusive) => {
-                        patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
-                      }}
-                    />
-                    {g.exclusive && (
-                      <Switch
-                        label={t('groups.exhaustive')}
-                        describedBy={`${hintId}-${g.id}-b`}
-                        checked={g.exhaustive}
-                        onChange={(exhaustive) => {
-                          patch(g.id, { exhaustive });
-                        }}
-                      />
-                    )}
-                  </div>
+                  {/* Sempre visible; sense «Només una alhora» no té sentit i ho diu si es toca. */}
+                  <Switch
+                    label={t('groups.exhaustive')}
+                    describedBy={`${hintId}-b`}
+                    checked={g.exclusive && g.exhaustive}
+                    onChange={(exhaustive) => {
+                      patch(g.id, { exhaustive });
+                    }}
+                    onBlocked={
+                      g.exclusive
+                        ? undefined
+                        : () => {
+                            showToast(t('groups.exhaustive.locked'));
+                          }
+                    }
+                  />
                 </div>
-                <ul className="group-hints">
-                  <li>
-                    <b>{t('groups.exclusive')}:</b>{' '}
-                    <span id={`${hintId}-${g.id}-a`}>{t('groups.exclusive.hint')}</span>
-                  </li>
-                  {g.exclusive && (
-                    <li>
-                      <b>{t('groups.exhaustive')}:</b>{' '}
-                      <span id={`${hintId}-${g.id}-b`}>{t('groups.exhaustive.hint')}</span>
-                    </li>
-                  )}
-                </ul>
               </div>
               <IconButton
                 icon="delete"

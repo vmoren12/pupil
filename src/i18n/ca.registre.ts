@@ -230,7 +230,9 @@ export const recording = {
     'Quan comença una conducta d’estat del grup, la que durava s’acaba sola.',
   'groups.exhaustive': 'Sempre n’hi ha una',
   'groups.exhaustive.hint':
-    'Sempre n’hi ha una en curs: tornar a tocar la que dura no l’atura, només s’acaba quan en comença una altra.',
+    'Sempre n’hi ha una en curs: tornar a tocar la que dura no l’atura, només s’acaba quan en comença una altra. Cal tenir activat «Només una alhora».',
+  'groups.exhaustive.locked':
+    'Per fer servir «Sempre n’hi ha una», primer cal activar «Només una alhora».',
   'groups.deleted': 'Grup «{name}» esborrat',
   'params.planned': 'Durada prevista',
   'params.minutes': 'Minuts de sessió',

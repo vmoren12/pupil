@@ -682,11 +682,15 @@ a.list-row:focus-visible {
   margin-top: 1.5rem;
 }
 
-/* Grups de codis: nom i interruptors en una filera; què fa cada interruptor, a sota. */
-.group-fields {
+/* Grups de codis: què fa cada interruptor, un sol cop sota la descripció; després, cada
+   grup amb el nom i els interruptors en una filera. */
+.group-intro {
   display: grid;
   gap: var(--s2);
-  min-width: 0;
+}
+
+.group-intro > p {
+  margin: 0;
 }
 
 .group-switches {

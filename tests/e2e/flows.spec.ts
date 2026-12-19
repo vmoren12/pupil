@@ -21,7 +21,15 @@ test('esborrar un grup es pot desfer, amb els codis que en formaven part', async
   await expect(page.getByRole('switch', { name: 'Només una alhora' })).toHaveAccessibleDescription(
     /la que durava s’acaba sola/,
   );
-  await page.getByRole('switch', { name: 'Sempre n’hi ha una' }).check();
+  // «Sempre n’hi ha una» sempre es veu; sense l'altre, no canvia i diu què cal fer.
+  const always = page.getByRole('switch', { name: 'Sempre n’hi ha una' });
+  await page.getByRole('switch', { name: 'Només una alhora' }).uncheck();
+  await expect(always).toHaveAttribute('aria-disabled', 'true');
+  await always.click({ force: true });
+  await expect(page.getByText('primer cal activar «Només una alhora»')).toBeVisible();
+  await expect(always).not.toBeChecked();
+  await page.getByRole('switch', { name: 'Només una alhora' }).check();
+  await always.check();
   await page.locator('.code-header', { hasText: 'Fora de la tasca' }).click();
   const group = page.getByRole('combobox', { name: 'Grup' });
   await group.click();

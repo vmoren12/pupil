@@ -384,6 +384,16 @@ input::placeholder {
   translate: 1rem;
 }
 
+/* Es pot tocar (i explica per què no canvia), però es veu desactivat. */
+.switch:has(input[aria-disabled='true']) {
+  color: var(--ink-2);
+  cursor: not-allowed;
+}
+
+.switch input[aria-disabled='true'] + i {
+  opacity: 0.45;
+}
+
 .switch input:focus-visible + i {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

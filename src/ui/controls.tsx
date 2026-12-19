@@ -328,6 +328,7 @@ export function Switch({
   describedBy,
   checked,
   onChange,
+  onBlocked,
 }: {
   label: string;
   icon?: IconName;
@@ -335,6 +336,11 @@ export function Switch({
   describedBy?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /**
+   * Si hi és, l'interruptor es veu desactivat però es pot tocar: no canvia i, en lloc
+   * d'això, es crida aquesta funció per explicar què cal fer abans.
+   */
+  onBlocked?: () => void;
 }) {
   return (
     <label className="switch">
@@ -345,8 +351,10 @@ export function Switch({
         role="switch"
         checked={checked}
         aria-describedby={describedBy}
+        aria-disabled={onBlocked ? true : undefined}
         onChange={(e) => {
-          onChange(e.target.checked);
+          if (onBlocked) onBlocked();
+          else onChange(e.target.checked);
         }}
       />
       <i aria-hidden="true" />
