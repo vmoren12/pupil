@@ -325,15 +325,19 @@ export function Chips({
 export function Switch({
   label,
   icon,
+  hint,
   checked,
   onChange,
 }: {
   label: string;
   icon?: IconName;
+  /** Una frase que explica què fa, sota l'interruptor. */
+  hint?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
 }) {
-  return (
+  const hintId = useId();
+  const control = (
     <label className="switch">
       {icon && <Icon name={icon} />}
       <span>{label}</span>
@@ -341,12 +345,20 @@ export function Switch({
         type="checkbox"
         role="switch"
         checked={checked}
+        aria-describedby={hint ? hintId : undefined}
         onChange={(e) => {
           onChange(e.target.checked);
         }}
       />
       <i aria-hidden="true" />
     </label>
+  );
+  if (!hint) return control;
+  return (
+    <div className="switch-field">
+      {control}
+      <small id={hintId}>{hint}</small>
+    </div>
   );
 }
 

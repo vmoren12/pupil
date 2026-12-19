@@ -13,6 +13,34 @@ test('adaptar una plantilla en crea una còpia editable i no toca l’original',
   await expect(page.getByRole('link', { name: /Interacció entre iguals al pati/ })).toBeVisible();
 });
 
+test('esborrar un grup es pot desfer, amb els codis que en formaven part', async ({ page }) => {
+  await createProtocol(page, 'Aula', ['Dins de la tasca', 'Fora de la tasca']);
+  await page.getByRole('button', { name: 'Afegir un grup' }).click();
+  await page.getByLabel('Nom del grup').fill('Implicació');
+  // Els interruptors expliquen què fan.
+  await expect(page.getByRole('switch', { name: 'Només una alhora' })).toHaveAccessibleDescription(
+    /la que durava s’acaba sola/,
+  );
+  await page.getByRole('switch', { name: 'Sempre n’hi ha una' }).check();
+  await page.locator('.code-header', { hasText: 'Fora de la tasca' }).click();
+  const group = page.getByRole('combobox', { name: 'Grup' });
+  await group.click();
+  await page.getByRole('option', { name: 'Implicació' }).click();
+  await expect(group).toContainText('Implicació');
+
+  await page.getByRole('button', { name: 'Esborrar Implicació' }).click();
+  await expect(page.getByLabel('Nom del grup')).toHaveCount(0);
+  // Sense cap grup, el camp de la conducta desapareix.
+  await expect(group).toHaveCount(0);
+  await page.getByRole('button', { name: 'Desfer' }).click();
+  await expect(page.getByLabel('Nom del grup')).toHaveValue('Implicació');
+  await expect(page.getByRole('switch', { name: 'Sempre n’hi ha una' })).toBeChecked();
+  await expect(group).toContainText('Implicació');
+  await saved(page);
+  await page.reload();
+  await expect(page.getByLabel('Nom del grup')).toHaveValue('Implicació');
+});
+
 test('el desplegable es fa servir amb el teclat i amb el ratolí', async ({ page }) => {
   await open(page, '#/protocols/nou');
   const select = page.getByRole('combobox', { name: 'Mètode de registre' });

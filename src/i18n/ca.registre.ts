@@ -226,7 +226,12 @@ export const recording = {
   'groups.name': 'Nom del grup',
   'groups.unnamed': 'Grup sense nom',
   'groups.exclusive': 'Només una alhora',
+  'groups.exclusive.hint':
+    'Quan comença una conducta d’estat del grup, la que durava s’acaba sola.',
   'groups.exhaustive': 'Sempre n’hi ha una',
+  'groups.exhaustive.hint':
+    'Sempre n’hi ha una en curs: tornar a tocar la que dura no l’atura, només s’acaba quan en comença una altra.',
+  'groups.deleted': 'Grup «{name}» esborrat',
   'params.planned': 'Durada prevista',
   'params.minutes': 'Minuts de sessió',
   'params.merge': 'Unir episodis separats per menys de',

@@ -389,6 +389,18 @@ input::placeholder {
   outline-offset: 2px;
 }
 
+.switch-field {
+  display: grid;
+  align-content: start;
+  max-width: 22rem;
+}
+
+.switch-field > small {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
 .search {
   position: relative;
   max-width: 22rem;

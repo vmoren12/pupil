@@ -294,6 +294,14 @@ Tres peticions després de fer-la servir al mòbil i a l'ordinador.
 - **Ara llisca fotograma a fotograma.** Abans avançava quatre cops per segon, a salts de 3 px. El navegador només desplaça a píxels sencers, i al mòbil això vol dir un salt de píxel cada terç de segon. Ara, a cada fotograma, el desplaçament fa els píxels sencers i una translació fa la resta. El contingut (marques i barres) es redibuixa deu cops per segon i la cinta arriba un segon més enllà del present, perquè sempre hi hagi on avançar. Mesurat a passos de 50 ms des del començament, travessant el 0:30 i l'1:00: avança sempre el mateix tros i la línia del present no es mou ni un píxel.
 - **No se'n va del present per error.** Com que ara la cinta es mou sola a cada fotograma, s'ha de distingir quan la desplaça la persona. Amb el dit o el ratolí a sobre, s'espera. Amb la roda, el teclat o el dit cap enrere, deixa de seguir el present i apareix el botó per tornar-hi. Si el plafó de detalls estreny la cinta, o es toca una marca recent, continua seguint-lo.
 
+## Logotip nou i grups de codis (1.3.0)
+
+- **Logotip nou** (`pupil-02.svg`, de l'autor): una P de traç gruixut i cantonades rectes, amb l'ull dins del bucle, sobre un quadrat salmó rosat sense arrodonir, a joc amb els botons. Substitueix `public/icona.svg`. L'script de les icones ara llegeix la mida i el color de fons del mateix SVG, i l'emmascarable deixa un marge del 10 % perquè el dibuix quedi dins de la zona segura d'Android.
+- **Els interruptors dels grups s'expliquen.** Sota «Només una alhora»: quan comença una conducta d'estat del grup, la que durava s'acaba sola. Sota «Sempre n'hi ha una»: tornar a tocar la que dura no l'atura, només s'acaba quan en comença una altra. Són les dues regles que aplica el registre. L'ajuda és part de la descripció accessible de l'interruptor.
+- **Esborrar un grup es pot desfer**, com un codi: l'avís porta «Desfer», que torna el grup al mateix lloc, amb el nom i les opcions, i hi torna a posar les conductes que en formaven part (si no s'han canviat de grup mentrestant).
+
+45 proves al navegador (una de nova, per a desfer un grup) i 159 unitàries, totes bé.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { newId } from '../../domain/id';
 import { createCode } from '../../domain/protocol';
 import type { BehaviorCode, CodeGroup, Id, Protocol } from '../../domain/types';
 import { t } from '../../i18n';
+import { dismissToast, showToast } from '../../state/ui';
 import { Button, IconButton, Switch, TextField } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { CodeTile, Section } from '../../ui/layout';
@@ -83,11 +84,39 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
     const fresh: CodeGroup = { id: newId(), name: '', exclusive: true, exhaustive: false };
     onChange((p) => ({ groups: [...p.groups, fresh] }));
   };
-  const remove = (id: Id) => {
-    onChange((p) => ({
-      groups: p.groups.filter((g) => g.id !== id),
-      codes: p.codes.map((c) => (c.groupId === id ? { ...c, groupId: null } : c)),
-    }));
+  const undoToast = useRef(0);
+  // «Desfer» actua sobre aquest esborrany: fora de la pantalla ja no tindria efecte segur.
+  useEffect(
+    () => () => {
+      dismissToast(undoToast.current);
+    },
+    [],
+  );
+  /** Els codis que hi havia al grup en tornen a formar part en desfer, si no s'han mogut a un altre. */
+  const remove = (group: CodeGroup) => {
+    const index = groups.findIndex((g) => g.id === group.id);
+    let members: Id[] = [];
+    onChange((p) => {
+      members = p.codes.filter((c) => c.groupId === group.id).map((c) => c.id);
+      return {
+        groups: p.groups.filter((g) => g.id !== group.id),
+        codes: p.codes.map((c) => (c.groupId === group.id ? { ...c, groupId: null } : c)),
+      };
+    });
+    undoToast.current = showToast(
+      t('groups.deleted', { name: group.name || t('groups.unnamed') }),
+      {
+        label: t('common.undo'),
+        run: () => {
+          onChange((p) => ({
+            groups: p.groups.toSpliced(index, 0, group),
+            codes: p.codes.map((c) =>
+              members.includes(c.id) && c.groupId === null ? { ...c, groupId: group.id } : c,
+            ),
+          }));
+        },
+      },
+    );
   };
   return (
     <Section
@@ -114,6 +143,7 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
                 />
                 <Switch
                   label={t('groups.exclusive')}
+                  hint={t('groups.exclusive.hint')}
                   checked={g.exclusive}
                   onChange={(exclusive) => {
                     patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
@@ -122,6 +152,7 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
                 {g.exclusive && (
                   <Switch
                     label={t('groups.exhaustive')}
+                    hint={t('groups.exhaustive.hint')}
                     checked={g.exhaustive}
                     onChange={(exhaustive) => {
                       patch(g.id, { exhaustive });
@@ -133,7 +164,7 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
                 icon="delete"
                 label={t('common.remove', { name: g.name || t('groups.unnamed') })}
                 onClick={() => {
-                  remove(g.id);
+                  remove(g);
                 }}
               />
             </li>

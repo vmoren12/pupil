@@ -4,6 +4,17 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.3.0] - 2026-12-19
+
+### Canviat
+
+- Logotip nou: una P de traç gruixut amb l'ull dins, sobre un quadrat de cantonades rectes.
+
+### Afegit
+
+- Una ajuda breu sota els interruptors dels grups de codis («Només una alhora» i «Sempre n'hi ha una»).
+- Esborrar un grup de codis es pot desfer, i les conductes hi tornen.
+
 ## [1.2.3] - 2026-12-19
 
 ### Corregit
@@ -62,7 +73,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.2.3...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/vmoren12/pupil/compare/v1.2.3...v1.3.0
 [1.2.3]: https://github.com/vmoren12/pupil/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/vmoren12/pupil/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/vmoren12/pupil/compare/v1.2.0...v1.2.1
