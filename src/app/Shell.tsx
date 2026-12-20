@@ -122,8 +122,20 @@ function Brand() {
   return (
     <div className="brand">
       <img src="./icona.svg" alt="" width="26" height="26" />
-      <span>PUPIL</span>
+      <Wordmark />
     </div>
+  );
+}
+
+/**
+ * El nom, dibuixat amb un traç arrodonit, com el pal de la P del logotip: no cal carregar cap
+ * tipografia més. Cada lletra és un camí centrat al traç; l'alçada és la de les majúscules.
+ */
+function Wordmark() {
+  return (
+    <svg className="wordmark" viewBox="0 0 389 100" role="img" aria-label="PUPIL">
+      <path d="M9 91V9H38A23 23 0 0 1 38 55H9 M101 9V60A31 31 0 0 0 163 60V9 M203 91V9H232A23 23 0 0 1 232 55H203 M295 9V91 M335 9V91H380" />
+    </svg>
   );
 }
 

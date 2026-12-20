@@ -34,6 +34,18 @@
   font-weight: 600;
 }
 
+/* El nom és un dibuix de traç arrodonit (vegeu Wordmark a Shell.tsx), de l'alçada d'una majúscula. */
+.wordmark {
+  display: block;
+  width: auto;
+  height: 0.78em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .topbar {
   display: flex;
   flex-wrap: wrap;
@@ -167,7 +179,7 @@
     justify-content: center;
   }
 
-  .nav > .brand span {
+  .nav > .brand .wordmark {
     display: none;
   }
 
@@ -254,8 +266,8 @@
     padding: 0 0.5rem;
   }
 
-  .nav > .brand span {
-    display: inline;
+  .nav > .brand .wordmark {
+    display: block;
   }
 
   .nav a {

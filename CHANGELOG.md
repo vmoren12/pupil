@@ -4,6 +4,17 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.6.1] - 2026-12-20
+
+### Canviat
+
+- Logotip amb les cantonades més arrodonides i el pal de la P acabat en rodó. Les icones de la PWA s'han tornat a generar.
+- El nom PUPIL del menú i de la barra de dalt té un traç arrodonit, a joc amb el logotip.
+
+### Corregit
+
+- Estil suau: a la línia de temps del registre tornen a veure's les franges de cada conducta passant.
+
 ## [1.6.0] - 2026-12-20
 
 ### Canviat
@@ -116,7 +127,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.6.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/vmoren12/pupil/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/vmoren12/pupil/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/vmoren12/pupil/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/vmoren12/pupil/compare/v1.3.2...v1.4.0

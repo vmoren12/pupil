@@ -338,6 +338,12 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 - **Accessibilitat.** El relleu sol no arriba al contrast de 3:1 que la WCAG demana per als límits dels components, i és el punt feble conegut d'aquest estil. Per això no se n'hi confia res: el text dels botons i les icones mantenen el contrast, els estats (premut, triat, encès) també es marquen amb el color o la posició, i el focus de teclat és un contorn de 2 px del color d'accent. Qui necessiti límits més marcats pot triar «Clàssic». Les proves automàtiques d'accessibilitat passen amb tots dos temes.
 - No s'ha tocat l'informe imprès: el paper continua pla.
 
+## Logotip i nom arrodonits (1.6.1)
+
+- **Franges de la línia de temps.** A l'estil suau, fons i superfície són del mateix color, i les franges de cada conducta, que a l'estil clàssic tenen el color del fons sobre el blanc, desapareixien. Ara cada franja és un solc una mica més fosc (`--groove`), amb una ombra interior fina: al registre es tornen a veure passar, i a les revisions de sessió fan de carril.
+- **Logotip.** A petició de l'autor, el quadrat té les cantonades arrodonides (radi de 100 sobre 416) i el pal de la P acaba en semicercle. L'script de les icones ja treu l'arrodoniment per a l'emmascarable i la d'iOS, que han d'omplir el quadrat.
+- **Nom.** «PUPIL» ja no és text en IBM Plex: és un dibuix SVG de traç arrodonit (extrems i unions rodons), fet de cinc camins, que segueix el color del text i porta `aria-label`. Així s'evita carregar una tipografia arrodonida només per a cinc lletres, i el traç rima amb el pal de la P.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

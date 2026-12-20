@@ -42,6 +42,7 @@
   --danger: #9e3c00;
   --danger-hover: #7f3000;
   --accent-soft: #f3dfe4;
+  --groove: #d9d4d7;
   --float: 12px 12px 32px rgb(150 138 144 / 55%), -10px -10px 28px rgb(255 255 255 / 85%);
   --accent-grad: linear-gradient(145deg, #b8445e, #9c3349);
   --danger-grad: linear-gradient(145deg, #b5440c, #983300);
@@ -56,6 +57,7 @@
   --sh-dark: rgb(0 0 0 / 55%);
   --sh-light: rgb(255 255 255 / 6%);
   --hover: rgb(255 255 255 / 4%);
+  --groove: #1a1618;
   --float: 12px 12px 32px rgb(0 0 0 / 60%), -8px -8px 24px rgb(255 255 255 / 5%);
   --accent-grad: linear-gradient(145deg, #ffb0bf, #f58ba0);
   --danger-grad: linear-gradient(145deg, #ffb17c, #f78d48);
@@ -450,7 +452,16 @@
 }
 
 /* Les pistes grans són solcs; a les petites (llistes i registre en directe) el relleu faria ratlles. */
+/* Cada conducta té el seu solc, una mica més fosc que la superfície: com les franges de l'estil
+   clàssic, es veuen passar a la línia de temps del registre. */
 [data-look='soft'] .etogram:not(.etogram-mini) .etogram-track {
   border-radius: var(--radius);
+  background: var(--groove);
   box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .live .etogram-track {
+  box-shadow:
+    inset 1px 1px 2px var(--sh-dark),
+    inset -1px -1px 2px var(--sh-light);
 }
