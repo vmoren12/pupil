@@ -328,6 +328,16 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 - On es fa: a Sessions, «Importar» porta a la pàgina d'importar sessions, que ara té, a més del full de càlcul, una secció «D'un altre dispositiu». Des del menú d'un cas, la mateixa pàgina ja proposa aquell cas com a destinació.
 - No s'emparellen protocols diferents: si cada dispositiu va fer el seu protocol, l'anàlisi els tracta com a protocols diferents. Amb una plantilla o amb el protocol passat abans, és el mateix.
 
+## Estil suau (1.6.0)
+
+- **Neumorfisme minimalista.** Fons i superfícies són del mateix color mat; el relleu el fan dues ombres, una de fosca a baix a la dreta i una de clara a dalt a l'esquerra. Els plafons, els botons i les tecles de conducta surten cap enfora; els camps, les pistes dels interruptors, les pestanyes i el temps del registre van enfonsats. En prémer, un botó passa de sortit a enfonsat. Cantonades molt arrodonides: els controls d'una línia són píndoles i els blocs, de 1 a 1,4 rem.
+- **Una capa a part.** Tot l'estil és a `src/ui/styles/soft.css`, que es carrega l'últim i només actua amb `data-look="soft"` a l'element `html`. Els fulls d'estil d'abans no s'han tocat: amb «Clàssic» l'app es veu exactament com a la 1.5.0. Per desfer-ho del tot n'hi ha prou de treure l'import de `main.tsx` i la preferència.
+- **Es tria a Configuració › Aparença › Estil.** «Suau» és el valor per defecte, també per a qui ja tenia l'app instal·lada.
+- **Un sol color d'accent.** El salmó rosat passa a un degradat suau en els botons principals i els interruptors encesos; la resta és monocrom. Els colors vius continuen sent només dels codis de conducta.
+- **Tema fosc.** Les mateixes formes sobre un gris càlid fosc: l'ombra fosca és quasi negra i la clara, molt tènue, perquè el relleu no brilli.
+- **Accessibilitat.** El relleu sol no arriba al contrast de 3:1 que la WCAG demana per als límits dels components, i és el punt feble conegut d'aquest estil. Per això no se n'hi confia res: el text dels botons i les icones mantenen el contrast, els estats (premut, triat, encès) també es marquen amb el color o la posició, i el focus de teclat és un contorn de 2 px del color d'accent. Qui necessiti límits més marcats pot triar «Clàssic». Les proves automàtiques d'accessibilitat passen amb tots dos temes.
+- No s'ha tocat l'informe imprès: el paper continua pla.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

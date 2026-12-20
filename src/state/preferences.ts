@@ -2,11 +2,15 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type Theme = 'system' | 'light' | 'dark';
+/** Suau: neumorfisme (ui/styles/soft.css). Clàssic: l'estil pla d'abans de la 1.6.0. */
+export const LOOKS = ['soft', 'classic'] as const;
+export type Look = (typeof LOOKS)[number];
 export const TEXT_SCALES = [100, 125, 150, 200] as const;
 export type TextScale = (typeof TEXT_SCALES)[number];
 
 interface Preferences {
   theme: Theme;
+  look: Look;
   textScale: TextScale;
   /** Avisos de canvi d'interval o de torn en aquest dispositiu. */
   sound: boolean;
@@ -24,6 +28,7 @@ interface Preferences {
 const KEY = 'pupil-preferencies';
 const DEFAULTS: Preferences = {
   theme: 'system',
+  look: 'soft',
   textScale: 100,
   sound: true,
   vibration: true,
@@ -47,8 +52,9 @@ export function resetPreferences(): void {
 export function bindPreferences(): void {
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const apply = () => {
-    const { theme, textScale } = usePreferences.getState();
+    const { theme, look, textScale } = usePreferences.getState();
     const root = document.documentElement;
+    root.dataset.look = look;
     root.dataset.theme = theme === 'system' ? (dark.matches ? 'dark' : 'light') : theme;
     root.style.fontSize = `${String(textScale)}%`;
     document

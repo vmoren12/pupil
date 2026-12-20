@@ -309,6 +309,9 @@ export const ca = {
   'settings.theme.light': 'Clar',
   'settings.theme.dark': 'Fosc',
   'settings.textSize': 'Mida del text',
+  'settings.look': 'Estil',
+  'settings.look.soft': 'Suau',
+  'settings.look.classic': 'Clàssic',
   'settings.data': 'Dades en aquest dispositiu',
   'settings.storage.used': 'Espai ocupat: {size} MB.',
   'settings.storage.persisted':

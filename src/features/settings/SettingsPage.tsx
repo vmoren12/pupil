@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, REPOSITORY } from '../../app/links';
 import { ThemeSwitch } from '../../app/ThemeSwitch';
 import { useStore, useTrash } from '../../data/context';
 import { formatNumber, t, tn } from '../../i18n';
-import { TEXT_SCALES, usePreferences } from '../../state/preferences';
+import { LOOKS, TEXT_SCALES, usePreferences } from '../../state/preferences';
 import { showToast } from '../../state/ui';
 import { copyText } from '../../ui/clipboard';
 import { Button, IconButton, Segmented, Switch, TextField } from '../../ui/controls';
@@ -18,9 +18,18 @@ import { WipeDialog } from './WipeDialog';
 
 function Appearance() {
   const textScale = usePreferences((s) => s.textScale);
+  const look = usePreferences((s) => s.look);
   return (
     <Section title={t('settings.appearance')} icon="contrast">
       <div className="row">
+        <Segmented
+          label={t('settings.look')}
+          value={look}
+          onChange={(value) => {
+            usePreferences.setState({ look: value });
+          }}
+          options={LOOKS.map((v) => ({ value: v, label: t(`settings.look.${v}`) }))}
+        />
         <ThemeSwitch />
         <Segmented
           label={t('settings.textSize')}

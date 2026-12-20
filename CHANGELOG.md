@@ -4,6 +4,16 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.6.0] - 2026-12-20
+
+### Canviat
+
+- Estil nou, «Suau»: superfícies mates d'un sol to, botons i plafons en relleu, camps i pistes enfonsats i cantonades molt arrodonides. La distribució no canvia.
+
+### Afegit
+
+- Configuració › Aparença › Estil: «Suau» (per defecte) o «Clàssic», l'aspecte d'abans.
+
 ## [1.5.0] - 2026-12-20
 
 ### Afegit
@@ -106,7 +116,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.5.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/vmoren12/pupil/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/vmoren12/pupil/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/vmoren12/pupil/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/vmoren12/pupil/compare/v1.3.1...v1.3.2

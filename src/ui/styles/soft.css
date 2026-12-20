@@ -1,0 +1,456 @@
+/*
+ * Estil suau (neumorfisme minimalista). És una capa a sobre de l'estil clàssic: tot el que hi ha
+ * aquí només s'aplica amb `data-look="soft"` a l'arrel, i l'estil clàssic queda intacte als altres
+ * fitxers. Per tornar-hi, Configuració > Aparença > Estil > Clàssic.
+ *
+ * La idea: una sola superfície mat del mateix color que el fons; els elements no es pinten, s'hi
+ * aixequen (ombra fosca a baix a la dreta, clara a dalt a l'esquerra) o s'hi enfonsen (les
+ * mateixes ombres, per dins). Formes arrodonides. El color queda per a l'acció principal, el
+ * focus i els codis de conducta.
+ */
+
+/* ---------- Fitxes ---------- */
+
+[data-look='soft'] {
+  /* Botons i camps en forma de càpsula; contenidors amb cantonades amples. */
+  --radius: 999px;
+  --radius-l: 1.375rem;
+  --radius-m: 1rem;
+
+  /* Relleus: s'aixeca (raise) o s'enfonsa (press), en tres mides. */
+  --raise-s: 3px 3px 7px var(--sh-dark), -3px -3px 7px var(--sh-light);
+  --raise: 5px 5px 12px var(--sh-dark), -5px -5px 12px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-dark), -9px -9px 22px var(--sh-light);
+  --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
+  --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
+  --hover: rgb(0 0 0 / 3.5%);
+}
+
+/* Superfície i fons són el mateix color: el relleu fa tota la feina. */
+[data-look='soft'][data-theme='light'] {
+  --canvas: #e9e6e7;
+  --surface: #e9e6e7;
+  --fill: #dfdbdd;
+  --line: #d6d0d3;
+  --line-button: #cdc6ca;
+  --sh-dark: rgb(158 146 152 / 58%);
+  --sh-light: rgb(255 255 255 / 92%);
+  /* Sobre el gris mat, l'accent i el taronja d'avís s'enfosqueixen un punt per mantenir 4,5:1. */
+  --accent: #a1354e;
+  --accent-hover: #852b41;
+  --accent-ink: #852b41;
+  --danger: #9e3c00;
+  --danger-hover: #7f3000;
+  --accent-soft: #f3dfe4;
+  --float: 12px 12px 32px rgb(150 138 144 / 55%), -10px -10px 28px rgb(255 255 255 / 85%);
+  --accent-grad: linear-gradient(145deg, #b8445e, #9c3349);
+  --danger-grad: linear-gradient(145deg, #b5440c, #983300);
+}
+
+[data-look='soft'][data-theme='dark'] {
+  --canvas: #242022;
+  --surface: #242022;
+  --fill: #2c272a;
+  --line: #332e31;
+  --line-button: #3c3639;
+  --sh-dark: rgb(0 0 0 / 55%);
+  --sh-light: rgb(255 255 255 / 6%);
+  --hover: rgb(255 255 255 / 4%);
+  --float: 12px 12px 32px rgb(0 0 0 / 60%), -8px -8px 24px rgb(255 255 255 / 5%);
+  --accent-grad: linear-gradient(145deg, #ffb0bf, #f58ba0);
+  --danger-grad: linear-gradient(145deg, #ffb17c, #f78d48);
+}
+
+/* ---------- Contenidors ---------- */
+
+[data-look='soft'] :is(.section, .panel, .figure, .interval, .panel-list, .review, .welcome) {
+  border-color: transparent;
+  box-shadow: var(--raise-l);
+}
+
+/* Blocs que poden ocupar més d'una línia: arrodonits, no píndola. */
+[data-look='soft'] :is(.banner, .what-means > div, .onboarding-choices button) {
+  border-radius: var(--radius-m);
+}
+
+[data-look='soft'] :is(.tally, .rating, .episode, .onboarding-choices button) {
+  border-color: transparent;
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .section,
+[data-look='soft'] .panel {
+  margin-bottom: 1.25rem;
+}
+
+[data-look='soft'] a.list-row:hover {
+  background: var(--hover);
+}
+
+[data-look='soft'] dialog {
+  border: 0;
+  border-radius: 1.75rem;
+  box-shadow: var(--float);
+}
+
+[data-look='soft'] .floating {
+  border-color: transparent;
+  border-radius: var(--radius-m);
+  box-shadow: var(--float);
+}
+
+[data-look='soft'] .toast {
+  border-radius: var(--radius-m);
+}
+
+[data-look='soft'] .drop {
+  border-width: 2px;
+  border-color: var(--line-button);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .drop[data-over='true'] {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+/* Els avisos no es pinten de color: s'enfonsen, i la icona porta el color. */
+[data-look='soft'] .note {
+  border-radius: var(--radius-m);
+  background: var(--canvas);
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .empty-icon {
+  border-radius: 50%;
+  box-shadow: var(--raise);
+}
+
+/* ---------- Botons ---------- */
+
+[data-look='soft'] .button {
+  border-color: transparent;
+  box-shadow: var(--raise-s);
+  transition:
+    box-shadow var(--speed),
+    color var(--speed);
+}
+
+[data-look='soft'] .button:hover {
+  border-color: transparent;
+  box-shadow: var(--raise);
+}
+
+[data-look='soft'] .button:active:not(:disabled) {
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] :is(.button-primary, .button-danger) {
+  box-shadow:
+    var(--raise-s),
+    inset 1px 1px 1px rgb(255 255 255 / 22%);
+}
+
+[data-look='soft'] .button-primary,
+[data-look='soft'] .button-primary:hover {
+  background: var(--accent-grad);
+}
+
+[data-look='soft'] .button-danger,
+[data-look='soft'] .button-danger:hover {
+  background: var(--danger-grad);
+}
+
+[data-look='soft'] :is(.button-primary, .button-danger):active:not(:disabled) {
+  box-shadow: inset 3px 3px 8px rgb(0 0 0 / 28%);
+}
+
+[data-look='soft'] .button-quiet {
+  box-shadow: none;
+}
+
+[data-look='soft'] .button-quiet:hover {
+  background: none;
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .button:disabled {
+  background: none;
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .icon-button {
+  border-radius: 50%;
+  transition:
+    box-shadow var(--speed),
+    color var(--speed);
+}
+
+[data-look='soft'] .icon-button:hover:not(:disabled) {
+  background: none;
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .icon-button[aria-expanded='true'],
+[data-look='soft'] .icon-button:active:not(:disabled) {
+  background: none;
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .toast .icon-button:hover:not(:disabled) {
+  box-shadow: none;
+}
+
+/* ---------- Camps: s'enfonsen a la superfície ---------- */
+
+[data-look='soft'] :is(.field > input, .field > textarea, .search input, .select, .number) {
+  border-color: transparent;
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .field > input,
+[data-look='soft'] .search input,
+[data-look='soft'] .select {
+  padding-inline: 1rem;
+}
+
+[data-look='soft'] .field > textarea {
+  border-radius: var(--radius-m);
+  padding: 0.625rem 1rem;
+}
+
+[data-look='soft'] :is(.field > input, .field > textarea, .select):hover {
+  border-color: transparent;
+}
+
+[data-look='soft'] :is(.field > input, .field > textarea, .search input, .select):focus-visible,
+[data-look='soft'] .number:focus-within {
+  border-color: transparent;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-look='soft'] .field > [aria-invalid='true'] {
+  box-shadow:
+    var(--press),
+    inset 0 0 0 2px var(--danger);
+}
+
+/* ---------- Opcions ---------- */
+
+/* Com «Sign in / Join»: un carril enfonsat i l'opció triada, aixecada. */
+[data-look='soft'] .segmented {
+  gap: 4px;
+  padding: 4px;
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .segmented span {
+  border-radius: var(--radius);
+  transition:
+    box-shadow var(--speed),
+    color var(--speed);
+}
+
+[data-look='soft'] .segmented input:checked + span {
+  background: var(--surface);
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .chip {
+  border-color: transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .chip:hover {
+  border-color: transparent;
+}
+
+[data-look='soft'] .chip[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .switch i {
+  border-radius: var(--radius);
+  background: var(--canvas);
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .switch i::after {
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 1px 1px 3px var(--sh-dark);
+}
+
+[data-look='soft'] .switch input:checked + i {
+  background: var(--accent-grad);
+  box-shadow: inset 2px 2px 4px rgb(0 0 0 / 22%);
+}
+
+[data-look='soft'] .switch input[aria-disabled='true'] + i {
+  opacity: 0.55;
+}
+
+[data-look='soft'] .tabs {
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border-bottom: 0;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .tabs button {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border-bottom: 0;
+  border-radius: var(--radius);
+  transition:
+    box-shadow var(--speed),
+    color var(--speed);
+}
+
+[data-look='soft'] .tabs button[aria-selected='true'] {
+  background: var(--surface);
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .tabs button:focus-visible {
+  border-radius: var(--radius);
+}
+
+[data-look='soft'] :is(.tag, .code-tile, .code-button-mark) {
+  border-radius: var(--radius);
+}
+
+/* ---------- Navegació ---------- */
+
+[data-look='soft'] .nav {
+  border-top: 0;
+  background: var(--canvas);
+  box-shadow: 0 -6px 18px var(--sh-dark);
+}
+
+[data-look='soft'] .nav-observe .icon {
+  border-radius: var(--radius);
+  background: var(--accent-grad);
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .nav a:focus-visible {
+  border-radius: var(--radius-m);
+}
+
+@media (min-width: 768px) {
+  [data-look='soft'] .nav {
+    border-right: 0;
+    box-shadow: 6px 0 18px var(--sh-dark);
+  }
+
+  [data-look='soft'] .nav a {
+    border-radius: var(--radius-m);
+    transition:
+      box-shadow var(--speed),
+      color var(--speed);
+  }
+
+  [data-look='soft'] .nav a:hover {
+    background: none;
+    box-shadow: var(--raise-s);
+  }
+
+  [data-look='soft'] .nav a[aria-current='page'] {
+    background: var(--canvas);
+    box-shadow: var(--press);
+  }
+
+  [data-look='soft'] .nav-credits {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  [data-look='soft'] .nav a {
+    border-radius: var(--radius);
+  }
+
+  [data-look='soft'] .nav .nav-observe a,
+  [data-look='soft'] .nav .nav-observe a:hover {
+    background: var(--accent-grad);
+    box-shadow: var(--raise);
+  }
+
+  [data-look='soft'] .nav-observe .icon {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Registre ---------- */
+
+[data-look='soft'] :is(.recorder-top, .recorder-foot, .recorder-panel) {
+  border-color: transparent;
+  background: var(--surface);
+}
+
+[data-look='soft'] .recorder-top {
+  box-shadow: 0 6px 16px var(--sh-dark);
+}
+
+[data-look='soft'] .recorder-foot {
+  box-shadow: 0 -6px 16px var(--sh-dark);
+}
+
+[data-look='soft'] .live {
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+[data-look='soft'] .progress {
+  border-radius: var(--radius);
+  box-shadow: var(--press-s);
+}
+
+[data-look='soft'] .progress > div {
+  border-radius: var(--radius);
+  background: var(--accent-grad);
+}
+
+[data-look='soft'] .code-button {
+  border-color: transparent;
+  border-radius: 1.25rem;
+  box-shadow: var(--raise);
+  transition:
+    box-shadow var(--speed),
+    transform 80ms;
+}
+
+[data-look='soft'] .code-button:active:not(:disabled) {
+  box-shadow: var(--press);
+}
+
+/* Una conducta en curs queda enfonsada i amb el seu color. */
+[data-look='soft'] .code-button[aria-pressed='true'] {
+  box-shadow:
+    inset 4px 4px 10px rgb(0 0 0 / 30%),
+    inset -3px -3px 8px rgb(255 255 255 / 18%);
+}
+
+[data-look='soft'] .recorder-foot .button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--canvas);
+  box-shadow: var(--press);
+}
+
+/* Les pistes grans són solcs; a les petites (llistes i registre en directe) el relleu faria ratlles. */
+[data-look='soft'] .etogram:not(.etogram-mini) .etogram-track {
+  border-radius: var(--radius);
+  box-shadow: var(--press-s);
+}

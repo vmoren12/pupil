@@ -123,6 +123,8 @@ També pots importar sessions registrades amb altres programes si les tens en un
 
 Abans d’observar un alumne, comprova quin permís o quina informació demana el teu centre.
 
+A Configuració, **Aparença** canvia el tema (clar o fosc), la mida del text i l’estil: **Suau**, amb botons en relleu, o **Clàssic**, més pla i amb vores marcades, si et costa distingir els botons.
+
 ## Si alguna cosa no va
 
 Si trobes un error o tens una idea, a Configuració, **Suggeriments i errors** porta a GitHub o al correu de l’autor. No hi posis dades d’alumnes.
