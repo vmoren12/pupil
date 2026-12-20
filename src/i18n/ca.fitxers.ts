@@ -214,6 +214,15 @@ export const files = {
     'Una sola taula amb una fila per registre i el context de la sessió en columnes, per a programes d’estadística.',
   'export.json.text':
     'El cas sencer, amb el protocol i les sessions, per obrir-lo a PUPIL en un altre dispositiu.',
+  'export.json.some.text':
+    'Les sessions triades, amb el cas, els alumnes i el protocol. A l’altre dispositiu, es poden afegir a un cas que ja hi tinguin.',
+  'export.scope': 'Què vols exportar',
+  'export.scope.all': 'Tot el cas',
+  'export.scope.some': 'Algunes sessions',
+  'export.sessions': 'Sessions que s’exportaran',
+  'export.case': 'De quin cas',
+  'export.sessions.title': 'Exportar sessions',
+  'export.next': 'Continuar',
   'export.password': 'Contrasenya (opcional)',
   'export.password.hint': 'Sense contrasenya, qualsevol que tingui el fitxer el pot llegir.',
   'export.confirm': 'Baixar el fitxer',
@@ -223,6 +232,18 @@ export const files = {
   'export.protocol.xlsx': 'Baixar com a full de càlcul',
   'export.protocol.json': 'Baixar per a PUPIL',
   'importCase.open': 'Obrir un cas',
+  'importCase.confirm': 'Importar',
+  'importCase.into': 'On vols posar les sessions',
+  'importCase.new': 'En un cas nou: «{name}»',
+  'importCase.new.text': 'Es crearà el cas tal com ve, amb els seus alumnes i fases.',
+  'importCase.into.text':
+    'Les sessions s’afegiran a aquest cas. Els alumnes es reconeixen pel codi (per exemple, A01) i les fases, pel nom; el que no hi sigui, s’hi afegirà.',
+  'importCase.added': 'Sessions afegides a «{name}»',
+  'importCase.show': 'Veure el cas',
+  'importCase.pupil': 'D’un altre dispositiu',
+  'importCase.pupil.text':
+    'Si algú t’ha passat sessions exportades de PUPIL (un fitxer .json), obre-les aquí. Les pots afegir a un dels teus casos, per exemple per ajuntar dues observacions de la mateixa sessió.',
+  'importCase.pupil.open': 'Obrir un fitxer de PUPIL',
 
   'out.session': 'Sessió',
   'out.case': 'Cas',

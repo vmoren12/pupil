@@ -13,9 +13,10 @@ import { newId } from '../../domain/id';
 import { emptyReport, includes, toggleFigure } from '../../domain/report';
 import type { SessionBundle } from '../../domain/session';
 import type { Case, CaseReport, SessionFilter } from '../../domain/types';
-import { formatMoment, t } from '../../i18n';
+import { t } from '../../i18n';
 import { usePreferences } from '../../state/preferences';
 import { showToast, trackSave } from '../../state/ui';
+import { sessionLabel } from '../sessions/title';
 import { FigureContext } from '../../ui/charts/Figure';
 import { Button, LinkButton, Switch, TabPanel, Tabs } from '../../ui/controls';
 import { EmptyState, Loading, Page } from '../../ui/layout';
@@ -160,7 +161,7 @@ function SessionChoice({
                 );
               }}
             />
-            <span>{[formatMoment(s.startedAt), s.observer].filter(Boolean).join(', ')}</span>
+            <span>{[sessionLabel(s), s.observer].filter(Boolean).join(', ')}</span>
           </label>
         ))}
       </div>

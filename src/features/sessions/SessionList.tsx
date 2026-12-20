@@ -6,6 +6,7 @@ import { formatMoment, t } from '../../i18n';
 import { Etogram } from '../../ui/Etogram';
 import { Icon } from '../../ui/Icon';
 import { METHOD_ICONS } from '../../ui/names';
+import { sessionTitle } from './title';
 
 /** Sessions amb l'etograma en petit: de cop d'ull ja es veu com ha anat cadascuna. */
 export function SessionList({
@@ -29,6 +30,7 @@ export function SessionList({
           .filter((r) => r.marks.length > 0)
           .slice(0, 8);
         const date = formatMoment(session.startedAt);
+        const name = session.name?.trim();
         return (
           <li key={session.id}>
             <Link
@@ -38,10 +40,11 @@ export function SessionList({
               <Icon name={METHOD_ICONS[session.protocol.method.id]} />
               <span className="list-text">
                 <span className="list-title">
-                  {owner ? owner.name || t('case.untitled') : date}
+                  {owner ? owner.name || t('case.untitled') : sessionTitle(session)}
                 </span>
                 <span className="list-meta">
-                  {owner && <span>{date}</span>}
+                  {owner && name && <span>{name}</span>}
+                  {(owner || name) && <span>{date}</span>}
                   <span>{session.protocol.name || t('protocol.untitled')}</span>
                 </span>
               </span>

@@ -24,12 +24,14 @@ export class BackupError extends Error {
   }
 }
 
-/** Només el que cal per obrir un cas en un altre dispositiu. */
-function onlyCase(all: Snapshot, caseId: Id): Snapshot {
+/** Només el que cal per obrir un cas en un altre dispositiu; amb `sessionIds`, només aquestes. */
+function onlyCase(all: Snapshot, caseId: Id, sessionIds?: Id[]): Snapshot {
   type Row = { id: Id; caseId?: Id; sessionId?: Id; protocolId?: Id | null };
   const rows = (table: string) => (all[table] ?? []) as Row[];
   const cases = rows('cases').filter((c) => c.id === caseId);
-  const sessions = rows('sessions').filter((s) => s.caseId === caseId);
+  const sessions = rows('sessions').filter(
+    (s) => s.caseId === caseId && (!sessionIds || sessionIds.includes(s.id)),
+  );
   const ids = new Set(sessions.map((s) => s.id));
   const used = new Set([
     ...cases.map((c) => c.protocolId),
@@ -52,13 +54,14 @@ export async function createBackup(
   store: DataStore,
   password: string,
   caseId?: Id,
+  sessionIds?: Id[],
 ): Promise<string> {
   const all = await store.backup.read();
   const plain: Plain = {
     format: FORMAT,
     version: store.backup.version,
     createdAt: new Date().toISOString(),
-    data: caseId === undefined ? all : onlyCase(all, caseId),
+    data: caseId === undefined ? all : onlyCase(all, caseId, sessionIds),
   };
   if (!password) return JSON.stringify(plain);
   const result: Encrypted = {

@@ -25,6 +25,7 @@ export const ca = {
   'common.loading': 'Carregant…',
   'common.close': 'Tancar',
   'common.cancel': 'Cancel·lar',
+  'common.save': 'Desar',
   'common.undo': 'Desfer',
   'common.whatMeans': 'Què vol dir?',
   'common.noResults': 'Cap resultat per a «{query}».',

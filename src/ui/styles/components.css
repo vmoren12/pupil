@@ -38,6 +38,43 @@
   min-width: 0;
 }
 
+/* Títol amb llapis: el llapis va just darrere del text, no a l'altra punta. */
+.page-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s1);
+}
+
+.page-title > .icon-button {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.rename {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  max-width: 32rem;
+}
+
+.rename > .field {
+  flex: 1 1 auto;
+}
+
+.rename input {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+/* Amb moltes sessions, la llista es desplaça i el diàleg no creix. */
+.export-sessions {
+  max-height: 15rem;
+  margin: 0;
+  padding: 0 var(--s1);
+  overflow-y: auto;
+  border: 0;
+}
+
 .page-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1598,7 +1635,8 @@ tr[data-selected='true'] {
     right: -0.5rem;
   }
 
-  .page-header:has(.icon-button[aria-haspopup='menu']) h1 {
+  .page-header:has(.icon-button[aria-haspopup='menu']) .rename,
+  .page-header:has(.icon-button[aria-haspopup='menu']) .page-title {
     padding-right: 2.5rem;
   }
 }

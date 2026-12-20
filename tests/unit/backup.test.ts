@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createBackup, readBackup } from '../../src/data/backup';
+import { intoCase } from '../../src/data/combine';
 import { createDexieStore } from '../../src/data/dexieStore';
 import type { DataStore } from '../../src/data/store';
 import { createCase, createSubject } from '../../src/domain/case';
@@ -118,5 +119,73 @@ describe('un sol cas', () => {
     expect(await target.sessions.loadByCase(id)).toEqual(expected);
     expect((await target.cases.list()).map((c) => c.name)).toContain('Ja hi era');
     expect((await target.sessions.list()).every((s) => s.caseId === id)).toBe(true);
+  });
+});
+
+describe('ajuntar observacions de dos dispositius', () => {
+  it('exporta només les sessions triades, amb el cas i els alumnes', async () => {
+    const source = open();
+    const first = await seed(source);
+    const [protocol] = TEMPLATES;
+    if (!protocol) throw new Error('falta la plantilla');
+    const other = createSession(
+      protocol,
+      { caseId: first.entity.id, phaseId: null, observer: '', subjectIds: [], variables: {} },
+      1_800_000_100_000,
+    );
+    await source.sessions.start(other, null);
+    const { data } = await readBackup(
+      await createBackup(source, '', first.entity.id, [other.id]),
+      '',
+      source.backup.version,
+    );
+    expect(data.sessions?.map((s) => s.id)).toEqual([other.id]);
+    expect(data.cases?.map((c) => c.id)).toEqual([first.entity.id]);
+    expect(data.subjects).toHaveLength(1);
+    expect(data.events).toHaveLength(0);
+  });
+
+  it('afegeix les sessions a un cas fet a part i hi reconeix els alumnes pel codi', async () => {
+    // Dispositiu A: el cas «Cas 01», amb l'alumne A01 i una sessió amb un registre.
+    const a = open();
+    const fromA = await seed(a);
+    const [subjectA] = await a.subjects.listByCase(fromA.entity.id);
+    const tagged = createEvent(fromA.session, {
+      startMs: 2000,
+      codeId: TEMPLATES[0]?.codes[0]?.id ?? null,
+      subjectId: subjectA?.id ?? null,
+    });
+    await a.sessions.apply(
+      fromA.session.id,
+      [{ kind: 'event', before: null, after: tagged }],
+      true,
+    );
+    // Dispositiu B: un cas fet pel seu compte, amb A01 escrit en minúscula i un altre alumne.
+    const b = open();
+    const own = createCase('Cas 01', 'student', null);
+    const a01 = createSubject(own.id, 'a01', 'focal');
+    await b.cases.save(own);
+    await b.subjects.save(a01);
+    await b.subjects.save(createSubject(own.id, 'B02', 'comparison'));
+
+    const { data } = await readBackup(
+      await createBackup(a, '', fromA.entity.id),
+      '',
+      a.backup.version,
+    );
+    await b.backup.write(
+      intoCase(data, fromA.entity.id, {
+        caseId: own.id,
+        subjects: await b.subjects.listByCase(own.id),
+        phases: await b.phases.listByCase(own.id),
+      }),
+      'merge',
+    );
+
+    expect((await b.cases.list()).map((c) => c.id)).toEqual([own.id]);
+    const [bundle] = await b.sessions.loadByCase(own.id);
+    expect(bundle?.session.subjectIds).toEqual([a01.id]);
+    expect(bundle?.events.map((e) => e.subjectId).filter(Boolean)).toEqual([a01.id]);
+    expect(await b.subjects.listByCase(own.id)).toHaveLength(2);
   });
 });

@@ -4,6 +4,14 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.5.0] - 2026-12-20
+
+### Afegit
+
+- Les sessions poden tenir nom: el llapis del costat del títol el canvia. Sense nom, es diuen per la data, com fins ara. El nom surt a les llistes i es pot cercar.
+- Exportar: es pot triar entre tot el cas i algunes sessions. Des d’una sessió, «Exportar aquesta sessió»; des de Sessions, «Exportar», que primer pregunta de quin cas.
+- Importar sessions: «Obrir un fitxer de PUPIL». Si el cas del fitxer no és en aquest dispositiu, les sessions es poden afegir a un cas que sí que hi és. Els alumnes es reconeixen pel codi i les fases pel nom. Si hi ha un cas amb el mateix nom, ja surt triat.
+
 ## [1.4.0] - 2026-12-20
 
 ### Afegit
@@ -98,7 +106,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.4.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/vmoren12/pupil/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/vmoren12/pupil/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/vmoren12/pupil/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/vmoren12/pupil/compare/v1.3.0...v1.3.1

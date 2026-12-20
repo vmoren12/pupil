@@ -5,7 +5,8 @@ import { describe, mainMetric, metricsFor, methodOf, type Dataset } from '../../
 import type { Direction } from '../../analysis/singleCase';
 import type { SessionBundle } from '../../domain/session';
 import type { BehaviorCode, CaseReport, Id } from '../../domain/types';
-import { formatMoment, t } from '../../i18n';
+import { t } from '../../i18n';
+import { sessionLabel } from '../sessions/title';
 import { BufferedText } from '../../ui/BufferedText';
 import { Button, Chips, NumberField, Segmented, Switch } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
@@ -354,7 +355,7 @@ export function AgreementTab({
   const names = bundles.map((x) => ({
     value: x.session.id,
     label: t('agreement.session', {
-      date: formatMoment(x.session.startedAt),
+      date: sessionLabel(x.session),
       observer: x.session.observer || t('agreement.anonymous'),
     }),
   }));

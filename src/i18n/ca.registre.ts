@@ -152,6 +152,8 @@ export const recording = {
   'session.review': 'Marcar com a revisada',
   'session.unreview': 'Treure la marca de revisada',
   'session.delete': 'Esborrar la sessió',
+  'session.rename': 'Canviar el nom de la sessió',
+  'session.export': 'Exportar aquesta sessió',
   'session.deleted': 'Sessió esborrada',
   'session.caseTrashed': 'El cas d’aquesta sessió és a la paperera.',
   'session.filter': 'Veure només',

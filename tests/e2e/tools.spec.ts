@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Download, type Page } from '@playwright/test';
-import { choose, loadExample, open, startFrom } from './helpers';
+import { choose, createCase, loadExample, open, startFrom } from './helpers';
 
 const read = async (download: Download) => readFile(await download.path());
 
@@ -211,4 +211,57 @@ test('les figures triades surten a l’informe, i el que s’hi escriu es desa',
   await page.waitForTimeout(500);
   await page.reload();
   await expect(page.locator('.paper')).toContainText('Text de prova per a l’equip');
+});
+
+test('les sessions d’un altre dispositiu s’afegeixen a un cas fet a part', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  await loadExample(page);
+  await open(page, '#/casos/exemple-alumne');
+  await choose(page, 'Exportar');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('radio', { name: 'Algunes sessions' }).check();
+  const checks = dialog.getByRole('checkbox');
+  const total = await checks.count();
+  expect(total).toBeGreaterThan(1);
+  for (let i = 1; i < total; i++) await checks.nth(i).uncheck();
+  await dialog.getByRole('radio', { name: 'PUPIL' }).check();
+  const file = await read(
+    await downloaded(page, () => dialog.getByRole('button', { name: 'Baixar el fitxer' }).click()),
+  );
+
+  // L'altre dispositiu té el seu propi cas, amb el mateix nom però fet pel seu compte.
+  const device = await browser.newContext({ ...(baseURL ? { baseURL } : {}), locale: 'ca-ES' });
+  const second = await device.newPage();
+  await createCase(second, 'Exemple: alumne de 4t');
+  await open(second, '#/sessions/importar');
+  const [chooser] = await Promise.all([
+    second.waitForEvent('filechooser'),
+    second.getByRole('button', { name: 'Obrir un fitxer de PUPIL' }).click(),
+  ]);
+  await chooser.setFiles({ name: 'sessions.json', mimeType: 'application/json', buffer: file });
+  const ask = second.getByRole('dialog');
+  await expect(ask.getByRole('combobox', { name: 'On vols posar les sessions' })).toContainText(
+    'Exemple: alumne de 4t',
+  );
+  await ask.getByRole('button', { name: 'Importar' }).click();
+  await expect(second.getByText('Sessions afegides a «Exemple: alumne de 4t»')).toBeVisible();
+  await second.getByRole('button', { name: 'Veure el cas' }).click();
+  await expect(second.getByText('1 sessió')).toBeVisible();
+  // Només hi ha un cas: el que ja hi era.
+  await open(second, '#/casos');
+  await expect(second.locator('.list > li')).toHaveCount(1);
+
+  // A la sessió, el llapis li posa nom.
+  await open(second, '#/sessions');
+  await second.locator('.session-row').first().click();
+  await second.getByRole('button', { name: 'Canviar el nom de la sessió' }).click();
+  await second.getByRole('textbox', { name: 'Canviar el nom de la sessió' }).fill('Matemàtiques');
+  await second.keyboard.press('Enter');
+  await expect(second.getByRole('heading', { level: 1, name: 'Matemàtiques' })).toBeVisible();
+  await second.reload();
+  await expect(second.getByRole('heading', { level: 1, name: 'Matemàtiques' })).toBeVisible();
+  await device.close();
 });

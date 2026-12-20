@@ -320,6 +320,14 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 - **Copiar** fa servir el porta-retalls del navegador i, si no hi és, un mètode antic com a recurs.
 - En aquest equip, les proves unitàries han començat a fallar totes quan s’executen des del Git Bash, abans de cap canvi d’aquesta versió (el Vitest no troba el seu context en carregar cada fitxer). Des de PowerShell passen. No s’ha esbrinat la causa.
 
+## Noms de sessió i sessions entre dispositius (1.5.0)
+
+- **Nom de la sessió.** La sessió té un camp `name` opcional; sense nom, es mostra la data i l'hora, com fins ara, i les sessions antigues no necessiten cap migració. El títol de la pàgina es canvia al mateix lloc amb un llapis (`Page` accepta `rename`): Retorn desa, Escapada torna enrere i el focus torna al llapis. A les llistes on cal la data (anàlisi, acord, exportació) surt «Nom (data)».
+- **Exportar només algunes sessions.** El diàleg d'exportar pregunta «Què vols exportar»: tot el cas o algunes sessions, amb una llista per marcar. El fitxer de PUPIL d'unes quantes sessions té el mateix format que el del cas sencer (porta el cas, els alumnes, les fases i els protocols que fan servir), de manera que l'importador de sempre també el llegeix. Es pot arribar al diàleg des del cas, des de la sessió («Exportar aquesta sessió») i des de Sessions, on primer es tria el cas.
+- **Ajuntar observacions de dos dispositius.** Fins ara només funcionava si el cas s'havia passat abans d'un dispositiu a l'altre, perquè les sessions s'ajunten pels identificadors. A la pràctica, cada observador sovint fa el seu cas. Ara, si el fitxer porta un cas que aquí no hi és, l'importador pregunta on posar les sessions: en un cas nou (com abans) o en un dels casos que hi ha. Si un es diu igual, surt triat. En afegir-les a un cas existent (`src/data/combine.ts`), els alumnes es reconeixen pel codi (sense distingir majúscules) i les fases per l'etiqueta i el nom. El que no hi és s'hi afegeix, i els registres, intervals i l'historial passen a dir l'alumne d'aquí. Les sessions conserven l'identificador: tornar a importar el mateix fitxer no les duplica. El cas de l'altre dispositiu no es crea.
+- On es fa: a Sessions, «Importar» porta a la pàgina d'importar sessions, que ara té, a més del full de càlcul, una secció «D'un altre dispositiu». Des del menú d'un cas, la mateixa pàgina ja proposa aquell cas com a destinació.
+- No s'emparellen protocols diferents: si cada dispositiu va fer el seu protocol, l'anàlisi els tracta com a protocols diferents. Amb una plantilla o amb el protocol passat abans, és el mateix.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

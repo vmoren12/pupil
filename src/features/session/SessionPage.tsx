@@ -20,7 +20,9 @@ import { Icon } from '../../ui/Icon';
 import { CodeTile, Loading, Meta, NotFound, Page, Section } from '../../ui/layout';
 import { Menu } from '../../ui/Menu';
 import { METHOD_ICONS } from '../../ui/names';
+import { CaseExport } from '../files/CaseExport';
 import { continueSession } from '../record/finish';
+import { sessionTitle } from '../sessions/title';
 import { EventEditor } from './EventEditor';
 import { HistorySection } from './HistorySection';
 import { IntervalEditor, slotCount } from './IntervalEditor';
@@ -122,6 +124,7 @@ function SessionView({ bundle, subjects }: { bundle: SessionBundle; subjects: Su
   const [selected, setSelected] = useState<Id | null>(null);
   const [only, setOnly] = useState<Id | null>(null);
   const [zoom, setZoom] = useState(1);
+  const [exporting, setExporting] = useState(false);
   const [position, setPosition] = useState<{ index: number; subjectId: Id | null }>({
     index: 0,
     subjectId: null,
@@ -174,10 +177,20 @@ function SessionView({ bundle, subjects }: { bundle: SessionBundle; subjects: Su
 
   return (
     <Page
-      title={formatMoment(session.startedAt)}
+      title={sessionTitle(session)}
+      rename={{
+        label: t('session.rename'),
+        value: session.name ?? '',
+        placeholder: formatMoment(session.startedAt),
+        onSave: (name) =>
+          void trackSave(`${session.id}-session`, () => store.sessions.save({ ...session, name })),
+      }}
       back={{ to: `/casos/${session.caseId}`, page: ownerName }}
       meta={
         <>
+          {session.name?.trim() && (
+            <Meta icon="calendar_month">{formatMoment(session.startedAt)}</Meta>
+          )}
           <Meta icon={METHOD_ICONS[protocol.method.id]}>{protocol.name}</Meta>
           <Meta icon="timer">{formatClock(session.effectiveMs)}</Meta>
           {phase && <Meta icon="flag">{`${phase.label} ${phase.name}`.trim()}</Meta>}
@@ -213,6 +226,13 @@ function SessionView({ bundle, subjects }: { bundle: SessionBundle; subjects: Su
                   void trackSave(`${session.id}-session`, () =>
                     store.sessions.save({ ...session, status: reviewed ? 'closed' : 'reviewed' }),
                   ),
+              },
+              {
+                icon: 'download',
+                label: t('session.export'),
+                run: () => {
+                  setExporting(true);
+                },
               },
               {
                 icon: 'delete',
@@ -406,6 +426,15 @@ function SessionView({ bundle, subjects }: { bundle: SessionBundle; subjects: Su
             {t('session.caseTrashed')} <Link to="/configuracio/paperera">{t('trash.title')}</Link>
           </span>
         </p>
+      )}
+      {exporting && (
+        <CaseExport
+          caseId={session.caseId}
+          initial={[session.id]}
+          onClose={() => {
+            setExporting(false);
+          }}
+        />
       )}
     </Page>
   );

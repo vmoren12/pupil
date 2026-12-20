@@ -68,6 +68,8 @@ Amb **Provar sense desar** pots practicar amb un protocol abans de ser a l’aul
 
 En acabar, la sessió ensenya la línia de temps i un resum. Pots afegir, moure o esborrar registres, i el canvi queda anotat a l’historial de la sessió. Així se sap què es va registrar en directe i què s’ha corregit després.
 
+El llapis del costat del títol li posa un nom (per exemple, «Matemàtiques» o «Pati»). Sense nom, la sessió es diu per la data i l’hora.
+
 ## Analitzar
 
 L’anàlisi s’organitza per preguntes:
@@ -89,10 +91,12 @@ A la fitxa del cas, afegeix una fase de línia de base (A) abans d’intervenir 
 
 Serveix per comprovar que les definicions són prou clares.
 
-1. Exporta el cas en format PUPIL des del primer dispositiu i obre’l al segon.
-2. Observeu alhora, amb el mateix protocol.
-3. Exporta el cas des del segon dispositiu i obre’l al primer: les sessions s’ajunten.
+1. Observeu alhora, cadascú amb el seu dispositiu i el mateix protocol.
+2. Un dels dos exporta la seva sessió en format PUPIL: des del menú de la sessió, **Exportar aquesta sessió**, o des de **Sessions**, **Exportar**.
+3. L’altre l’obre a **Sessions**, **Importar**, **Obrir un fitxer de PUPIL**, i tria a quin dels seus casos l’afegeix. Si els dos casos es diuen igual, ja surt triat. Els alumnes es reconeixen pel codi (A01, B02…), així que convé que tots dos facin servir els mateixos codis.
 4. A Anàlisi, obre la pestanya Acord i tria les dues sessions.
+
+Si abans de començar ja vau passar el cas d’un dispositiu a l’altre, les sessions van directament al mateix cas.
 
 Si l’acord no arriba al criteri, el més habitual és que calgui precisar la definició d’alguna conducta.
 
@@ -104,7 +108,9 @@ Des del menú d’un cas pots exportar-lo en tres formats:
 
 - **Excel:** resum, sessions i tots els registres, en fulls separats.
 - **CSV:** tots els registres en una sola taula, per a programes d’estadística.
-- **PUPIL:** el cas sencer, per obrir-lo en un altre dispositiu. Pot portar contrasenya.
+- **PUPIL:** el cas sencer o només les sessions que triïs, per obrir-lo en un altre dispositiu. Pot portar contrasenya.
+
+Abans de baixar el fitxer, **Què vols exportar** deixa triar entre tot el cas i algunes sessions.
 
 També pots importar sessions registrades amb altres programes si les tens en un full de càlcul amb el temps i la conducta de cada registre.
 

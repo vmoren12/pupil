@@ -1,23 +1,72 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { inkOn } from '../domain/palette';
 import type { BehaviorCode } from '../domain/types';
 import { t } from '../i18n';
 import { useUi } from '../state/ui';
-import { Button } from './controls';
+import { Button, IconButton, TextField } from './controls';
 import { Icon, type IconName } from './Icon';
 
 /** La primera pantalla no mou el focus: el navegador ja comença pel principi del document. */
 const focus = { firstPage: true };
 
+export interface Rename {
+  /** Nom de l'acció, per exemple «Canviar el nom de la sessió». */
+  label: string;
+  value: string;
+  /** El que es mostra si es deixa buit. */
+  placeholder: string;
+  onSave: (value: string) => void;
+}
+
+/** Edita el títol al mateix lloc: Retorn el desa i Escapada el deixa com era. */
+function RenameForm({ rename, onDone }: { rename: Rename; onDone: () => void }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [draft, setDraft] = useState(rename.value);
+  useEffect(() => {
+    const input = form.current?.querySelector('input');
+    input?.focus();
+    input?.select();
+  }, []);
+  return (
+    <form
+      ref={form}
+      className="rename"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (draft.trim() !== rename.value.trim()) rename.onSave(draft.trim());
+        onDone();
+      }}
+    >
+      <TextField
+        label={rename.label}
+        hideLabel
+        placeholder={rename.placeholder}
+        value={draft}
+        onChange={setDraft}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return;
+          e.preventDefault();
+          onDone();
+        }}
+      />
+      <IconButton type="submit" icon="check" label={t('common.save')} />
+      <IconButton icon="close" label={t('common.cancel')} onClick={onDone} />
+    </form>
+  );
+}
+
 export function Page({
   title,
+  rename,
   meta,
   back,
   actions,
   children,
 }: {
   title: string;
+  /** Si hi és, un llapis al costat del títol permet canviar-lo. */
+  rename?: Rename;
   /** Línia de context sota el títol. */
   meta?: ReactNode;
   back?: { to: string; page: string };
@@ -25,6 +74,8 @@ export function Page({
   children: ReactNode;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const titleRow = useRef<HTMLDivElement>(null);
+  const [renaming, setRenaming] = useState(false);
   useEffect(() => {
     document.title = `${title} - PUPIL`;
   }, [title]);
@@ -43,9 +94,30 @@ export function Page({
       )}
       <header className="page-header">
         <div>
-          <h1 ref={heading} tabIndex={-1}>
-            {title}
-          </h1>
+          {rename && renaming ? (
+            <RenameForm
+              rename={rename}
+              onDone={() => {
+                setRenaming(false);
+                requestAnimationFrame(() => titleRow.current?.querySelector('button')?.focus());
+              }}
+            />
+          ) : (
+            <div className="page-title" ref={titleRow}>
+              <h1 ref={heading} tabIndex={-1}>
+                {title}
+              </h1>
+              {rename && (
+                <IconButton
+                  icon="edit"
+                  label={rename.label}
+                  onClick={() => {
+                    setRenaming(true);
+                  }}
+                />
+              )}
+            </div>
+          )}
           {meta && <div className="page-meta">{meta}</div>}
         </div>
         {actions && <div className="actions">{actions}</div>}

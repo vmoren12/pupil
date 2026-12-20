@@ -207,6 +207,8 @@ export interface Session extends Entity {
   /** Les sessions simultànies d'observadors diferents comparteixen aquest identificador. */
   simultaneousId: Id | null;
   notes: string;
+  /** Nom que hi posa la persona. Sense nom (o en sessions antigues), se'n mostra la data. */
+  name?: string;
 }
 
 export interface BehaviorEvent extends Entity {

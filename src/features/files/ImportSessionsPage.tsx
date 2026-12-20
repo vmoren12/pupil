@@ -31,6 +31,7 @@ import { METHOD_ICONS } from '../../ui/names';
 import { Select } from '../../ui/Select';
 import { Failure, FileDrop } from './FileDrop';
 import { ProblemList } from './ProblemList';
+import { RestoreButton } from './RestoreButton';
 
 const NEW = '*';
 const NONE = '-';
@@ -161,6 +162,18 @@ export function ImportSessionsPage() {
           <p className="lead">{t('importSessions.text')}</p>
           <FileDrop accept=".xlsx,.xls,.ods,.csv,.tsv,.txt" onFiles={(f) => void open(f)} />
           <Failure text={failure && t(`io.problem.file.${failure}`)} />
+          <Section
+            title={t('importCase.pupil')}
+            icon="compare_arrows"
+            actions={
+              <RestoreButton
+                label={t('importCase.pupil.open')}
+                target={params.get('cas') ?? undefined}
+              />
+            }
+          >
+            <p className="muted">{t('importCase.pupil.text')}</p>
+          </Section>
         </>
       ) : (
         <>
