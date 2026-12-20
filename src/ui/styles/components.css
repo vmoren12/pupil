@@ -693,6 +693,12 @@ a.list-row:focus-visible {
   margin: 0;
 }
 
+.group-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
 .group-switches {
   display: flex;
   flex-wrap: wrap;
@@ -786,6 +792,24 @@ a.list-row:focus-visible {
   justify-items: start;
   padding: 0 1.25rem 0.75rem;
   color: var(--ink-2);
+}
+
+/* Text d'entrada d'una secció sense marges, abans d'una llista. */
+.section-text {
+  max-width: 70ch;
+  padding: 0 1.25rem 0.75rem;
+}
+
+/* Una fila d'enllaç amb un botó al costat: el botó no pot anar dins de l'enllaç. */
+.list-split {
+  display: flex;
+  align-items: center;
+  padding-right: 0.75rem;
+}
+
+.list-split > .list-row {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* ---------- Preparació ---------- */
@@ -1191,11 +1215,19 @@ tr[data-selected='true'] {
     margin-top: 0;
   }
 
-  /* Els dos interruptors no hi caben de costat amb l'etiqueta al davant: etiqueta a sobre. */
+  /* Els dos interruptors i la paperera no hi caben de costat amb l'etiqueta al davant:
+     l'etiqueta va a sobre, i tot plegat en una filera. */
+  .group-controls {
+    flex: 1 1 100%;
+    align-items: flex-end;
+    gap: var(--s2);
+  }
+
   .group-switches {
     display: grid;
-    flex: 1 1 100%;
-    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    flex: 1 1 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s2);
   }
 
   .group-switches .switch {

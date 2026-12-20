@@ -36,9 +36,11 @@ describe('regles del projecte', () => {
     const files = readdirSync('src/ui/icons').map((f) => f.replace('.svg', ''));
     expect(declared.sort()).toEqual(files.sort());
   });
-  // Els espais de noms de l'SVG i de l'Excel semblen adreces, però no s'hi connecta mai.
+  // Els espais de noms de l'SVG i de l'Excel semblen adreces, però no s'hi connecta mai. Els
+  // enllaços que obre la persona (repositori, correu) són tots a app/links.ts.
   it('no hi ha cap adreça externa al codi', () => {
-    for (const { file, text } of sources.filter((s) => !s.file.endsWith('.svg')))
+    const allowed = (file: string) => file.endsWith('.svg') || /app[\\/]links\.ts$/.test(file);
+    for (const { file, text } of sources.filter((s) => !allowed(s.file)))
       expect(/https?:\/\/(?!www\.w3\.org\/|schemas\.openxmlformats\.org)/.test(text), file).toBe(
         false,
       );

@@ -145,7 +145,7 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
       {groups.length > 0 && (
         <ul className="edit-list">
           {groups.map((g) => (
-            <li key={g.id} className="edit-row">
+            <li key={g.id} className="edit-row group-row">
               <div className="row">
                 <TextField
                   label={t('groups.name')}
@@ -154,40 +154,42 @@ function GroupsSection({ groups, onChange }: { groups: CodeGroup[]; onChange: Up
                     patch(g.id, { name });
                   }}
                 />
-                <div className="group-switches">
-                  <Switch
-                    label={t('groups.exclusive')}
-                    describedBy={`${hintId}-a`}
-                    checked={g.exclusive}
-                    onChange={(exclusive) => {
-                      patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
+                <div className="group-controls">
+                  <div className="group-switches">
+                    <Switch
+                      label={t('groups.exclusive')}
+                      describedBy={`${hintId}-a`}
+                      checked={g.exclusive}
+                      onChange={(exclusive) => {
+                        patch(g.id, { exclusive, exhaustive: exclusive && g.exhaustive });
+                      }}
+                    />
+                    {/* Sempre visible; sense «Només una alhora» no té sentit i ho diu si es toca. */}
+                    <Switch
+                      label={t('groups.exhaustive')}
+                      describedBy={`${hintId}-b`}
+                      checked={g.exclusive && g.exhaustive}
+                      onChange={(exhaustive) => {
+                        patch(g.id, { exhaustive });
+                      }}
+                      onBlocked={
+                        g.exclusive
+                          ? undefined
+                          : () => {
+                              showToast(t('groups.exhaustive.locked'));
+                            }
+                      }
+                    />
+                  </div>
+                  <IconButton
+                    icon="delete"
+                    label={t('common.remove', { name: g.name || t('groups.unnamed') })}
+                    onClick={() => {
+                      remove(g);
                     }}
-                  />
-                  {/* Sempre visible; sense «Només una alhora» no té sentit i ho diu si es toca. */}
-                  <Switch
-                    label={t('groups.exhaustive')}
-                    describedBy={`${hintId}-b`}
-                    checked={g.exclusive && g.exhaustive}
-                    onChange={(exhaustive) => {
-                      patch(g.id, { exhaustive });
-                    }}
-                    onBlocked={
-                      g.exclusive
-                        ? undefined
-                        : () => {
-                            showToast(t('groups.exhaustive.locked'));
-                          }
-                    }
                   />
                 </div>
               </div>
-              <IconButton
-                icon="delete"
-                label={t('common.remove', { name: g.name || t('groups.unnamed') })}
-                onClick={() => {
-                  remove(g);
-                }}
-              />
             </li>
           ))}
         </ul>

@@ -139,6 +139,24 @@ export const files = {
   'importProtocol.template.get': 'Baixar la plantilla',
   'importProtocol.template.text':
     'Un full de càlcul amb les columnes a punt, llistes per triar els valors i un full d’instruccions amb un exemple.',
+  'importProtocol.ai': 'Graella pròpia',
+  'importProtocol.ai.text':
+    'Si ja tens una graella o plantilla d’observació (PDF, Word, una imatge…), un assistent d’IA la pot adaptar al format de PUPIL.',
+  'importProtocol.ai.open': 'Veure com fer-ho',
+  'importProtocol.ai.title': 'Adaptar una graella amb IA',
+  'importProtocol.ai.step1': 'Copia les instruccions per a la IA amb el botó «Copiar el prompt».',
+  'importProtocol.ai.step2':
+    'Obre l’assistent d’IA que facis servir, enganxa-hi el prompt i adjunta-hi la teva graella (PDF, Word, imatge o full de càlcul).',
+  'importProtocol.ai.step3':
+    'La IA et farà un resum del que hi ha trobat i de com ho adaptarà. Revisa’l i confirma-ho o demana-hi canvis.',
+  'importProtocol.ai.step4':
+    'Quan ho confirmis, et donarà el protocol en format JSON. Desa’l en un fitxer acabat en .json i importa’l aquí.',
+  'importProtocol.ai.note':
+    'Adjunta-hi la graella en blanc, sense noms ni dades d’alumnes. Revisa el protocol abans d’observar: la IA es pot equivocar.',
+  'importProtocol.ai.copy': 'Copiar el prompt',
+  'importProtocol.ai.copied': 'Prompt copiat. Enganxa’l a la IA amb la teva graella.',
+  'importProtocol.ai.failed':
+    'No s’ha pogut copiar. Prova-ho des d’un altre navegador o permet l’accés al porta-retalls.',
   'importProtocol.preview': 'Conductes que s’importaran',
   'importProtocol.include': 'Importar «{name}»',
   'importProtocol.noDefinition': 'Sense definició.',

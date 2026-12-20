@@ -45,11 +45,13 @@ Cada mètode té la seva fitxa, amb els avantatges i els límits, quan es tria a
 
 A Protocols, tria **Importar** i baixa’t la plantilla. Es pot omplir amb l’Excel, el LibreOffice o els Fulls de càlcul de Google. En tornar-la a pujar, PUPIL ensenya el que ha entès i el que no abans de desar res.
 
+Si ja tens una graella pròpia (en PDF, Word o una imatge), a la mateixa pantalla **Veure com fer-ho** copia unes instruccions per a un assistent d’IA. Enganxa-les a la IA amb la graella en blanc: primer et resumirà com l’entén i, quan ho confirmis, et donarà el protocol en un fitxer .json per importar-lo.
+
 ## Observar
 
 A **Observar** tries el protocol, el cas i el context de la sessió, i comences.
 
-- Un toc a una conducta puntual la compta. Un toc a una conducta amb durada l’engega i un altre l’atura.
+- Un toc a una conducta puntual la compta. Un toc a una conducta amb durada l’engega i un altre l’atura; aquestes porten un rellotge petit a la cantonada.
 - A l’ordinador, cada conducta té una tecla, que surt al botó.
 - **Desfer** treu l’últim registre.
 - **Detalls** porta la marca de l’última conducta registrada i n’obre l’antecedent, la conseqüència i el comentari. Mantenir premuda una conducta fa el mateix.
@@ -116,6 +118,8 @@ També pots importar sessions registrades amb altres programes si les tens en un
 Abans d’observar un alumne, comprova quin permís o quina informació demana el teu centre.
 
 ## Si alguna cosa no va
+
+Si trobes un error o tens una idea, a Configuració, **Suggeriments i errors** porta a GitHub o al correu de l’autor. No hi posis dades d’alumnes.
 
 | Què passa                                  | Què pots fer                                                                                                                                                                      |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

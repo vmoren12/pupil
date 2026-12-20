@@ -167,6 +167,7 @@ export function CodeTile({
 export function ConfirmDialog({
   title,
   confirm,
+  cancel = t('common.cancel'),
   danger = true,
   disabled = false,
   onConfirm,
@@ -175,6 +176,8 @@ export function ConfirmDialog({
 }: {
   title: string;
   confirm: string;
+  /** Text del botó que tanca sense fer res. */
+  cancel?: string;
   danger?: boolean;
   disabled?: boolean;
   onConfirm: () => void;
@@ -208,7 +211,7 @@ export function ConfirmDialog({
         <h2 id={id}>{title}</h2>
         {children}
         <div className="actions">
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
+          <Button onClick={onClose}>{cancel}</Button>
           <Button type="submit" variant={danger ? 'danger' : 'primary'} disabled={disabled}>
             {confirm}
           </Button>

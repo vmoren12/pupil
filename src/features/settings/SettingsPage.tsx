@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { isInstalled, requestPersistence, storageStatus, useInstall } from '../../app/browser';
+import { CONTACT_EMAIL, REPOSITORY } from '../../app/links';
 import { ThemeSwitch } from '../../app/ThemeSwitch';
 import { useStore, useTrash } from '../../data/context';
 import { formatNumber, t, tn } from '../../i18n';
 import { TEXT_SCALES, usePreferences } from '../../state/preferences';
-import { Button, Segmented, Switch, TextField } from '../../ui/controls';
+import { showToast } from '../../state/ui';
+import { copyText } from '../../ui/clipboard';
+import { Button, IconButton, Segmented, Switch, TextField } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { Page, Section } from '../../ui/layout';
 import { Backup } from './Backup';
@@ -186,10 +189,54 @@ function Help() {
   );
 }
 
+/** On enviar suggeriments i errors: una incidència a GitHub o un correu, amb la versió escrita. */
+function Feedback() {
+  const version = __APP_VERSION__;
+  const subject = t('feedback.subject', { version });
+  const body = t('feedback.body', { version });
+  const issue = `${REPOSITORY}/issues/new?${new URLSearchParams({ title: subject, body }).toString()}`;
+  const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return (
+    <Section title={t('feedback.title')} icon="add_comment" flush>
+      <p className="muted section-text">{t('feedback.text')}</p>
+      <ul className="list">
+        <li>
+          <a className="list-row" href={issue} target="_blank" rel="noopener noreferrer">
+            <Icon name="flag" />
+            <span className="list-text">
+              <span className="list-title">{t('feedback.github')}</span>
+              <span className="list-meta">{t('feedback.github.text')}</span>
+            </span>
+          </a>
+        </li>
+        <li className="list-split">
+          <a className="list-row" href={mail}>
+            <Icon name="chat" />
+            <span className="list-text">
+              <span className="list-title">{t('feedback.email')}</span>
+              <span className="list-meta">{CONTACT_EMAIL}</span>
+            </span>
+          </a>
+          <IconButton
+            icon="content_copy"
+            label={t('feedback.email.copy')}
+            onClick={() => {
+              void copyText(CONTACT_EMAIL).then((ok) => {
+                if (ok) showToast(t('feedback.email.copied'));
+              });
+            }}
+          />
+        </li>
+      </ul>
+    </Section>
+  );
+}
+
 export function SettingsPage() {
   return (
     <Page title={t('settings.title')}>
       <Help />
+      <Feedback />
       <Appearance />
       <Recording />
       <LockSection />

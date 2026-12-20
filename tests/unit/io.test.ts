@@ -17,7 +17,9 @@ import {
 } from '../../src/io/importSessions';
 import { parseProtocol } from '../../src/io/parseProtocol';
 import { protocolJson, readProtocolJson } from '../../src/io/protocolFile';
-import { protocolSheets, templateSheets } from '../../src/io/protocolSheets';
+import { METHODS, protocolSheets, templateSheets } from '../../src/io/protocolSheets';
+import { defaultMethod } from '../../src/domain/methods';
+import { t } from '../../src/i18n';
 import { readTables, ReadError } from '../../src/io/readTables';
 import { columnName, writeXlsx } from '../../src/io/xlsx';
 import type { Sheet } from '../../src/io/table';
@@ -301,5 +303,28 @@ describe('importació de sessions', () => {
       [ap, 10_000, null],
       [tt, 20_000, 80_000],
     ]);
+  });
+});
+
+describe('prompt per adaptar una graella amb IA', () => {
+  const text = t('aiPrompt.text');
+  it('l’exemple de fitxer que dona es llegeix sencer, sense perdre res', () => {
+    const json = text.slice(text.indexOf('{\n'), text.indexOf('\n\nCamps:'));
+    const protocol = readProtocolJson(json);
+    if (typeof protocol === 'string') throw new Error(protocol);
+    const parsed = (JSON.parse(json) as { protocol: Protocol }).protocol;
+    expect(protocol.method).toEqual(parsed.method);
+    expect(protocol.codes).toEqual(parsed.codes.map((c) => ({ ...c, replacementCodeId: null })));
+    expect(protocol.groups).toEqual(parsed.groups);
+    expect(protocol.modifiers).toEqual(parsed.modifiers);
+    expect(protocol.variables).toEqual(parsed.variables);
+    expect(protocol.consequences).toEqual(parsed.consequences);
+  });
+  it('anomena tots els mètodes i els seus paràmetres, tal com són a l’app', () => {
+    for (const id of METHODS) {
+      const params = Object.keys(defaultMethod(id).params);
+      expect(text).toContain(`"${id}"`);
+      for (const name of params) expect(text).toContain(`"${name}"`);
+    }
   });
 });

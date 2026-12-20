@@ -120,6 +120,7 @@ export function ContinuousPad({ pad, episodes = false }: { pad: Pad; episodes?: 
               key={code.id}
               code={code}
               pressed={code.kind === 'state' ? open !== undefined : undefined}
+              lasting={code.kind === 'state'}
               disabled={paused}
               status={open ? <OpenFor session={state.session} since={open.startMs} /> : own.length}
               onTap={(at) => {

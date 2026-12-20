@@ -676,6 +676,21 @@ dialog h2 {
   font-size: var(--text-l);
 }
 
+/* Passos numerats dins d'una finestra: és una seqüència, i l'ordre compta. */
+.steps {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.45;
+  list-style: decimal;
+}
+
+.steps > li::marker {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
 dialog .actions {
   justify-content: flex-end;
   margin-top: var(--s2);

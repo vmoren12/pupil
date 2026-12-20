@@ -10,8 +10,9 @@ import { readProtocolJson } from '../../io/protocolFile';
 import { templateSheets } from '../../io/protocolSheets';
 import { ReadError, readTables, type ReadProblem } from '../../io/readTables';
 import { showToast, trackSave } from '../../state/ui';
+import { copyText } from '../../ui/clipboard';
 import { Button, Switch, TextField } from '../../ui/controls';
-import { CodeTile, Loading, Page, Section } from '../../ui/layout';
+import { CodeTile, ConfirmDialog, Loading, Page, Section } from '../../ui/layout';
 import { downloadSheets } from './downloads';
 import { Failure, FileDrop } from './FileDrop';
 import { ProblemList } from './ProblemList';
@@ -51,6 +52,69 @@ function withoutCodes(protocol: Protocol, skipped: string[]): Protocol {
       .filter((m) => m.codeIds.length === 0 || m.codeIds.some(kept))
       .map((m) => ({ ...m, codeIds: m.codeIds.filter(kept) })),
   };
+}
+
+const AI_STEPS = [
+  'importProtocol.ai.step1',
+  'importProtocol.ai.step2',
+  'importProtocol.ai.step3',
+  'importProtocol.ai.step4',
+] as const;
+
+/** Explica com adaptar una graella pròpia amb una IA i en copia el prompt, sense mostrar-lo. */
+function AiDialog({ onClose }: { onClose: () => void }) {
+  const copy = async () => {
+    if (await copyText(t('aiPrompt.text'))) {
+      showToast(t('importProtocol.ai.copied'));
+      onClose();
+    } else showToast(t('importProtocol.ai.failed'));
+  };
+  return (
+    <ConfirmDialog
+      title={t('importProtocol.ai.title')}
+      confirm={t('importProtocol.ai.copy')}
+      cancel={t('common.close')}
+      danger={false}
+      onConfirm={() => void copy()}
+      onClose={onClose}
+    >
+      <ol className="steps">
+        {AI_STEPS.map((key) => (
+          <li key={key}>{t(key)}</li>
+        ))}
+      </ol>
+      <p className="muted">{t('importProtocol.ai.note')}</p>
+    </ConfirmDialog>
+  );
+}
+
+function AiSection() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Section
+      title={t('importProtocol.ai')}
+      icon="description"
+      actions={
+        <Button
+          icon="help"
+          onClick={() => {
+            setOpen(true);
+          }}
+        >
+          {t('importProtocol.ai.open')}
+        </Button>
+      }
+    >
+      <p className="muted">{t('importProtocol.ai.text')}</p>
+      {open && (
+        <AiDialog
+          onClose={() => {
+            setOpen(false);
+          }}
+        />
+      )}
+    </Section>
+  );
 }
 
 export function ImportProtocolPage() {
@@ -139,6 +203,7 @@ export function ImportProtocolPage() {
           >
             <p className="muted">{t('importProtocol.template.text')}</p>
           </Section>
+          <AiSection />
         </>
       ) : (
         <>

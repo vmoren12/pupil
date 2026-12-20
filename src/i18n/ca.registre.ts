@@ -64,6 +64,8 @@ export const recording = {
   'record.pause': 'Pausa',
   'record.resume': 'Continuar',
   'record.paused': 'Sessió en pausa',
+  'record.lasting': '(amb durada)',
+  'record.lasting.title': 'Estat, amb durada: un toc la comença i un altre l’acaba.',
   'record.finish': 'Acabar',
   'record.finished': 'Sessió acabada i desada',
   'record.details': 'Detalls',

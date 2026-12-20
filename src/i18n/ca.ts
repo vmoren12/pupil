@@ -3,6 +3,7 @@ import { tools } from './ca.eines';
 import { files } from './ca.fitxers';
 import { report } from './ca.informe';
 import { start } from './ca.inici';
+import { prompt } from './ca.prompt';
 import { recording } from './ca.registre';
 
 export const ca = {
@@ -12,6 +13,7 @@ export const ca = {
   ...report,
   ...files,
   ...start,
+  ...prompt,
 
   // Navegació i estructura
   'nav.home': 'Inici',
@@ -327,6 +329,18 @@ export const ca = {
   'settings.wipe.word': 'ESBORRAR',
   'settings.wipe.done': 'S’han esborrat totes les dades',
   'settings.version': 'PUPIL {version}',
+  'feedback.title': 'Suggeriments i errors',
+  'feedback.text':
+    'Has trobat un error o tens una idea per millorar PUPIL? Explica què feies, què esperaves i què ha passat. No hi posis noms ni dades d’alumnes.',
+  'feedback.github': 'Escriure-ho a GitHub',
+  'feedback.github.text':
+    'Obre una incidència pública al repositori de PUPIL. Cal un compte de GitHub.',
+  'feedback.email': 'Enviar un correu',
+  'feedback.email.copy': 'Copiar l’adreça de correu',
+  'feedback.email.copied': 'Adreça copiada',
+  'feedback.subject': 'PUPIL {version}: suggeriment o error',
+  'feedback.body':
+    'Què feies?\n\n\nQuè esperaves que passés?\n\n\nQuè ha passat?\n\n\n---\nVersió: PUPIL {version}\nDispositiu (ordinador, mòbil o tauleta) i navegador: \n',
   'credits.author': '© 2026 Víctor Moreno de\u00a0la\u00a0Torre',
   'credits.role': 'Psicòleg i orientador educatiu',
   'credits.code': 'Codi: MIT',

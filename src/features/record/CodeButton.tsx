@@ -1,7 +1,10 @@
 import { useRef, type ReactNode } from 'react';
 import { inkOn } from '../../domain/palette';
 import type { BehaviorCode } from '../../domain/types';
+import { t } from '../../i18n';
 import { now } from '../../state/clock';
+import { Icon } from '../../ui/Icon';
+import { KIND_ICONS } from '../../ui/names';
 
 const HOLD_MS = 500;
 
@@ -14,6 +17,7 @@ export function CodeButton({
   pressed,
   disabled,
   status,
+  lasting = false,
   onTap,
   onHold,
 }: {
@@ -23,6 +27,8 @@ export function CodeButton({
   disabled?: boolean;
   /** Recompte o temps que fa que l'estat és obert. */
   status?: ReactNode;
+  /** Codi d'estat en un registre continu: un toc l'obre i un altre el tanca. */
+  lasting?: boolean;
   onTap: (at: number) => void;
   onHold?: (at: number) => void;
 }) {
@@ -35,6 +41,7 @@ export function CodeButton({
       type="button"
       className="code-button"
       aria-pressed={pressed}
+      data-lasting={lasting || undefined}
       disabled={disabled}
       style={pressed ? { backgroundColor: code.color, color: inkOn(code.color) } : undefined}
       onContextMenu={(e) => {
@@ -67,6 +74,12 @@ export function CodeButton({
         {code.abbreviation}
       </span>
       <span className="code-button-name">{code.name}</span>
+      {lasting && (
+        <span className="code-button-kind" title={t('record.lasting.title')}>
+          <Icon name={KIND_ICONS.state} />
+          <span className="visually-hidden">{t('record.lasting')}</span>
+        </span>
+      )}
       <span className="code-button-foot">
         <span className="code-button-status">{status}</span>
         {code.shortcut && <kbd>{code.shortcut.toUpperCase()}</kbd>}

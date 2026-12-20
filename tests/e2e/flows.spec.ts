@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { choose, createCase, createProtocol, open, saved, tab } from './helpers';
+import {
+  choose,
+  codeButton,
+  createCase,
+  createProtocol,
+  open,
+  saved,
+  startFrom,
+  tab,
+} from './helpers';
 
 test('adaptar una plantilla en crea una còpia editable i no toca l’original', async ({ page }) => {
   await open(page, '#/protocols');
@@ -176,4 +185,40 @@ test('les pestanyes segueixen el patró de teclat', async ({ page }) => {
   );
   await page.keyboard.press('End');
   await expect(page.getByRole('tab', { name: 'Dades' })).toBeFocused();
+});
+
+test('a importar, la finestra de la IA explica els passos i copia el prompt', async ({ page }) => {
+  await open(page, '#/protocols/importar');
+  await page.getByRole('button', { name: 'Veure com fer-ho' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Adaptar una graella amb IA' });
+  await expect(dialog.getByRole('listitem')).toHaveCount(4);
+  // El prompt no es mostra: només es copia.
+  await expect(dialog).not.toContainText('pupil-protocol');
+  await dialog.getByRole('button', { name: 'Copiar el prompt' }).click();
+  await expect(page.getByText('Prompt copiat')).toBeVisible();
+  await expect(dialog).toBeHidden();
+});
+
+test('a configuració hi ha on enviar suggeriments i errors, amb la versió', async ({ page }) => {
+  await open(page, '#/configuracio');
+  const github = page.getByRole('link', { name: /Escriure-ho a GitHub/ });
+  await expect(github).toHaveAttribute(
+    'href',
+    /github\.com\/vmoren12\/pupil\/issues\/new\?title=PUPIL/,
+  );
+  await expect(github).toHaveAttribute('target', '_blank');
+  await expect(page.getByRole('link', { name: /Enviar un correu/ })).toHaveAttribute(
+    'href',
+    /^mailto:moreno\.delatorre@gmail\.com\?subject=PUPIL/,
+  );
+  await expect(page.getByRole('button', { name: 'Copiar l’adreça de correu' })).toBeVisible();
+});
+
+test('les conductes amb durada es distingeixen al registre', async ({ page }) => {
+  await startFrom(page, 'disruptives');
+  await expect(codeButton(page, 'Treballar en la tasca')).toHaveAccessibleName(/amb durada/);
+  await expect(
+    codeButton(page, 'Treballar en la tasca').locator('.code-button-kind'),
+  ).toBeVisible();
+  await expect(codeButton(page, 'Interrompre').locator('.code-button-kind')).toHaveCount(0);
 });

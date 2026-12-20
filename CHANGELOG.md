@@ -4,6 +4,18 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.4.0] - 2026-12-20
+
+### Afegit
+
+- Importar un protocol: «Veure com fer-ho» explica com adaptar una graella pròpia (PDF, Word, imatge…) amb un assistent d’IA i en copia el prompt. La IA primer resumeix com l’entén i demana confirmació; després dona el protocol en JSON.
+- Configuració: «Suggeriments i errors», amb un enllaç per obrir una incidència a GitHub i un altre per enviar un correu, tots dos amb la versió ja escrita.
+- Registre: les conductes amb durada porten un rellotge petit a la cantonada del botó.
+
+### Canviat
+
+- Grups de codis al mòbil: els dos interruptors i la paperera van en una sola filera.
+
 ## [1.3.2] - 2026-12-19
 
 ### Canviat
@@ -86,7 +98,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.3.2...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/vmoren12/pupil/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/vmoren12/pupil/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/vmoren12/pupil/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/vmoren12/pupil/compare/v1.2.3...v1.3.0
