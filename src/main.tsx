@@ -14,6 +14,8 @@ import './ui/styles/report.css';
 import './ui/styles/recorder.css';
 // L'estil suau va a sobre de tot i només actua amb data-look="soft".
 import './ui/styles/soft.css';
+// El color violeta, a sobre de tot, només amb data-accent="violet".
+import './ui/styles/violet.css';
 import { App } from './app/App';
 import { listenForInstall } from './app/browser';
 import { ErrorBoundary, ErrorScreen } from './app/ErrorScreen';

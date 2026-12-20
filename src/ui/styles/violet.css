@@ -1,0 +1,77 @@
+/*
+ * Color principal violeta (ultraviolat lluminós, a l'entorn de #8155FF). Va a sobre de tokens.css i
+ * de soft.css i només actua amb `data-accent="violet"` a l'arrel; el salmó rosat d'abans queda
+ * intacte als altres fitxers. Per tornar-hi: Configuració > Aparença > Color > Salmó.
+ *
+ * Els neutres també canvien: el gris amb un punt rosat, al costat del violeta, es veia brut; ara
+ * tenen un punt fred, lilós. Cada parella de text i fons manté 4,5:1. El to més lluminós (#8155FF)
+ * és el del logotip i el de l'inici del degradat dels botons; com a text sobre fons clar s'ha
+ * d'enfosquir una mica.
+ */
+
+/* ---------- Estil clàssic ---------- */
+
+/* També el paper de l'informe, que sempre és clar encara que l'app sigui fosca. */
+:root[data-accent='violet'][data-theme='light'],
+[data-accent='violet'] [data-theme='light'] {
+  --canvas: #f5f4f8;
+  --surface: #ffffff;
+  --fill: #edebf2;
+  --ink: #1a1720;
+  --ink-2: #5b5766;
+  --line: #e4e1ea;
+  --line-button: #cdc8d6;
+  --line-control: #86818f;
+  --accent: #7447f5;
+  --accent-hover: #5b30d6;
+  --on-accent: #ffffff;
+  --accent-soft: #efeaff;
+  --accent-ink: #5b30d6;
+  --muted-mark: #9f9aa8;
+  --float: 0 1px 2px rgb(26 18 48 / 8%), 0 8px 24px rgb(26 18 48 / 14%);
+}
+
+:root[data-accent='violet'][data-theme='dark'] {
+  --canvas: #121117;
+  --surface: #1b1a21;
+  --fill: #29272f;
+  --ink: #ece9f3;
+  --ink-2: #afaabb;
+  --line: #322f3a;
+  --line-button: #48444f;
+  --line-control: #87828f;
+  --accent: #9d7bff;
+  --accent-hover: #c9b8ff;
+  --on-accent: #170b40;
+  --accent-soft: #2a2145;
+  --accent-ink: #c9b8ff;
+  --muted-mark: #6b6676;
+}
+
+/* ---------- Estil suau ---------- */
+
+:root[data-accent='violet'][data-look='soft'][data-theme='light'] {
+  --canvas: #e8e7ee;
+  --surface: #e8e7ee;
+  --fill: #dedce6;
+  --line: #d4d1dc;
+  --line-button: #cac6d4;
+  --sh-dark: rgb(148 143 168 / 55%);
+  --accent: #6438e6;
+  --accent-hover: #4f28c0;
+  --accent-ink: #4f28c0;
+  --accent-soft: #e6defc;
+  --groove: #d7d4df;
+  --float: 12px 12px 32px rgb(140 134 160 / 55%), -10px -10px 28px rgb(255 255 255 / 85%);
+  --accent-grad: linear-gradient(145deg, #7c50fb, #5f34e0);
+}
+
+:root[data-accent='violet'][data-look='soft'][data-theme='dark'] {
+  --canvas: #22212a;
+  --surface: #22212a;
+  --fill: #2a2932;
+  --line: #312f39;
+  --line-button: #3a3843;
+  --groove: #18171e;
+  --accent-grad: linear-gradient(145deg, #bba6ff, #9575ff);
+}

@@ -312,6 +312,9 @@ export const ca = {
   'settings.look': 'Estil',
   'settings.look.soft': 'Suau',
   'settings.look.classic': 'Clàssic',
+  'settings.accent': 'Color',
+  'settings.accent.violet': 'Violeta',
+  'settings.accent.salmon': 'Salmó',
   'settings.data': 'Dades en aquest dispositiu',
   'settings.storage.used': 'Espai ocupat: {size} MB.',
   'settings.storage.persisted':

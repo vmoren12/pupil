@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom';
 import { useLockEnabled } from '../data/context';
 import { t, type Key } from '../i18n';
 import { lockNow } from '../state/lock';
+import { useLogo } from '../state/preferences';
 import { dismissToast, useUi, type Toast } from '../state/ui';
 import { Button, IconButton } from '../ui/controls';
 import { Icon, type IconName } from '../ui/Icon';
@@ -121,7 +122,7 @@ export function Banners() {
 function Brand() {
   return (
     <div className="brand">
-      <img src="./icona.svg" alt="" width="26" height="26" />
+      <img src={useLogo()} alt="" width="26" height="26" />
       <Wordmark />
     </div>
   );

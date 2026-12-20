@@ -7,7 +7,7 @@ const [, , , width] = /viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"/.exec(svg
 const size = Number(width);
 if (!size) throw new Error('icona.svg ha de tenir un viewBox quadrat');
 // El color del fons és el del primer rectangle: l'emmascarable l'estén fins a les vores.
-const background = /<rect[^>]*fill="(#[0-9a-fA-F]{6})"/.exec(svg)?.[1] ?? '#a33b51';
+const background = /<rect[^>]*fill="(#[0-9a-fA-F]{6})"/.exec(svg)?.[1] ?? '#8155ff';
 // Les icones emmascarables i la d'iOS han d'omplir tot el quadrat: el sistema hi posa la forma.
 const square = svg.replace(/ rx="[\d.]+"/, '');
 // L'emmascarable deixa un marge perquè el dibuix quedi dins de la zona segura (el cercle central).

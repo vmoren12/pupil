@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, REPOSITORY } from '../../app/links';
 import { ThemeSwitch } from '../../app/ThemeSwitch';
 import { useStore, useTrash } from '../../data/context';
 import { formatNumber, t, tn } from '../../i18n';
-import { LOOKS, TEXT_SCALES, usePreferences } from '../../state/preferences';
+import { ACCENTS, LOOKS, TEXT_SCALES, usePreferences } from '../../state/preferences';
 import { showToast } from '../../state/ui';
 import { copyText } from '../../ui/clipboard';
 import { Button, IconButton, Segmented, Switch, TextField } from '../../ui/controls';
@@ -19,6 +19,7 @@ import { WipeDialog } from './WipeDialog';
 function Appearance() {
   const textScale = usePreferences((s) => s.textScale);
   const look = usePreferences((s) => s.look);
+  const accent = usePreferences((s) => s.accent);
   return (
     <Section title={t('settings.appearance')} icon="contrast">
       <div className="row">
@@ -29,6 +30,14 @@ function Appearance() {
             usePreferences.setState({ look: value });
           }}
           options={LOOKS.map((v) => ({ value: v, label: t(`settings.look.${v}`) }))}
+        />
+        <Segmented
+          label={t('settings.accent')}
+          value={accent}
+          onChange={(value) => {
+            usePreferences.setState({ accent: value });
+          }}
+          options={ACCENTS.map((v) => ({ value: v, label: t(`settings.accent.${v}`) }))}
         />
         <ThemeSwitch />
         <Segmented

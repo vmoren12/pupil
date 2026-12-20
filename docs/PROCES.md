@@ -348,6 +348,14 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 
 - A l'estil suau, el marge interior dels camps era el mateix a tots dos costats i tapava l'espai reservat a la lupa dels cercadors. Ara el cercador té el seu propi marge esquerre, de manera que el text comença després de la lupa.
 
+## Color violeta (1.7.0)
+
+- **El to.** L'autor va demanar un violeta ultraviolat lluminós, a l'entorn de #8155FF. Aquest és el color del logotip i el de l'inici del degradat dels botons principals a l'estil suau. Com a text sobre fons clar no arriba a 4,5:1 (4,49 sobre blanc i 3,6 sobre el gris de l'estil suau), de manera que el text i les vores fan servir el mateix to una mica enfosquit: #7447F5 a l'estil clàssic i #6438E6 a l'estil suau. Al tema fosc és #9D7BFF, amb el text dels botons en violeta molt fosc.
+- **Els grisos.** Els neutres d'abans tenien un punt rosat, pensat per al salmó; al costat del violeta es veien bruts. Amb el violeta tenen un punt fred, lilós.
+- **Es conserva el salmó.** Tots els colors violetes són a `src/ui/styles/violet.css`, que es carrega l'últim i només actua amb `data-accent="violet"` a l'element `html`. A Configuració › Aparença › Color es pot tornar a «Salmó», que és exactament el d'abans, amb el seu logotip (`public/icona-salmo.svg`). Les icones de l'app instal·lada són sempre les violetes: el sistema les desa en instal·lar-la i no poden seguir la preferència.
+- **El paper de l'informe**, que sempre és clar, també agafa el violeta: la regla també s'aplica a qualsevol element amb `data-theme="light"` dins de l'app.
+- **Un inconvenient conegut.** El salmó es va triar perquè cap codi de conducta no fa servir aquell to. Ara el violeta s'assembla a dos colors de la paleta de codis (el violeta i el lila). No es confonen gaire perquè els codis sempre porten la seva sigla i el color principal no marca mai cap conducta, però si molesta, la paleta de codis es pot revisar o es pot tornar al salmó.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

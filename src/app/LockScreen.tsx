@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { DataStore } from '../data/store';
 import { WipeDialog } from '../features/settings/WipeDialog';
 import { t } from '../i18n';
+import { useLogo } from '../state/preferences';
 import { Button, TextField } from '../ui/controls';
 import { Banners, Toasts } from './Shell';
 
@@ -29,7 +30,7 @@ export function LockScreen({ store, onOpen }: { store: DataStore; onOpen: () => 
   return (
     <main className="lock-screen">
       <Banners />
-      <img src="./icona.svg" alt="" width="56" height="56" />
+      <img src={useLogo()} alt="" width="56" height="56" />
       <h1>{t('lock.title')}</h1>
       <p className="muted">{t('lock.where')}</p>
       <form
