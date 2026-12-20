@@ -217,6 +217,15 @@
   padding-inline: 1rem;
 }
 
+/* La lupa va dins del camp: el text comença després. */
+[data-look='soft'] .search input {
+  padding-left: 2.625rem;
+}
+
+[data-look='soft'] .search .icon {
+  left: 0.875rem;
+}
+
 [data-look='soft'] .field > textarea {
   border-radius: var(--radius-m);
   padding: 0.625rem 1rem;

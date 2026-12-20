@@ -344,6 +344,10 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 - **Logotip.** A petició de l'autor, el quadrat té les cantonades arrodonides (radi de 100 sobre 416) i el pal de la P acaba en semicercle. L'script de les icones ja treu l'arrodoniment per a l'emmascarable i la d'iOS, que han d'omplir el quadrat.
 - **Nom.** «PUPIL» ja no és text en IBM Plex: és un dibuix SVG de traç arrodonit (extrems i unions rodons), fet de cinc camins, que segueix el color del text i porta `aria-label`. Així s'evita carregar una tipografia arrodonida només per a cinc lletres, i el traç rima amb el pal de la P.
 
+## Cercadors (1.6.2)
+
+- A l'estil suau, el marge interior dels camps era el mateix a tots dos costats i tapava l'espai reservat a la lupa dels cercadors. Ara el cercador té el seu propi marge esquerre, de manera que el text comença després de la lupa.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.
