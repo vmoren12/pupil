@@ -360,6 +360,26 @@ Amb l'ajuda enganxada a cada interruptor, cada un ocupava una columna alta i el 
 
 - Els neutres lilosos de la 1.7.0 feien el fons blavós, i a vegades costava llegir. A partir d'una referència de l'autor (un gris càlid, cap a #EFEDEA), els neutres de la capa violeta són ara de paper cremós: #EEEBE5 a l'estil suau i #F7F5F0 amb superfícies #FFFDF9 a l'estil clàssic. Les ombres del relleu també són càlides, i al tema fosc els grisos tiren a marró molt fosc en lloc de lila. Els textos secundaris passen a #5C5750 i el violeta queda igual. Tots els textos mantenen 4,5:1 com a mínim.
 
+## Paleta de fons de l'autor (1.7.2)
+
+L'autor va donar la combinació exacta per al fons de l'estil suau (tema clar, color violeta). Correspondència amb les variables de `violet.css`:
+
+| Paper                       | Color   | Variable                                          |
+| --------------------------- | ------- | ------------------------------------------------- |
+| Fons principal              | #EEEDE9 | `--canvas`                                        |
+| Superfície de les targetes  | #EEEDE9 | `--surface`                                       |
+| Il·luminació superior       | #FFFFFF | `--sh-light`                                      |
+| Ombra exterior              | #CFCAC3 | `--sh-dark` (relleu de botons i tecles)           |
+| Ombra interior              | #D1CDC6 | `--sh-in` (camps, pistes i botons premuts)        |
+| Ombra profunda              | #CDC8C1 | `--sh-deep` (plafons grans i finestres que suren) |
+| Degradat dels botons (clar) | #FAF9F6 | `--button-face`, de dalt a l'esquerra             |
+| Degradat dels botons (fosc) | #EBE9E5 | `--button-face`, a baix a la dreta                |
+
+- Abans una sola ombra feia de relleu i d'enfonsat; ara n'hi ha tres, i les sòlides fan el relleu més suau. `soft.css` té una variable nova, `--button-face`, que val la superfície si cap paleta no diu res: la fan servir els botons normals, les tecles de conducta no actives, els xips, l'opció triada dels selectors i la pestanya activa. Els botons principals continuen amb el degradat violeta.
+- Les vores, els solcs de la línia de temps i el fons dels camps s'han ajustat al nou to perquè no tornin a tirar a groc. Els textos mantenen 4,5:1.
+- **El paper cremós de la 1.7.1 es conserva** a `violet.css`, en un bloc que ara no s'aplica (`[data-paper='cremos']`). Per recuperar-lo, n'hi ha prou de treure aquesta condició del selector.
+- El tema fosc i l'estil clàssic no canvien.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

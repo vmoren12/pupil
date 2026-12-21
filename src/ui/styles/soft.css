@@ -24,6 +24,8 @@
   --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
   --hover: rgb(0 0 0 / 3.5%);
+  /* Cara dels botons en relleu: un color pla o un degradat (vegeu violet.css). */
+  --button-face: var(--surface);
 }
 
 /* Superfície i fons són el mateix color: el relleu fa tota la feina. */
@@ -141,6 +143,15 @@
 [data-look='soft'] .button:hover {
   border-color: transparent;
   box-shadow: var(--raise);
+}
+
+[data-look='soft']
+  .button:not(.button-primary, .button-danger, .button-quiet, :disabled, [aria-pressed='true']),
+[data-look='soft'] .code-button:not([aria-pressed='true']),
+[data-look='soft'] .chip:not([aria-pressed='true']),
+[data-look='soft'] .segmented input:checked + span,
+[data-look='soft'] .tabs button[aria-selected='true'] {
+  background: var(--button-face);
 }
 
 [data-look='soft'] .button:active:not(:disabled) {

@@ -50,7 +50,41 @@
 
 /* ---------- Estil suau ---------- */
 
+/* Paleta de fons de l'autor (1.7.2): paper clar i neutre, ombres sòlides i botons amb degradat. */
 :root[data-accent='violet'][data-look='soft'][data-theme='light'] {
+  --canvas: #eeede9;
+  --surface: #eeede9;
+  --fill: #e4e2dd;
+  --line: #dedbd5;
+  --line-button: #d1cdc6;
+  --groove: #e0ddd7;
+  /* Il·luminació superior, ombra exterior, ombra interior i ombra profunda. */
+  --sh-light: #ffffff;
+  --sh-dark: #cfcac3;
+  --sh-in: #d1cdc6;
+  --sh-deep: #cdc8c1;
+  --press-s: inset 2px 2px 4px var(--sh-in), inset -2px -2px 4px var(--sh-light);
+  --press: inset 3px 3px 7px var(--sh-in), inset -3px -3px 7px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-deep), -9px -9px 22px var(--sh-light);
+  --float: 12px 12px 32px var(--sh-deep), -10px -10px 28px var(--sh-light);
+  --button-face: linear-gradient(145deg, #faf9f6, #ebe9e5);
+  --accent: #6438e6;
+  --accent-hover: #4f28c0;
+  --accent-ink: #4f28c0;
+  --accent-soft: #e6defc;
+  --accent-grad: linear-gradient(145deg, #7c50fb, #5f34e0);
+}
+
+/*
+ * Paper cremós de la 1.7.1, guardat per si s'hi vol tornar. Ara no s'aplica: cap codi posa
+ * `data-paper`. Per recuperar-lo, n'hi ha prou de treure `[data-paper='cremos']` del selector.
+ */
+:root[data-accent='violet'][data-look='soft'][data-theme='light'][data-paper='cremos'] {
+  --sh-light: rgb(255 255 255 / 92%);
+  --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
+  --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-dark), -9px -9px 22px var(--sh-light);
+  --button-face: var(--surface);
   --canvas: #eeebe5;
   --surface: #eeebe5;
   --fill: #e5e1da;
