@@ -3,10 +3,10 @@
  * de soft.css i només actua amb `data-accent="violet"` a l'arrel; el salmó rosat d'abans queda
  * intacte als altres fitxers. Per tornar-hi: Configuració > Aparença > Color > Salmó.
  *
- * Els neutres també canvien: el gris amb un punt rosat, al costat del violeta, es veia brut; ara
- * tenen un punt fred, lilós. Cada parella de text i fons manté 4,5:1. El to més lluminós (#8155FF)
- * és el del logotip i el de l'inici del degradat dels botons; com a text sobre fons clar s'ha
- * d'enfosquir una mica.
+ * Els neutres també canvien: el gris amb un punt rosat, al costat del violeta, es veia brut. Des de
+ * la 1.7.1 són càlids, de paper cremós: amb un punt lilós el fons es veia blavós i costava més de
+ * llegir. Cada parella de text i fons manté 4,5:1. El to més lluminós (#8155FF) és el del logotip
+ * i el de l'inici del degradat dels botons; com a text sobre fons clar s'ha d'enfosquir una mica.
  */
 
 /* ---------- Estil clàssic ---------- */
@@ -14,64 +14,64 @@
 /* També el paper de l'informe, que sempre és clar encara que l'app sigui fosca. */
 :root[data-accent='violet'][data-theme='light'],
 [data-accent='violet'] [data-theme='light'] {
-  --canvas: #f5f4f8;
-  --surface: #ffffff;
-  --fill: #edebf2;
-  --ink: #1a1720;
-  --ink-2: #5b5766;
-  --line: #e4e1ea;
-  --line-button: #cdc8d6;
-  --line-control: #86818f;
+  --canvas: #f7f5f0;
+  --surface: #fffdf9;
+  --fill: #efece5;
+  --ink: #1c1a17;
+  --ink-2: #5c5750;
+  --line: #e7e3db;
+  --line-button: #d2ccc2;
+  --line-control: #8a847b;
   --accent: #7447f5;
   --accent-hover: #5b30d6;
   --on-accent: #ffffff;
   --accent-soft: #efeaff;
   --accent-ink: #5b30d6;
-  --muted-mark: #9f9aa8;
-  --float: 0 1px 2px rgb(26 18 48 / 8%), 0 8px 24px rgb(26 18 48 / 14%);
+  --muted-mark: #a39d93;
+  --float: 0 1px 2px rgb(40 32 20 / 8%), 0 8px 24px rgb(40 32 20 / 14%);
 }
 
 :root[data-accent='violet'][data-theme='dark'] {
-  --canvas: #121117;
-  --surface: #1b1a21;
-  --fill: #29272f;
-  --ink: #ece9f3;
-  --ink-2: #afaabb;
-  --line: #322f3a;
-  --line-button: #48444f;
-  --line-control: #87828f;
+  --canvas: #131210;
+  --surface: #1c1a18;
+  --fill: #2a2825;
+  --ink: #efebe5;
+  --ink-2: #b0aaa1;
+  --line: #33302c;
+  --line-button: #48443f;
+  --line-control: #8a847c;
   --accent: #9d7bff;
   --accent-hover: #c9b8ff;
   --on-accent: #170b40;
   --accent-soft: #2a2145;
   --accent-ink: #c9b8ff;
-  --muted-mark: #6b6676;
+  --muted-mark: #6d6862;
 }
 
 /* ---------- Estil suau ---------- */
 
 :root[data-accent='violet'][data-look='soft'][data-theme='light'] {
-  --canvas: #e8e7ee;
-  --surface: #e8e7ee;
-  --fill: #dedce6;
-  --line: #d4d1dc;
-  --line-button: #cac6d4;
-  --sh-dark: rgb(148 143 168 / 55%);
+  --canvas: #eeebe5;
+  --surface: #eeebe5;
+  --fill: #e5e1da;
+  --line: #dcd7ce;
+  --line-button: #d1cbc1;
+  --sh-dark: rgb(168 158 142 / 52%);
   --accent: #6438e6;
   --accent-hover: #4f28c0;
   --accent-ink: #4f28c0;
   --accent-soft: #e6defc;
-  --groove: #d7d4df;
-  --float: 12px 12px 32px rgb(140 134 160 / 55%), -10px -10px 28px rgb(255 255 255 / 85%);
+  --groove: #dfdad1;
+  --float: 12px 12px 32px rgb(160 150 134 / 50%), -10px -10px 28px rgb(255 255 255 / 85%);
   --accent-grad: linear-gradient(145deg, #7c50fb, #5f34e0);
 }
 
 :root[data-accent='violet'][data-look='soft'][data-theme='dark'] {
-  --canvas: #22212a;
-  --surface: #22212a;
-  --fill: #2a2932;
-  --line: #312f39;
-  --line-button: #3a3843;
-  --groove: #18171e;
+  --canvas: #24221f;
+  --surface: #24221f;
+  --fill: #2b2926;
+  --line: #322f2b;
+  --line-button: #3b3833;
+  --groove: #191816;
   --accent-grad: linear-gradient(145deg, #bba6ff, #9575ff);
 }

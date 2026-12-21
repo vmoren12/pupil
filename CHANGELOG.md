@@ -4,6 +4,12 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.7.1] - 2026-12-21
+
+### Canviat
+
+- Amb el color violeta, el fons i les superfícies són d'un to càlid de paper cremós, en lloc del gris lilós que es veia blavós. També al tema fosc, en gris càlid. El violeta no canvia.
+
 ## [1.7.0] - 2026-12-21
 
 ### Canviat
@@ -143,7 +149,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.7.0...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/vmoren12/pupil/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/vmoren12/pupil/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/vmoren12/pupil/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/vmoren12/pupil/compare/v1.6.0...v1.6.1
