@@ -380,6 +380,17 @@ L'autor va donar la combinació exacta per al fons de l'estil suau (tema clar, c
 - **El paper cremós de la 1.7.1 es conserva** a `violet.css`, en un bloc que ara no s'aplica (`[data-paper='cremos']`). Per recuperar-lo, n'hi ha prou de treure aquesta condició del selector.
 - El tema fosc i l'estil clàssic no canvien.
 
+## València explicada i tres colors (1.8.0)
+
+- **València.** Problema, Alternativa i Neutra no s'entenien prou, i «Conducta que la substitueix» apareixia o desapareixia segons la valència i si hi havia alternatives. Ara, sota el selector, una línia diu què vol dir la triada i què en fa l'anàlisi: a Evolució, en una conducta problema baixar és millora; en una alternativa, pujar; en una neutra ho tria qui analitza. La línia canvia en triar i es llegeix als lectors de pantalla. «Què vol dir?» desplega les tres definicions amb exemples i la de la conducta substituta. És el mateix plegable que a les figures i al mètode, perquè ja se sap fer servir.
+- **Conducta que la substitueix.** Surt sempre que la conducta és un problema. Si no hi ha cap alternativa, el desplegable només té «Cap» i l'ajuda explica què cal fer. L'explicació és honesta: el camp deixa escrit el pla d'intervenció al protocol i a l'exportació, però no canvia cap càlcul.
+- Al mòbil, el selector de València pot ocupar dues línies. A l'estil suau, el carril passa de càpsula a rectangle arrodonit (radi de mig control), i en una línia continua semblant una càpsula.
+- **Tres colors.** El color principal es tria amb mostres rodones, sense text a la vista (el nom el diuen el lector de pantalla i el cursor). Violeta #8155FF, corall #FA7253 i turquesa #22D8B8: tres tons lluminosos d'una intensitat semblant. El corall substitueix el salmó, i qui el tenia triat hi passa sol. El salmó i els grisos rosats continuen a `tokens.css` com a base.
+- **Un sol fitxer per als colors.** `violet.css` passa a ser `accents.css`. Els fons càlids i la paleta de l'autor són comuns als tres colors; cada color només hi posa els seus tons.
+- **Text sobre colors clars.** El corall i el turquesa lluminosos no admeten text blanc (2,8:1 i 1,9:1). A l'estil suau, els botons principals hi porten el text fosc. A l'estil clàssic, els botons plens i el text fan servir el to enfosquit (#AD3818 i #066A5A), que sí que el porta blanc. Perquè el text fosc sempre caigui sobre el to lluminós, a l'estil suau tots els botons plens fan servir el degradat, també els de comptar, de valorar i el de saltar al contingut. Una prova d'accessibilitat nova passa cada color, en els dos temes i els dos estils, per les pantalles que més fan servir el color.
+- **Logotip.** Cada color té el seu (`icona.svg`, `icona-corall.svg`, `icona-turquesa.svg`). Les icones de l'app instal·lada són les violetes.
+- **Configuració de partida:** tema clar, estil suau i violeta. Fins ara el tema per defecte era el del sistema, i quedava desat encara que ningú no l'hagués triat. Per això les preferències passen a la versió 2: el tema «Del sistema» desat passa a clar un sol cop, i qui el vulgui el pot tornar a triar. La prova d'accessibilitat del tema fosc ara el tria a les preferències, perquè ja no el pren del sistema.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

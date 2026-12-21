@@ -260,6 +260,16 @@ export const ca = {
   'code.valence.problem': 'Problema',
   'code.valence.alternative': 'Alternativa',
   'code.valence.neutral': 'Neutra',
+  'code.valence.problem.hint': 'Es vol reduir. A Evolució, que baixi compta com a millora.',
+  'code.valence.alternative.hint': 'Es vol augmentar. A Evolució, que pugi compta com a millora.',
+  'code.valence.neutral.hint':
+    'Ni es vol reduir ni augmentar. A Evolució, tries tu quina direcció és la bona.',
+  'code.valence.problem.more':
+    'La conducta que motiva l’observació i que es vol fer baixar, com aixecar-se sense permís o interrompre. L’anàlisi la proposa primer.',
+  'code.valence.alternative.more':
+    'Una conducta adequada que es vol fer créixer, com demanar torn o treballar en la tasca. Sovint és la que pot ocupar el lloc d’una conducta problema.',
+  'code.valence.neutral.more':
+    'Ni bona ni dolenta: ajuda a entendre què passa, com que l’adult doni una instrucció o que l’alumne canviï d’espai.',
   'code.definition': 'Definició operativa',
   'code.definition.hint':
     'Què s’ha de veure o sentir per marcar-la. Dues persones han de poder registrar el mateix.',
@@ -314,7 +324,8 @@ export const ca = {
   'settings.look.classic': 'Clàssic',
   'settings.accent': 'Color',
   'settings.accent.violet': 'Violeta',
-  'settings.accent.salmon': 'Salmó',
+  'settings.accent.coral': 'Corall',
+  'settings.accent.turquoise': 'Turquesa',
   'settings.data': 'Dades en aquest dispositiu',
   'settings.storage.used': 'Espai ocupat: {size} MB.',
   'settings.storage.persisted':

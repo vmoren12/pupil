@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { isInstalled, requestPersistence, storageStatus, useInstall } from '../../app/browser';
 import { CONTACT_EMAIL, REPOSITORY } from '../../app/links';
 import { ThemeSwitch } from '../../app/ThemeSwitch';
 import { useStore, useTrash } from '../../data/context';
 import { formatNumber, t, tn } from '../../i18n';
-import { ACCENTS, LOOKS, TEXT_SCALES, usePreferences } from '../../state/preferences';
+import {
+  ACCENT_COLORS,
+  ACCENTS,
+  LOOKS,
+  TEXT_SCALES,
+  usePreferences,
+} from '../../state/preferences';
 import { showToast } from '../../state/ui';
 import { copyText } from '../../ui/clipboard';
 import { Button, IconButton, Segmented, Switch, TextField } from '../../ui/controls';
@@ -16,10 +22,38 @@ import { ExampleSection } from './ExampleSection';
 import { LockSection } from './LockSection';
 import { WipeDialog } from './WipeDialog';
 
+/** El color principal es tria per la mostra; el nom és per als lectors de pantalla i el cursor. */
+function AccentPicker() {
+  const accent = usePreferences((s) => s.accent);
+  const name = useId();
+  return (
+    <fieldset className="field">
+      <legend className="field-label">{t('settings.accent')}</legend>
+      <div className="swatches swatches-accent">
+        {ACCENTS.map((v) => (
+          <label key={v} title={t(`settings.accent.${v}`)}>
+            <input
+              type="radio"
+              name={name}
+              aria-label={t(`settings.accent.${v}`)}
+              checked={v === accent}
+              onChange={() => {
+                usePreferences.setState({ accent: v });
+              }}
+            />
+            <span style={{ backgroundColor: ACCENT_COLORS[v] }} data-accent-swatch={v}>
+              {v === accent && <Icon name="check" />}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function Appearance() {
   const textScale = usePreferences((s) => s.textScale);
   const look = usePreferences((s) => s.look);
-  const accent = usePreferences((s) => s.accent);
   return (
     <Section title={t('settings.appearance')} icon="contrast">
       <div className="row">
@@ -31,14 +65,7 @@ function Appearance() {
           }}
           options={LOOKS.map((v) => ({ value: v, label: t(`settings.look.${v}`) }))}
         />
-        <Segmented
-          label={t('settings.accent')}
-          value={accent}
-          onChange={(value) => {
-            usePreferences.setState({ accent: value });
-          }}
-          options={ACCENTS.map((v) => ({ value: v, label: t(`settings.accent.${v}`) }))}
-        />
+        <AccentPicker />
         <ThemeSwitch />
         <Segmented
           label={t('settings.textSize')}

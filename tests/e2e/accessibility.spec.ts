@@ -143,6 +143,15 @@ async function show(page: Page, { hash, act }: Screen) {
   await act?.(page);
 }
 
+/** Desa unes preferències (la resta, les de per defecte) i torna a carregar l'app. */
+async function setPreferences(page: Page, state: Record<string, unknown>) {
+  await page.goto('/');
+  await page.evaluate((s) => {
+    localStorage.setItem('pupil-preferencies', JSON.stringify({ state: s, version: 2 }));
+  }, state);
+  await page.reload();
+}
+
 async function violations(page: Page) {
   const { violations: found } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -154,7 +163,8 @@ for (const theme of ['light', 'dark'] as const) {
   test(`cap error d’axe, tema ${theme}`, async ({ page }) => {
     test.setTimeout(240_000);
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
-    await page.goto('/');
+    // El tema per defecte és el clar, sigui quin sigui el del sistema.
+    await setPreferences(page, { theme });
     const problems: string[] = [];
     const check = async (name: string) => {
       problems.push(...(await violations(page)).map((v) => `${name}: ${v}`));
@@ -184,6 +194,36 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+// Els altres colors principals, en menys pantalles: els que fan servir més l'accent.
+for (const { accent, theme, look } of [
+  { accent: 'coral', theme: 'light', look: 'soft' },
+  { accent: 'coral', theme: 'dark', look: 'soft' },
+  { accent: 'coral', theme: 'light', look: 'classic' },
+  { accent: 'turquoise', theme: 'light', look: 'soft' },
+  { accent: 'turquoise', theme: 'dark', look: 'soft' },
+  { accent: 'turquoise', theme: 'light', look: 'classic' },
+] as const) {
+  test(`cap error d’axe amb el color ${accent}, tema ${theme}, estil ${look}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await setPreferences(page, { accent, theme, look, welcomed: true });
+    await loadExample(page);
+    const problems: string[] = [];
+    for (const hash of [
+      '#/',
+      '#/configuracio',
+      '#/protocols/builtin:disruptives',
+      '#/analisi?cas=exemple-alumne',
+      '#/provar/builtin:disruptives',
+    ]) {
+      await page.goto('about:blank');
+      await open(page, hash);
+      problems.push(...(await violations(page)).map((v) => `${hash}: ${v}`));
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
 for (const [width, height] of [
   [360, 740],
   [768, 1024],
@@ -200,7 +240,7 @@ for (const [width, height] of [
       await page.evaluate((textScale) => {
         localStorage.setItem(
           'pupil-preferencies',
-          JSON.stringify({ state: { theme: 'light', textScale }, version: 1 }),
+          JSON.stringify({ state: { theme: 'light', textScale }, version: 2 }),
         );
       }, scale);
       for (const screen of screens) {

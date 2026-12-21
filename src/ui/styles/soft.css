@@ -24,7 +24,7 @@
   --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
   --hover: rgb(0 0 0 / 3.5%);
-  /* Cara dels botons en relleu: un color pla o un degradat (vegeu violet.css). */
+  /* Cara dels botons en relleu: un color pla o un degradat (vegeu accents.css). */
   --button-face: var(--surface);
 }
 
@@ -262,9 +262,11 @@
 /* ---------- Opcions ---------- */
 
 /* Com «Sign in / Join»: un carril enfonsat i l'opció triada, aixecada. */
+/* En una línia és una càpsula; si al mòbil les opcions passen a dues línies, un rectangle arrodonit. */
 [data-look='soft'] .segmented {
   gap: 4px;
   padding: 4px;
+  border-radius: calc(var(--control) / 2 + 4px);
   background: var(--canvas);
   box-shadow: var(--press);
 }
@@ -484,4 +486,27 @@
   box-shadow:
     inset 1px 1px 2px var(--sh-dark),
     inset -1px -1px 2px var(--sh-light);
+}
+
+/* ---------- Mostres de color ---------- */
+
+[data-look='soft'] .swatches span {
+  border-radius: var(--radius);
+}
+
+[data-look='soft'] .swatches-accent span {
+  border: 0;
+  box-shadow: var(--raise-s);
+}
+
+[data-look='soft'] .swatches-accent input:checked + span {
+  box-shadow:
+    var(--press),
+    0 0 0 2px var(--canvas),
+    0 0 0 4px var(--ink-2);
+}
+
+/* Botons plens que no tenen degradat propi: el text fosc dels colors clars s'hi llegeix. */
+[data-look='soft'] :is(.tally button:last-child, .rating-scale button[aria-pressed='true'], .skip) {
+  background: var(--accent-grad);
 }

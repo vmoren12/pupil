@@ -1,0 +1,174 @@
+/*
+ * Colors principals: violeta (#8155FF), corall (#FA7253) i turquesa (#22D8B8), tres tons lluminosos
+ * de la mateixa intensitat. Es trien a Configuració > Aparença > Color i arriben com a
+ * `data-accent` a l'arrel. Aquest fitxer va a sobre de tokens.css i de soft.css; sense
+ * `data-accent`, l'app tornaria al salmó i als grisos rosats de tokens.css, que es conserven.
+ *
+ * Primer, els fons, que són els mateixos per als tres colors; després, els tons de cada color.
+ *
+ * Els fons: el gris rosat d'abans, al costat d'aquests colors, es veia brut, i el lilós de la 1.7.0
+ * es veia blavós. Des de la 1.7.1 són càlids; a l'estil suau, amb la paleta de l'autor (1.7.2).
+ *
+ * Els colors: el to lluminós és el del logotip, el selector i el degradat dels botons principals
+ * de l'estil suau. Com a text sobre fons clar no arriba a 4,5:1, de manera que el text, les icones
+ * i els botons plans de l'estil clàssic fan servir el mateix to enfosquit. Sobre el corall i el
+ * turquesa lluminosos el text dels botons és fosc: el blanc no s'hi llegeix.
+ */
+
+/* ---------- Fons: estil clàssic ---------- */
+
+/* També el paper de l'informe, que sempre és clar encara que l'app sigui fosca. */
+:root[data-accent][data-theme='light'],
+[data-accent] [data-theme='light'] {
+  --canvas: #f7f5f0;
+  --surface: #fffdf9;
+  --fill: #efece5;
+  --ink: #1c1a17;
+  --ink-2: #5c5750;
+  --line: #e7e3db;
+  --line-button: #d2ccc2;
+  --line-control: #8a847b;
+  --muted-mark: #a39d93;
+  --float: 0 1px 2px rgb(40 32 20 / 8%), 0 8px 24px rgb(40 32 20 / 14%);
+}
+
+:root[data-accent][data-theme='dark'] {
+  --canvas: #131210;
+  --surface: #1c1a18;
+  --fill: #2a2825;
+  --ink: #efebe5;
+  --ink-2: #b0aaa1;
+  --line: #33302c;
+  --line-button: #48443f;
+  --line-control: #8a847c;
+  --muted-mark: #6d6862;
+}
+
+/* ---------- Fons: estil suau ---------- */
+
+/* Paleta de fons de l'autor (1.7.2): paper clar i neutre, ombres sòlides i botons amb degradat. */
+:root[data-accent][data-look='soft'][data-theme='light'] {
+  --canvas: #eeede9;
+  --surface: #eeede9;
+  --fill: #e4e2dd;
+  --line: #dedbd5;
+  --line-button: #d1cdc6;
+  --groove: #e0ddd7;
+  /* Il·luminació superior, ombra exterior, ombra interior i ombra profunda. */
+  --sh-light: #ffffff;
+  --sh-dark: #cfcac3;
+  --sh-in: #d1cdc6;
+  --sh-deep: #cdc8c1;
+  --press-s: inset 2px 2px 4px var(--sh-in), inset -2px -2px 4px var(--sh-light);
+  --press: inset 3px 3px 7px var(--sh-in), inset -3px -3px 7px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-deep), -9px -9px 22px var(--sh-light);
+  --float: 12px 12px 32px var(--sh-deep), -10px -10px 28px var(--sh-light);
+  --button-face: linear-gradient(145deg, #faf9f6, #ebe9e5);
+}
+
+/*
+ * Paper cremós de la 1.7.1, guardat per si s'hi vol tornar. Ara no s'aplica: cap codi posa
+ * `data-paper`. Per recuperar-lo, n'hi ha prou de treure `[data-paper='cremos']` del selector.
+ */
+:root[data-accent][data-look='soft'][data-theme='light'][data-paper='cremos'] {
+  --sh-light: rgb(255 255 255 / 92%);
+  --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
+  --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-dark), -9px -9px 22px var(--sh-light);
+  --button-face: var(--surface);
+  --canvas: #eeebe5;
+  --surface: #eeebe5;
+  --fill: #e5e1da;
+  --line: #dcd7ce;
+  --line-button: #d1cbc1;
+  --sh-dark: rgb(168 158 142 / 52%);
+  --groove: #dfdad1;
+  --float: 12px 12px 32px rgb(160 150 134 / 50%), -10px -10px 28px rgb(255 255 255 / 85%);
+}
+
+:root[data-accent][data-look='soft'][data-theme='dark'] {
+  --canvas: #24221f;
+  --surface: #24221f;
+  --fill: #2b2926;
+  --line: #322f2b;
+  --line-button: #3b3833;
+  --groove: #191816;
+}
+
+/* ---------- Violeta ---------- */
+
+:root[data-accent='violet'][data-theme='light'],
+[data-accent='violet'] [data-theme='light'] {
+  --accent: #7447f5;
+  --accent-hover: #5b30d6;
+  --on-accent: #ffffff;
+  --accent-soft: #efeaff;
+  --accent-ink: #5b30d6;
+}
+
+:root[data-accent='violet'][data-look='soft'][data-theme='light'] {
+  --accent: #6438e6;
+  --accent-hover: #4f28c0;
+  --accent-ink: #4f28c0;
+  --accent-soft: #e6defc;
+  --accent-grad: linear-gradient(145deg, #7c50fb, #5f34e0);
+}
+
+:root[data-accent='violet'][data-theme='dark'] {
+  --accent: #9d7bff;
+  --accent-hover: #c9b8ff;
+  --on-accent: #170b40;
+  --accent-soft: #2a2145;
+  --accent-ink: #c9b8ff;
+  --accent-grad: linear-gradient(145deg, #bba6ff, #9575ff);
+}
+
+/* ---------- Corall ---------- */
+
+:root[data-accent='coral'][data-theme='light'],
+[data-accent='coral'] [data-theme='light'] {
+  --accent: #ad3818;
+  --accent-hover: #8f2c12;
+  --on-accent: #ffffff;
+  --accent-soft: #fde3da;
+  --accent-ink: #8f2c12;
+}
+
+:root[data-accent='coral'][data-look='soft'][data-theme='light'] {
+  --on-accent: #2b0d05;
+  --accent-grad: linear-gradient(145deg, #fd8a6d, #f05f3c);
+}
+
+:root[data-accent='coral'][data-theme='dark'] {
+  --accent: #ff8a6e;
+  --accent-hover: #ffab96;
+  --on-accent: #2b0d05;
+  --accent-soft: #3d1f17;
+  --accent-ink: #ffc2b3;
+  --accent-grad: linear-gradient(145deg, #ffa58e, #fa7253);
+}
+
+/* ---------- Turquesa ---------- */
+
+:root[data-accent='turquoise'][data-theme='light'],
+[data-accent='turquoise'] [data-theme='light'] {
+  --accent: #066a5a;
+  --accent-hover: #04574a;
+  --on-accent: #ffffff;
+  --accent-soft: #d2f4ec;
+  --accent-ink: #04574a;
+}
+
+:root[data-accent='turquoise'][data-look='soft'][data-theme='light'] {
+  --on-accent: #032b25;
+  --accent-grad: linear-gradient(145deg, #5ce8cf, #1ccaa9);
+}
+
+:root[data-accent='turquoise'][data-theme='dark'] {
+  --accent: #3ee0c4;
+  --accent-hover: #7debd6;
+  --on-accent: #032b25;
+  --accent-soft: #10332d;
+  --accent-ink: #a6f2e3;
+  --accent-grad: linear-gradient(145deg, #6febd5, #22d8b8);
+}

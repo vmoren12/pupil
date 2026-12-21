@@ -4,6 +4,19 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.8.0] - 2026-12-21
+
+### Afegit
+
+- Editor de protocols: sota la València, una línia explica què vol dir la triada i què en fa l'anàlisi, i «Què vol dir?» desplega el detall de les tres i de la conducta que la substitueix.
+- Configuració › Aparença › Color: es tria amb mostres de color, i n'hi ha tres: violeta, corall (#FA7253) i turquesa (#22D8B8). Cadascun té el seu logotip.
+
+### Canviat
+
+- «Conducta que la substitueix» surt sempre en una conducta problema. Si encara no hi ha cap alternativa, explica com crear-ne una.
+- El salmó passa a ser corall. Qui tenia el salmó triat passa al corall.
+- La configuració de partida és tema clar, estil suau i violeta. El tema «Del sistema» desat passa a clar un sol cop; es pot tornar a triar.
+
 ## [1.7.2] - 2026-12-21
 
 ### Canviat
@@ -155,7 +168,8 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 Primera versió: protocols, 13 mètodes de registre, revisió de sessions, anàlisi, informe, importació i exportació de fulls de càlcul, contrasenya amb xifratge i funcionament sense connexió.
 
-[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.7.2...HEAD
+[Sense publicar]: https://github.com/vmoren12/pupil/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/vmoren12/pupil/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/vmoren12/pupil/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/vmoren12/pupil/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/vmoren12/pupil/compare/v1.6.2...v1.7.0

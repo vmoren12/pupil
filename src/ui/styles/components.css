@@ -1640,3 +1640,50 @@ tr[data-selected='true'] {
     padding-right: 2.5rem;
   }
 }
+
+/* Color principal, a Configuració: mostres rodones, de la mida d'un control, amb una marca a la triada. */
+.swatches-accent span {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: 999px;
+}
+
+.swatches-accent .icon {
+  color: #1c1a17;
+}
+
+.swatches-accent [data-accent-swatch='violet'] .icon {
+  color: #ffffff;
+}
+
+/* València d'una conducta: què vol dir la triada, a sota mateix, i el detall de totes, plegat. */
+.valence-help {
+  display: grid;
+  justify-items: start;
+  gap: var(--s1);
+  margin-top: calc(-1 * var(--s2));
+}
+
+.valence-help > .hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s1);
+  margin: 0;
+}
+
+.valence-help > .hint .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+}
+
+.valence-help dl {
+  margin: 0;
+}
+
+.valence-help dd {
+  margin: 0;
+}

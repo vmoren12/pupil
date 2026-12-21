@@ -1,9 +1,10 @@
-import { useId } from 'react';
+import { Fragment, useId } from 'react';
 import { CODE_COLORS } from '../../domain/palette';
 import { MAX_ABBREVIATION } from '../../domain/protocol';
 import type { BehaviorCode, CodeKind, Protocol, Valence } from '../../domain/types';
 import { t } from '../../i18n';
-import { Segmented, TextArea, TextField } from '../../ui/controls';
+import { Segmented, TextArea, TextField, WhatMeans } from '../../ui/controls';
+import { Icon } from '../../ui/Icon';
 import { KIND_ICONS, VALENCE_ICONS } from '../../ui/names';
 import { Select } from '../../ui/Select';
 
@@ -37,6 +38,30 @@ function ColorPicker({ value, onChange }: { value: string; onChange: (hex: strin
   );
 }
 
+/** Què vol dir el valor triat, en una línia, i el detall de tots, plegat. */
+function ValenceHelp({ valence }: { valence: Valence }) {
+  return (
+    <div className="valence-help">
+      <p className="hint" aria-live="polite">
+        <Icon name={VALENCE_ICONS[valence]} />
+        <span>{t(`code.valence.${valence}.hint`)}</span>
+      </p>
+      <WhatMeans>
+        <dl>
+          {VALENCES.map((v) => (
+            <Fragment key={v}>
+              <dt>{t(`code.valence.${v}`)}</dt>
+              <dd>{t(`code.valence.${v}.more`)}</dd>
+            </Fragment>
+          ))}
+          <dt>{t('code.replacement')}</dt>
+          <dd>{t('code.replacement.more')}</dd>
+        </dl>
+      </WhatMeans>
+    </div>
+  );
+}
+
 export function CodeFields({
   code,
   protocol,
@@ -48,7 +73,7 @@ export function CodeFields({
 }) {
   const { groups, codes } = protocol;
   const alternatives = codes.filter((c) => c.id !== code.id && c.valence === 'alternative');
-  const replaceable = code.valence === 'problem' && alternatives.length > 0;
+  const problem = code.valence === 'problem';
   return (
     <div className="code-fields">
       <div className="code-main">
@@ -108,13 +133,14 @@ export function CodeFields({
           }))}
         />
       </div>
+      <ValenceHelp valence={code.valence} />
       <ColorPicker
         value={code.color}
         onChange={(color) => {
           onChange({ color });
         }}
       />
-      {(groups.length > 0 || replaceable) && (
+      {(groups.length > 0 || problem) && (
         <div className="row">
           {groups.length > 0 && (
             <Select
@@ -133,9 +159,10 @@ export function CodeFields({
               }}
             />
           )}
-          {replaceable && (
+          {problem && (
             <Select
               label={t('code.replacement')}
+              hint={t(alternatives.length > 0 ? 'code.replacement.hint' : 'code.replacement.empty')}
               value={code.replacementCodeId ?? NONE}
               options={[
                 { value: NONE, label: t('code.replacement.none'), icon: 'block' },

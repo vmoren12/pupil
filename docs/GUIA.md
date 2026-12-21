@@ -123,7 +123,7 @@ També pots importar sessions registrades amb altres programes si les tens en un
 
 Abans d’observar un alumne, comprova quin permís o quina informació demana el teu centre.
 
-A Configuració, **Aparença** canvia el tema (clar o fosc), la mida del text, el color (violeta o salmó) i l’estil: **Suau**, amb botons en relleu, o **Clàssic**, més pla i amb vores marcades, si et costa distingir els botons.
+A Configuració, **Aparença** canvia el tema (clar o fosc), la mida del text, el color (violeta, corall o turquesa) i l’estil: **Suau**, amb botons en relleu, o **Clàssic**, més pla i amb vores marcades, si et costa distingir els botons.
 
 ## Si alguna cosa no va
 

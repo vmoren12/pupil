@@ -223,6 +223,11 @@ export const recording = {
   'code.group.none': 'Cap grup',
   'code.replacement': 'Conducta que la substitueix',
   'code.replacement.none': 'Cap',
+  'code.replacement.hint': 'L’alternativa que vols que n’ocupi el lloc.',
+  'code.replacement.empty':
+    'Encara no n’hi ha cap: marca com a Alternativa la conducta adequada que la pot substituir.',
+  'code.replacement.more':
+    'Només en una conducta problema: l’alternativa que vols ensenyar perquè n’ocupi el lloc (en lloc d’aixecar-se sense permís, demanar torn). Deixa escrit el pla al protocol i surt quan l’exportes; no canvia cap càlcul.',
   'groups.title': 'Grups de codis',
   'groups.text':
     'Agrupa conductes que no poden passar alhora, com estar dins o fora de la tasca: obrir-ne una tanca l’altra.',
