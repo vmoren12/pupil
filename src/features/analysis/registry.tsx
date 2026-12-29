@@ -22,13 +22,14 @@ import {
 import { RatioFigure, RelationFigure, ShareFigure, SubjectsFigure } from './group';
 import {
   ChainsFigure,
-  DiagramFigure,
   MatrixFigure,
   parseSequenceKey,
   runSequence,
   StationaryFigure,
   type Shown,
 } from './sequence';
+import { parseMapKey } from './mapView';
+import { DiagramFigure } from './transitions';
 
 export interface CaseData {
   case: Case;
@@ -73,7 +74,8 @@ export function renderFigure(id: string, source: CaseData, filter: SessionFilter
     if (table.total === 0) return null;
     const props = { data, options, table };
     if (kind === 'seq-matrix') return <MatrixFigure {...props} shown={second as Shown} />;
-    if (kind === 'seq-diagram') return <DiagramFigure {...props} all={second === '1'} />;
+    if (kind === 'seq-diagram')
+      return <DiagramFigure {...props} view={parseMapKey(args.slice(1))} />;
     if (kind === 'seq-chains') return <ChainsFigure {...props} />;
     return <StationaryFigure {...props} />;
   }

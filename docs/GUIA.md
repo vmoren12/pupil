@@ -83,6 +83,17 @@ L’anàlisi s’organitza per preguntes:
 
 Cada figura té un botó amb l’explicació, una taula amb les xifres i l’opció de baixar-la com a imatge. Els botons de l’informe decideixen quines figures hi surten.
 
+### Explorar el mapa de transicions
+
+A **Seqüències**, el mapa dibuixa quina conducta porta a quina altra.
+
+- **Triar:** toca un cercle per veure què ve després i què hi havia abans, o una fletxa per veure’n les xifres. La resta del mapa s’esvaeix.
+- **Moure:** arrossega els cercles per recol·locar-los i el fons per desplaçar el mapa. Els botons de dalt amplien, redueixen i ho tornen tot a lloc. Amb el teclat, les fletxes mouen el cercle que té el focus.
+- **Filtrar:** tria quines transicions es dibuixen, a partir de quina probabilitat i amb quines conductes. Els filtres no canvien els càlculs.
+- **Disposició:** **Rodona** les posa en cercle; **Xarxa** acosta les que s’encadenen.
+
+Si afegeixes el mapa a l’informe, hi surt amb els filtres i la disposició triats, però amb els cercles al seu lloc de partida. La imatge que es baixa és el mapa tal com el tens.
+
 ### Comparar abans i després d’una intervenció
 
 A la fitxa del cas, afegeix una fase de línia de base (A) abans d’intervenir i una d’intervenció (B) quan comencis. Amb tres sessions o més a cada fase ja es poden comparar. Com més sessions, més fiable és la conclusió.

@@ -4,6 +4,22 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.9.0] - 2026-12-29
+
+### Afegit
+
+- Mapa de transicions interactiu: els cercles s’arrosseguen, el fons es desplaça i s’amplia, i en triar una conducta o una fletxa se’n veu el detall al costat (què ve després, què hi havia abans, freqüències, residu, p i Q de Yule).
+- Filtres del mapa: tipus de transició, probabilitat mínima i conductes que hi surten. Dues disposicions, «Rodona» i «Xarxa»; aquesta acosta les conductes que s’encadenen. L’informe conserva els filtres i la disposició.
+
+### Canviat
+
+- Estil suau: més contrast entre el fons i els requadres, al tema clar i al fosc. El fons és un punt més fosc que les targetes, les ombres són més intenses i les vores tenen un cantell fi de llum i d’ombra.
+- La mida dels cercles del mapa depèn de quantes transicions té la conducta.
+
+### Corregit
+
+- Anàlisi › Grup: els subquadres de «Raó entre dues conductes» tenen marges.
+
 ## [1.8.0] - 2026-12-21
 
 ### Afegit

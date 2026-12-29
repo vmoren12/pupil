@@ -24,11 +24,15 @@
   --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
   --hover: rgb(0 0 0 / 3.5%);
+  /* Cantell d'1 px dels elements en relleu: llum a dalt i a l'esquerra, ombra a baix i a la dreta. */
+  --rim-light: rgb(255 255 255 / 90%);
+  --rim-dark: rgb(0 0 0 / 9%);
+  --rim: var(--rim-light) var(--rim-dark) var(--rim-dark) var(--rim-light);
   /* Cara dels botons en relleu: un color pla o un degradat (vegeu accents.css). */
   --button-face: var(--surface);
 }
 
-/* Superfície i fons són el mateix color: el relleu fa tota la feina. */
+/* Aquí superfície i fons són el mateix color; accents.css, que és el que s'aplica, els separa. */
 [data-look='soft'][data-theme='light'] {
   --canvas: #e9e6e7;
   --surface: #e9e6e7;
@@ -59,6 +63,8 @@
   --sh-dark: rgb(0 0 0 / 55%);
   --sh-light: rgb(255 255 255 / 6%);
   --hover: rgb(255 255 255 / 4%);
+  --rim-light: rgb(255 255 255 / 13%);
+  --rim-dark: rgb(0 0 0 / 45%);
   --groove: #1a1618;
   --float: 12px 12px 32px rgb(0 0 0 / 60%), -8px -8px 24px rgb(255 255 255 / 5%);
   --accent-grad: linear-gradient(145deg, #ffb0bf, #f58ba0);
@@ -68,8 +74,18 @@
 /* ---------- Contenidors ---------- */
 
 [data-look='soft'] :is(.section, .panel, .figure, .interval, .panel-list, .review, .welcome) {
-  border-color: transparent;
+  border-color: var(--rim);
   box-shadow: var(--raise-l);
+}
+
+/* Subquadres dins d'un apartat: pous enfonsats, que es distingeixen de l'apartat que els conté. */
+[data-look='soft'] :is(.figures-inner > .figure, .map-card) {
+  border-color: transparent;
+  border-radius: var(--radius-m);
+  /* També per a la primera columna fixa de les taules i el contorn dels textos. */
+  --surface: var(--canvas);
+  background: var(--canvas);
+  box-shadow: var(--press);
 }
 
 /* Blocs que poden ocupar més d'una línia: arrodonits, no píndola. */
@@ -78,7 +94,7 @@
 }
 
 [data-look='soft'] :is(.tally, .rating, .episode, .onboarding-choices button) {
-  border-color: transparent;
+  border-color: var(--rim);
   box-shadow: var(--raise-s);
 }
 
@@ -118,6 +134,13 @@
   background: var(--surface);
 }
 
+/* La franja d'aquest botó va d'una vora a l'altra, perquè no talli l'ombra de les targetes. */
+[data-look='soft'] .prepare-start {
+  margin-inline: calc(var(--s3) * -1);
+  padding-inline: var(--s3);
+  background: linear-gradient(to bottom, transparent, var(--canvas) 0.75rem);
+}
+
 /* Els avisos no es pinten de color: s'enfonsen, i la icona porta el color. */
 [data-look='soft'] .note {
   border-radius: var(--radius-m);
@@ -133,7 +156,7 @@
 /* ---------- Botons ---------- */
 
 [data-look='soft'] .button {
-  border-color: transparent;
+  border-color: var(--rim);
   box-shadow: var(--raise-s);
   transition:
     box-shadow var(--speed),
@@ -141,7 +164,7 @@
 }
 
 [data-look='soft'] .button:hover {
-  border-color: transparent;
+  border-color: var(--rim);
   box-shadow: var(--raise);
 }
 
@@ -156,6 +179,12 @@
 
 [data-look='soft'] .button:active:not(:disabled) {
   box-shadow: var(--press);
+}
+
+[data-look='soft'] :is(.button-primary, .button-danger, .button-quiet, .button:disabled),
+[data-look='soft'] :is(.button-primary, .button-danger, .button-quiet):hover,
+[data-look='soft'] .button:active:not(:disabled) {
+  border-color: transparent;
 }
 
 [data-look='soft'] :is(.button-primary, .button-danger) {
@@ -284,13 +313,13 @@
 }
 
 [data-look='soft'] .chip {
-  border-color: transparent;
+  border-color: var(--rim);
   border-radius: var(--radius);
   box-shadow: var(--raise-s);
 }
 
 [data-look='soft'] .chip:hover {
-  border-color: transparent;
+  border-color: var(--rim);
 }
 
 [data-look='soft'] .chip[aria-pressed='true'] {
@@ -358,7 +387,7 @@
 
 [data-look='soft'] .nav {
   border-top: 0;
-  background: var(--canvas);
+  background: var(--surface);
   box-shadow: 0 -6px 18px var(--sh-dark);
 }
 
@@ -448,7 +477,7 @@
 }
 
 [data-look='soft'] .code-button {
-  border-color: transparent;
+  border-color: var(--rim);
   border-radius: 1.25rem;
   box-shadow: var(--raise);
   transition:
@@ -462,6 +491,7 @@
 
 /* Una conducta en curs queda enfonsada i amb el seu color. */
 [data-look='soft'] .code-button[aria-pressed='true'] {
+  border-color: transparent;
   box-shadow:
     inset 4px 4px 10px rgb(0 0 0 / 30%),
     inset -3px -3px 8px rgb(255 255 255 / 18%);

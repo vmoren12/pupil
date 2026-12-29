@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Download, type Page } from '@playwright/test';
-import { choose, createCase, loadExample, open, startFrom } from './helpers';
+import { choose, createCase, loadExample, open, startFrom, tab } from './helpers';
 
 const read = async (download: Download) => readFile(await download.path());
 
@@ -196,6 +196,69 @@ test('un cas viatja sencer d’un dispositiu a un altre', async ({ page, browser
   await open(second, '#/analisi?cas=exemple-alumne');
   await expect(second.locator('.figure').first()).toBeVisible();
   await device.close();
+});
+
+test('el mapa de transicions es pot moure, triar i filtrar', async ({ page }) => {
+  await loadExample(page);
+  await open(page, '#/analisi?cas=exemple-alumne');
+  const expert = page.getByRole('switch', { name: 'Mode expert' });
+  await page.locator('.switch', { has: expert }).click();
+  await tab(page, 'Seqüències');
+  const map = page.locator('[data-figure^="seq-diagram"]');
+  const card = map.getByRole('region', { name: 'Detall del mapa' });
+  const node = map.locator('.map-node', { hasText: 'PT' });
+  const reset = map.getByRole('button', { name: 'Tornar a col·locar el mapa' });
+  const place = async () => {
+    const box = await node.locator('.swatch').boundingBox();
+    if (!box) throw new Error('El cercle no es veu');
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  // Arrossegar mou el cercle i no el tria.
+  await node.scrollIntoViewIfNeeded();
+  const before = await place();
+  await page.mouse.move(before.x, before.y);
+  await page.mouse.down();
+  await page.mouse.move(before.x - 90, before.y + 60, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(async () => Math.round((await place()).x - before.x)).toBe(-90);
+  await expect(node).toHaveAttribute('aria-pressed', 'false');
+
+  // Triar una conducta n'obre la fitxa; des de la fitxa es va a la transició.
+  await node.click();
+  await expect(card.getByRole('heading', { name: 'Parlar sense torn' })).toBeVisible();
+  await card
+    .getByRole('button', { name: /Treballar en la tasca/ })
+    .first()
+    .click();
+  await expect(card).toContainText('Freqüència esperada');
+  await node.press('Escape');
+  await expect(card).toContainText('Les més probables');
+
+  await expect(reset).toBeEnabled();
+  await reset.click();
+  await expect.poll(async () => Math.round((await place()).x - before.x)).toBe(0);
+
+  // Els filtres treuen fletxes i conductes.
+  const edges = map.locator('.map-edge');
+  const all = await edges.count();
+  await page.getByRole('slider', { name: 'Probabilitat mínima' }).fill('30');
+  expect(await edges.count()).toBeLessThan(all);
+  await page.getByRole('button', { name: 'Parlar sense torn', pressed: true }).click();
+  await expect(node).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Xarxa' }).check();
+
+  // L'informe el refà amb els mateixos filtres, com a imatge.
+  const shown = await edges.count();
+  await map.getByRole('button', { name: 'Més accions' }).click();
+  await page.getByRole('menuitem', { name: 'Afegir a l’informe' }).click();
+  await expect(map.getByText('A l’informe')).toBeVisible();
+  await page.waitForTimeout(500);
+  await open(page, '#/casos/exemple-alumne/informe');
+  const printed = page.locator('.paper [data-figure^="seq-diagram"]');
+  await expect(printed.getByRole('img')).toBeVisible();
+  await expect(printed.locator('.edge')).toHaveCount(shown);
+  await expect(printed.getByRole('button')).toHaveCount(0);
 });
 
 test('les figures triades surten a l’informe, i el que s’hi escriu es desa', async ({ page }) => {

@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../i18n';
 import { Icon, type IconName } from './Icon';
@@ -224,6 +231,48 @@ export function NumberField({
             }}
           />
           {unit && <span className="muted">{unit}</span>}
+        </div>
+      )}
+    </Field>
+  );
+}
+
+/** Valor aproximat que es busca movent: el text diu el valor triat. */
+export function Slider({
+  label,
+  value,
+  min = 0,
+  max,
+  step,
+  text,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min?: number;
+  max: number;
+  step: number;
+  text: string;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <Field label={label}>
+      {(control) => (
+        <div className="slider">
+          <input
+            {...control}
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={value}
+            aria-valuetext={text}
+            style={{ '--at': `${String(((value - min) / (max - min)) * 100)}%` } as CSSProperties}
+            onChange={(e) => {
+              onChange(Number(e.target.value));
+            }}
+          />
+          <output>{text}</output>
         </div>
       )}
     </Field>

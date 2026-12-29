@@ -65,11 +65,14 @@ export function niceTicks(top: number, count = 4): number[] {
 export function Chart({
   label,
   minWidth = 0,
+  live = false,
   children,
 }: {
   label: string;
   /** Per sota d'aquesta amplada, el gràfic es desplaça dins del seu marc. */
   minWidth?: number;
+  /** El gràfic té elements que es poden triar: no és una imatge, sinó un grup de controls. */
+  live?: boolean;
   children: (canvas: Canvas) => { height: number; content: ReactNode };
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -115,7 +118,7 @@ export function Chart({
         {canvas && drawn && (
           <svg
             className="chart"
-            role="img"
+            role={live ? 'group' : 'img'}
             aria-label={label}
             width={canvas.width}
             height={drawn.height}

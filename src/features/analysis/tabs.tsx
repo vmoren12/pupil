@@ -8,7 +8,7 @@ import type { BehaviorCode, CaseReport, Id } from '../../domain/types';
 import { t } from '../../i18n';
 import { sessionLabel } from '../sessions/title';
 import { BufferedText } from '../../ui/BufferedText';
-import { Button, Chips, NumberField, Segmented, Switch } from '../../ui/controls';
+import { Button, Chips, NumberField, Segmented, Slider, Switch } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { EmptyState, Section } from '../../ui/layout';
 import { Select } from '../../ui/Select';
@@ -30,6 +30,7 @@ import {
   proposeHypothesis,
   SpaceFigure,
 } from './functional';
+import { share } from './format';
 import {
   hasGroupShare,
   observedSubjects,
@@ -39,16 +40,18 @@ import {
   SubjectsFigure,
 } from './group';
 import {
+  activeCodes,
   ChainsFigure,
   DEFAULT_SEQUENCE,
-  DiagramFigure,
   MatrixFigure,
   runSequence,
   SHOWN,
   StationaryFigure,
   type Shown,
 } from './sequence';
+import { DEFAULT_MAP, MAP_KINDS, MAP_LAYOUTS } from './mapView';
 import { targetCode } from './target';
+import { DiagramFigure } from './transitions';
 
 const codeOptions = (codes: BehaviorCode[]) =>
   codes.map((c) => ({ value: c.id, label: c.name, color: c.color }));
@@ -237,12 +240,13 @@ const GAPS = [5, 10, 30, 60];
 export function SequenceTab({ data }: { data: Dataset }) {
   const [options, setOptions] = useState(DEFAULT_SEQUENCE);
   const [shown, setShown] = useState<Shown>('z');
-  const [all, setAll] = useState(false);
+  const [map, setMap] = useState(DEFAULT_MAP);
   const table = useMemo(() => runSequence(data, options), [data, options]);
   const patch = (p: Partial<typeof options>) => {
     setOptions({ ...options, ...p });
   };
   const props = { data, options, table };
+  const inMap = activeCodes(data, table).map(({ code }) => code);
   return (
     <>
       <div className="figure-controls">
@@ -302,10 +306,46 @@ export function SequenceTab({ data }: { data: Dataset }) {
             <MatrixFigure {...props} shown={shown} />
           </Figures>
           <div className="figure-controls">
-            <Switch label={t('sequence.all')} checked={all} onChange={setAll} />
+            <Segmented
+              label={t('map.layout')}
+              value={map.layout}
+              options={MAP_LAYOUTS.map((v) => ({ value: v, label: t(`map.layout.${v}`) }))}
+              onChange={(layout) => {
+                setMap({ ...map, layout });
+              }}
+            />
+            <Select
+              label={t('map.kind')}
+              value={map.kind}
+              options={MAP_KINDS.map((v) => ({ value: v, label: t(`map.kind.${v}`) }))}
+              onChange={(kind) => {
+                setMap({ ...map, kind });
+              }}
+            />
+            <Slider
+              label={t('map.min')}
+              value={map.min}
+              max={60}
+              step={5}
+              text={share(map.min / 100)}
+              onChange={(min) => {
+                setMap({ ...map, min });
+              }}
+            />
+            <Chips
+              label={t('map.codes')}
+              value={inMap.filter((c) => !map.hidden.includes(c.id)).map((c) => c.id)}
+              options={codeOptions(inMap)}
+              onChange={(visible) => {
+                setMap({
+                  ...map,
+                  hidden: inMap.map((c) => c.id).filter((id) => !visible.includes(id)),
+                });
+              }}
+            />
           </div>
           <Figures>
-            <DiagramFigure {...props} all={all} />
+            <DiagramFigure {...props} view={map} />
           </Figures>
           <Figures pair>
             <ChainsFigure {...props} />

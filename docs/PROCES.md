@@ -391,6 +391,18 @@ L'autor va donar la combinació exacta per al fons de l'estil suau (tema clar, c
 - **Logotip.** Cada color té el seu (`icona.svg`, `icona-corall.svg`, `icona-turquesa.svg`). Les icones de l'app instal·lada són les violetes.
 - **Configuració de partida:** tema clar, estil suau i violeta. Fins ara el tema per defecte era el del sistema, i quedava desat encara que ningú no l'hagués triat. Per això les preferències passen a la versió 2: el tema «Del sistema» desat passa a clar un sol cop, i qui el vulgui el pot tornar a triar. La prova d'accessibilitat del tema fosc ara el tria a les preferències, perquè ja no el pren del sistema.
 
+## Més relleu i mapa de transicions viu (1.9.0)
+
+- **Per què es perdien les vores.** A l’estil suau, el fons i les targetes eren del mateix #EEEDE9. Com que és gairebé blanc, la llum blanca del relleu no s’hi veia, i les vores de dalt i de l’esquerra desapareixien. Ara les targetes conserven el color de l’autor i el fons baixa a #E4E2DC. Les ombres passen a #BAB4A9 (relleu), #BCB6AB (enfonsat) i #B0A99D (profunda).
+- **Cantell.** Els elements en relleu tenen una vora d’1 px, clara a dalt i a l’esquerra i fosca a baix i a la dreta (`--rim`, a `soft.css`). Defineix el límit fins i tot en pantalles amb poc contrast.
+- **Tema fosc.** El mateix criteri: fons #1C1A18 i targetes #282623. L’estil clàssic no canvia.
+- **Subquadres.** Els de «Raó entre dues conductes» tenien `padding: 0`, pensat per a l’estil clàssic, però el suau els dibuixava com a targetes. Ara són pous enfonsats amb marge, i es distingeixen de l’apartat que els conté.
+- **Mapa.** Sense cap dependència nova. `StateDiagram` és una imatge fixa a l’informe i un mapa viu a Anàlisi. Les posicions es desen en proporció del llenç, i per això aguanten els canvis de mida.
+- **Xarxa.** Fruchterman-Reingold a `ui/charts/layout.ts`, sense atzar: les mateixes dades donen sempre el mateix dibuix, també a l’informe.
+- **Roda i dit.** La roda sola continua desplaçant la pàgina i amplia amb Ctrl. Amb el dit, la pàgina es desplaça fins que el mapa s’amplia. Un mapa que atrapa el desplaçament és molest al mòbil.
+- **Transició triada amagada pels filtres.** Es dibuixa igualment mentre és triada, perquè la fitxa parli sempre d’una cosa que es veu.
+- **Identificador de la figura.** Porta els filtres i la disposició, però no el que és per defecte: els informes desats abans continuen sortint igual. Els cercles moguts a mà no s’hi desen.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

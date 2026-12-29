@@ -8,16 +8,15 @@ import {
   type SequenceTable,
 } from '../../analysis/sequential';
 import { max } from '../../analysis/stats';
-import { formatNumber, t, type Key } from '../../i18n';
+import { formatNumber, t } from '../../i18n';
 import { BarChart } from '../../ui/charts/BarChart';
 import { Figure } from '../../ui/charts/Figure';
 import { Matrix, type MatrixCell } from '../../ui/charts/Matrix';
-import { StateDiagram, type StateEdge } from '../../ui/charts/StateDiagram';
 import { DASH, duration, orDash, share, signed } from './format';
 
 export const SHOWN = ['z', 'probability', 'observed', 'expected', 'q'] as const;
 export type Shown = (typeof SHOWN)[number];
-const SIGNIFICANT = 0.05;
+export const SIGNIFICANT = 0.05;
 const ENOUGH = 30;
 
 export const DEFAULT_SEQUENCE: SequenceOptions = {
@@ -39,11 +38,11 @@ export function parseSequenceKey(key: string): SequenceOptions {
   };
 }
 
-const pText = (p: number | null) =>
+export const pText = (p: number | null) =>
   p === null ? DASH : p < 0.001 ? `< ${formatNumber(0.001, 3)}` : formatNumber(p, 3);
 
 /** Només els codis que surten en alguna transició; els altres omplirien la taula de zeros. */
-const activeCodes = (data: Dataset, table: SequenceTable) =>
+export const activeCodes = (data: Dataset, table: SequenceTable) =>
   data.codes
     .map((code, i) => ({ code, i }))
     .filter(({ i }) => (table.rows[i] ?? 0) + (table.columns[i] ?? 0) > 0);
@@ -51,7 +50,7 @@ const activeCodes = (data: Dataset, table: SequenceTable) =>
 export const runSequence = (data: Dataset, options: SequenceOptions) =>
   analyzeSequences(sequencesOf(data), data.codes.length, options);
 
-interface Props {
+export interface Props {
   data: Dataset;
   options: SequenceOptions;
   table: SequenceTable;
@@ -173,72 +172,6 @@ export function MatrixFigure({ data, options, table, shown }: Props & { shown: S
             };
           }),
         )}
-      />
-    </Figure>
-  );
-}
-
-const TONES: Record<StateEdge['tone'], Key> = {
-  one: 'sequence.more',
-  two: 'sequence.lessThan',
-  muted: 'sequence.notSignificant',
-};
-
-export function DiagramFigure({ data, options, table, all }: Props & { all: boolean }) {
-  const active = activeCodes(data, table);
-  const edges = active.flatMap((a) =>
-    active.flatMap((b): (StateEdge & { label: string; count: number })[] => {
-      const cell = table.cells[a.i]?.[b.i];
-      if (!cell?.observed || cell.probability === null) return [];
-      const significant = (cell.p ?? 1) < SIGNIFICANT;
-      if (!significant && !all) return [];
-      const percent = share(cell.probability);
-      return [
-        {
-          from: a.i,
-          to: b.i,
-          weight: cell.probability,
-          text: percent,
-          label: `${a.code.name} / ${b.code.name}`,
-          count: cell.observed,
-          tip: t('sequence.diagram.tip', {
-            from: a.code.name,
-            to: b.code.name,
-            percent,
-            count: cell.observed,
-          }),
-          tone: !significant ? 'muted' : (cell.z ?? 0) > 0 ? 'one' : 'two',
-        },
-      ];
-    }),
-  );
-  const title = t(edges.length > 0 ? 'sequence.diagram.title' : 'sequence.diagram.title.none');
-  const tones = (['one', 'two', 'muted'] as const).filter((x) => edges.some((e) => e.tone === x));
-  return (
-    <Figure
-      id={`seq-diagram|${sequenceKey(options)}|${all ? '1' : '0'}`}
-      title={title}
-      text={t('sequence.diagram.text')}
-      help={t('sequence.diagram.help')}
-      legend={tones.map((tone) => ({ name: t(TONES[tone]), tone: `tone-${tone}` }))}
-      table={{
-        columns: [
-          `${t('sequence.from')} / ${t('sequence.to')}`,
-          t('sequence.show.probability'),
-          t('sequence.show.observed'),
-        ],
-        rows: edges.map((e) => [e.label, e.text, String(e.count)]),
-      }}
-    >
-      <StateDiagram
-        label={title}
-        nodes={active.map(({ code, i }) => ({
-          id: i,
-          short: code.abbreviation,
-          name: code.name,
-          color: code.color,
-        }))}
-        edges={edges}
       />
     </Figure>
   );

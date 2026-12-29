@@ -203,6 +203,238 @@
   background: repeating-linear-gradient(90deg, var(--two) 0 3px, transparent 3px 7px);
 }
 
+/* ---------- Mapa de transicions ---------- */
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.map {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.map > .hint {
+  max-width: none;
+}
+
+.map .chart {
+  border-radius: var(--radius-l);
+  user-select: none;
+}
+
+.map-tools {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: var(--s1);
+}
+
+.map-background {
+  fill: transparent;
+  cursor: grab;
+  /* Amb el dit, la pàgina es continua desplaçant fins que el mapa s'amplia. */
+  touch-action: pan-y;
+}
+
+.map-background[data-zoomed='true'] {
+  touch-action: none;
+}
+
+.map-background:active {
+  cursor: grabbing;
+}
+
+.map-node {
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  transition: opacity var(--speed);
+}
+
+.map-node:active {
+  cursor: grabbing;
+}
+
+.map-node:focus-visible .swatch {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+.map-edge {
+  transition: opacity var(--speed);
+}
+
+.map-layout .map-edge {
+  cursor: pointer;
+}
+
+.map-layout .map-edge:hover .edge {
+  stroke-opacity: 0.75;
+}
+
+.map-dim {
+  opacity: 0.16;
+}
+
+.map-node.map-dim {
+  opacity: 0.35;
+}
+
+.chart .map-hit {
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+}
+
+.chart .map-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+
+.map-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--canvas);
+  font-size: var(--text-s);
+}
+
+.map-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.map-card h3 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: var(--text-m);
+}
+
+.map-card h3 > .dot {
+  margin-right: var(--s2);
+}
+
+.map-card h4 {
+  font-size: var(--text-s);
+}
+
+.map-hint,
+.map-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.map-hint .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.map-verdict {
+  font-weight: 600;
+}
+
+.map-ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.map-ends .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.map-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem var(--s2);
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.375rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.map-row:hover .map-row-name {
+  text-decoration: underline;
+}
+
+.map-row-name {
+  overflow-wrap: anywhere;
+}
+
+.map-row-end {
+  display: block;
+}
+
+.map-row-name .dot {
+  margin-right: 0.375rem;
+}
+
+.map-row-name .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline: 0 0.375rem;
+  vertical-align: -0.125rem;
+}
+
+.map-row-value {
+  font-weight: 600;
+}
+
+.map-bar {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.map-bar > span {
+  display: block;
+  height: 100%;
+}
+
+.map-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 0.3125rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.map-facts dt {
+  color: var(--ink-2);
+}
+
+.map-facts dd {
+  font-weight: 600;
+}
+
+@container page (min-width: 48rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}
+
 /* ---------- Figura: titular, frase, gràfic i taula ---------- */
 
 .figures {
@@ -250,6 +482,19 @@
 
 .figure .table-scroll {
   margin-inline: -1.25rem;
+}
+
+/* Dins d'un subquadre, la taula respecta el marge i no en tapa la vora. */
+.figures-inner .table-scroll {
+  margin-inline: 0;
+}
+
+.figures-inner .data-table tr > :first-child {
+  padding-left: 0;
+}
+
+.figures-inner .data-table tr > :last-child {
+  padding-right: 0;
 }
 
 /* En taules amples, la primera columna es queda a la vista. */
@@ -303,15 +548,6 @@
 .figures-inner {
   margin-bottom: 0;
   width: 100%;
-}
-
-.figures-inner > .figure {
-  padding: 0;
-  border: 0;
-}
-
-.figures-inner .table-scroll {
-  margin-inline: 0;
 }
 
 .form.hypothesis {

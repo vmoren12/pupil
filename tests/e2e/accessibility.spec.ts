@@ -91,6 +91,14 @@ async function populate(page: Page): Promise<Screen[]> {
   return [
     { name: 'inici', hash: '#/' },
     ...analysis('alumne', ['Resum', 'Evolució', 'Funcional', 'Seqüències', 'Acord']),
+    ...analysis('alumne', ['Seqüències']).map(({ act, ...screen }) => ({
+      ...screen,
+      name: 'mapa amb una conducta triada',
+      act: async (p: Page) => {
+        await act?.(p);
+        await p.locator('.map-node').first().click();
+      },
+    })),
     ...analysis('pati', ['Resum', 'Grup']),
     { name: 'informe', hash: '#/casos/exemple-alumne/informe' },
     {
@@ -159,8 +167,14 @@ async function violations(page: Page) {
   return found.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }
 
-for (const theme of ['light', 'dark'] as const) {
-  test(`cap error d’axe, tema ${theme}`, async ({ page }) => {
+// Cada tema es reparteix en dues proves que es poden passar alhora: juntes, miren totes les pantalles.
+for (const [theme, part] of [
+  ['light', 0],
+  ['light', 1],
+  ['dark', 0],
+  ['dark', 1],
+] as const) {
+  test(`cap error d’axe, tema ${theme}, part ${String(part + 1)} de 2`, async ({ page }) => {
     test.setTimeout(240_000);
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
     // El tema per defecte és el clar, sigui quin sigui el del sistema.
@@ -170,9 +184,14 @@ for (const theme of ['light', 'dark'] as const) {
       problems.push(...(await violations(page)).map((v) => `${name}: ${v}`));
     };
     await check('inici buit');
-    for (const screen of await populate(page)) {
+    const screens = await populate(page);
+    for (const screen of screens.filter((_, i) => i % 2 === part)) {
       await show(page, screen);
       await check(screen.name);
+    }
+    if (part === 0) {
+      expect(problems).toEqual([]);
+      return;
     }
     await open(page, '#/protocols/nou');
     await page.getByRole('combobox').click();
