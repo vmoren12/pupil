@@ -99,6 +99,14 @@ async function populate(page: Page): Promise<Screen[]> {
         await p.locator('.map-node').first().click();
       },
     })),
+    ...analysis('alumne', ['Seqüències']).map(({ act, ...screen }) => ({
+      ...screen,
+      name: 'mapa amb el detall minimitzat',
+      act: async (p: Page) => {
+        await act?.(p);
+        await p.getByRole('button', { name: 'Minimitzar el detall' }).click();
+      },
+    })),
     ...analysis('pati', ['Resum', 'Grup']),
     { name: 'informe', hash: '#/casos/exemple-alumne/informe' },
     {

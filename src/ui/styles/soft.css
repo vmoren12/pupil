@@ -17,15 +17,21 @@
   --radius-l: 1.375rem;
   --radius-m: 1rem;
 
-  /* Relleus: s'aixeca (raise) o s'enfonsa (press), en tres mides. */
-  --raise-s: 3px 3px 7px var(--sh-dark), -3px -3px 7px var(--sh-light);
-  --raise: 5px 5px 12px var(--sh-dark), -5px -5px 12px var(--sh-light);
-  --raise-l: 9px 9px 22px var(--sh-dark), -9px -9px 22px var(--sh-light);
+  /*
+   * Relleus: s'aixeca (raise) o s'enfonsa (press), en tres mides. El costat de la llum té dues
+   * capes: una de nítida, arran de la vora (glow), i una de difosa. Amb la difosa sola, es perdia.
+   */
+  --glow-s: -1px -1px 2px var(--sh-glow);
+  --glow: -2px -2px 3px var(--sh-glow);
+  --glow-l: -3px -3px 5px var(--sh-glow);
+  --raise-s: 3px 3px 7px var(--sh-dark), var(--glow-s), -3px -3px 7px var(--sh-light);
+  --raise: 5px 5px 12px var(--sh-dark), var(--glow), -5px -5px 12px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-dark), var(--glow-l), -9px -9px 20px var(--sh-light);
   --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
   --hover: rgb(0 0 0 / 3.5%);
   /* Cantell d'1 px dels elements en relleu: llum a dalt i a l'esquerra, ombra a baix i a la dreta. */
-  --rim-light: rgb(255 255 255 / 90%);
+  --rim-light: #ffffff;
   --rim-dark: rgb(0 0 0 / 9%);
   --rim: var(--rim-light) var(--rim-dark) var(--rim-dark) var(--rim-light);
   /* Cara dels botons en relleu: un color pla o un degradat (vegeu accents.css). */
@@ -41,6 +47,7 @@
   --line-button: #cdc6ca;
   --sh-dark: rgb(158 146 152 / 58%);
   --sh-light: rgb(255 255 255 / 92%);
+  --sh-glow: #ffffff;
   /* Sobre el gris mat, l'accent i el taronja d'avís s'enfosqueixen un punt per mantenir 4,5:1. */
   --accent: #a1354e;
   --accent-hover: #852b41;
@@ -62,8 +69,9 @@
   --line-button: #3c3639;
   --sh-dark: rgb(0 0 0 / 55%);
   --sh-light: rgb(255 255 255 / 6%);
+  --sh-glow: rgb(255 255 255 / 11%);
   --hover: rgb(255 255 255 / 4%);
-  --rim-light: rgb(255 255 255 / 13%);
+  --rim-light: rgb(255 255 255 / 22%);
   --rim-dark: rgb(0 0 0 / 45%);
   --groove: #1a1618;
   --float: 12px 12px 32px rgb(0 0 0 / 60%), -8px -8px 24px rgb(255 255 255 / 5%);
@@ -240,6 +248,11 @@
 }
 
 [data-look='soft'] .toast .icon-button:hover:not(:disabled) {
+  box-shadow: none;
+}
+
+/* El de plegar la fitxa del mapa sempre està desplegat o plegat: enfonsat, cridaria massa. */
+[data-look='soft'] .map-card header [aria-expanded='true']:not(:hover, :active) {
   box-shadow: none;
 }
 

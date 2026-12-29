@@ -261,6 +261,50 @@ test('el mapa de transicions es pot moure, triar i filtrar', async ({ page }) =>
   await expect(printed.getByRole('button')).toHaveCount(0);
 });
 
+test('el detall del mapa té mida fixa, es desplaça i es minimitza', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await loadExample(page);
+  await open(page, '#/analisi?cas=exemple-alumne');
+  const expert = page.getByRole('switch', { name: 'Mode expert' });
+  await page.locator('.switch', { has: expert }).click();
+  await tab(page, 'Seqüències');
+  const map = page.locator('[data-figure^="seq-diagram"]');
+  const card = map.getByRole('region', { name: 'Detall del mapa' });
+  const body = card.locator('.map-body');
+  const size = async (part = card) => {
+    const box = await part.boundingBox();
+    return [Math.round(box?.width ?? 0), Math.round(box?.height ?? 0)];
+  };
+
+  // Triar no en canvia la mida; el que no hi cap es desplaça, amb el títol a la vista.
+  const open0 = await size();
+  await map.locator('.map-node', { hasText: 'PT' }).click();
+  const title = card.getByRole('heading', { name: 'Parlar sense torn' });
+  await expect(title).toBeVisible();
+  expect(await size()).toEqual(open0);
+  await body.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect.poll(() => body.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+  await expect(title).toBeInViewport();
+
+  // Minimitzat, el mapa s'eixampla i es continua veient què hi ha triat.
+  const chart = map.locator('.map');
+  const [narrow = 0] = await size(chart);
+  await card.getByRole('button', { name: 'Minimitzar el detall' }).click();
+  await expect(body).toBeHidden();
+  await expect(title).toBeVisible();
+  expect((await size(chart))[0]).toBeGreaterThan(narrow + 150);
+  const show = card.getByRole('button', { name: 'Mostrar el detall' });
+  await expect(show).toBeFocused();
+  await show.press('Enter');
+  await expect(body).toBeVisible();
+  expect(await size()).toEqual(open0);
+
+  // Al mòbil no hi ha desplaçament dins de la fitxa: creix amb el contingut.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => body.evaluate((e) => e.scrollHeight - e.clientHeight)).toBe(0);
+});
+
 test('les figures triades surten a l’informe, i el que s’hi escriu es desa', async ({ page }) => {
   await loadExample(page);
   await open(page, '#/analisi?cas=exemple-alumne');

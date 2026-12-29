@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState, type ReactNode } from 'react';
+import { useContext, useId, useMemo, useState, type ReactNode } from 'react';
 import type { Dataset } from '../../analysis/dataset';
 import type { Cell, SequenceTable } from '../../analysis/sequential';
 import { max } from '../../analysis/stats';
@@ -53,6 +53,7 @@ function passes({ cell, probability }: Step, { kind, min }: MapView): boolean {
 export function DiagramFigure({ data, options, table, view }: Props & { view: MapView }) {
   const { report } = useContext(FigureContext);
   const [chosen, setChosen] = useState<Picked | null>(null);
+  const [folded, setFolded] = useState(false);
   const active = useMemo(
     () => activeCodes(data, table).filter(({ code }) => !view.hidden.includes(code.id)),
     [data, table, view.hidden],
@@ -136,7 +137,7 @@ export function DiagramFigure({ data, options, table, view }: Props & { view: Ma
       {report ? (
         <StateDiagram {...diagram} />
       ) : (
-        <div className="map-layout">
+        <div className="map-layout" data-folded={folded}>
           <StateDiagram {...diagram} picked={picked} onPick={setChosen} note={t('map.note')} />
           <MapCard
             data={data}
@@ -145,6 +146,8 @@ export function DiagramFigure({ data, options, table, view }: Props & { view: Ma
             drawn={drawn}
             picked={picked}
             onPick={setChosen}
+            folded={folded}
+            onFold={setFolded}
           />
         </div>
       )}
@@ -190,44 +193,81 @@ function StepRow({
   );
 }
 
-/** Fitxa del costat del mapa: el detall del que s'ha triat o, si no hi ha res, per on començar. */
-function MapCard({
-  data,
-  table,
-  steps,
-  drawn,
-  picked,
-  onPick,
-}: {
+interface DetailProps {
   data: Dataset;
   table: SequenceTable;
   steps: Step[];
   drawn: Step[];
   picked: Picked | null;
   onPick: (picked: Picked | null) => void;
-}) {
+}
+
+/**
+ * Fitxa del costat del mapa. La capçalera és sempre a la vista i el detall es desplaça a dins.
+ * Plegada, continua dient què hi ha triat.
+ */
+function MapCard({
+  folded,
+  onFold,
+  ...props
+}: DetailProps & { folded: boolean; onFold: (folded: boolean) => void }) {
+  const { data, picked, onPick } = props;
   const code = picked ? data.codes[picked.from] : undefined;
-  const close = (
-    <IconButton
-      icon="close"
-      label={t('map.clear')}
-      onClick={() => {
-        onPick(null);
-      }}
-    />
+  const id = useId();
+  return (
+    <section className="map-card" aria-label={t('map.card')}>
+      <header>
+        <h3>
+          {code && picked?.to === undefined && <Dot color={code.color} />}
+          {code ? (picked?.to === undefined ? code.name : t('map.step')) : t('map.detail')}
+        </h3>
+        {picked && !folded && (
+          <IconButton
+            icon="close"
+            label={t('map.clear')}
+            onClick={() => {
+              onPick(null);
+            }}
+          />
+        )}
+        <IconButton
+          icon="expand_more"
+          label={t(folded ? 'map.unfold' : 'map.fold')}
+          aria-expanded={!folded}
+          aria-controls={id}
+          onClick={() => {
+            onFold(!folded);
+          }}
+        />
+      </header>
+      {/* Amb la clau, cada tria nova comença per dalt. */}
+      <div
+        key={`${String(picked?.from)}-${String(picked?.to)}`}
+        id={id}
+        className="map-body"
+        hidden={folded}
+      >
+        <MapDetail {...props} />
+      </div>
+    </section>
   );
+}
+
+/** El detall del que s'ha triat o, si no hi ha res, per on començar. */
+function MapDetail({ data, table, steps, drawn, picked, onPick }: DetailProps) {
+  const code = picked ? data.codes[picked.from] : undefined;
 
   if (!picked || !code) {
     const strongest = [...drawn].sort((x, y) => y.probability - x.probability).slice(0, 5);
     return (
-      <section className="map-card" aria-label={t('map.card')}>
+      <>
         <p className="map-hint">
           <Icon name="touch_app" />
           <span>{t('map.hint')}</span>
         </p>
         {strongest.length > 0 && (
           <>
-            <h3>{t('map.strongest')}</h3>
+            <h4>{t('map.strongest')}</h4>
             <ul>
               {strongest.map((s) => (
                 <StepRow
@@ -250,7 +290,7 @@ function MapCard({
             </ul>
           </>
         )}
-      </section>
+      </>
     );
   }
 
@@ -265,11 +305,7 @@ function MapCard({
       [t('sequence.show.q'), orDash(cell.q, (v) => signed(v, 2))],
     ];
     return (
-      <section className="map-card" aria-label={t('map.card')}>
-        <header>
-          <h3>{t('map.step')}</h3>
-          {close}
-        </header>
+      <>
         <div className="map-ends">
           {[a, b].map(({ code: end, i }, k) => (
             <button
@@ -313,7 +349,7 @@ function MapCard({
             <span>{t('map.step.sparse')}</span>
           </p>
         )}
-      </section>
+      </>
     );
   }
 
@@ -325,14 +361,7 @@ function MapCard({
     .filter((s) => s.b.i === picked.from)
     .map((s) => ({ s, other: s.a, value: into ? s.cell.observed / into : 0 }));
   return (
-    <section className="map-card" aria-label={t('map.card')}>
-      <header>
-        <h3>
-          <Dot color={code.color} />
-          {code.name}
-        </h3>
-        {close}
-      </header>
+    <>
       <p className="map-tags">
         <span className="tag">{t(`code.valence.${code.valence}`)}</span>
       </p>
@@ -358,6 +387,6 @@ function MapCard({
           </ul>
         </div>
       ))}
-    </section>
+    </>
   );
 }

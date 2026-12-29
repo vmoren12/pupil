@@ -403,6 +403,12 @@ L'autor va donar la combinació exacta per al fons de l'estil suau (tema clar, c
 - **Transició triada amagada pels filtres.** Es dibuixa igualment mentre és triada, perquè la fitxa parli sempre d’una cosa que es veu.
 - **Identificador de la figura.** Porta els filtres i la disposició, però no el que és per defecte: els informes desats abans continuen sortint igual. Els cercles moguts a mà no s’hi desen.
 
+## Detall de mida fixa i més llum (1.10.0)
+
+- **Mida fixa.** La fitxa del mapa canviava d'alçada a cada tria i movia tot el que hi ha a sota. A l'ordinador fa sempre 30 rem, l'alçada del mapa, i només es desplaça el cos: el títol i els botons no es mouen. Cada tria nova comença per dalt. Al mòbil va sota el mapa i creix amb el contingut, perquè un desplaçament dins d'un altre és incòmode amb el dit.
+- **Minimitzada.** Triar una altra conducta no la torna a obrir: qui l'ha plegada vol el mapa gran. El títol sí que canvia, i així se sap què hi ha triat.
+- **La llum del relleu.** Era una sola ombra blanca i difosa, que sobre un fons clar gairebé no es veu. Ara n'hi ha dues: una de nítida arran de la vora (`--glow`) i la difosa de sempre. El fons clar baixa de #E4E2DC a #DEDBD4, i les targetes continuen en #EEEDE9.
+
 ## Per decidir
 
 1. **Domini propi.** Ara és a GitHub Pages. Si mai es canvia l'adreça, cada persona haurà de traspassar les dades amb una còpia de seguretat: les dades van lligades a l'adreça.

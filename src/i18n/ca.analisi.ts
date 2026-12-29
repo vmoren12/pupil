@@ -298,6 +298,9 @@ export const analysis = {
   'map.note':
     'Arrossega un cercle per moure’l, o el fons per desplaçar el mapa. Per ampliar, fes servir els botons o Ctrl i la roda del ratolí.',
   'map.card': 'Detall del mapa',
+  'map.detail': 'Detall',
+  'map.fold': 'Minimitzar el detall',
+  'map.unfold': 'Mostrar el detall',
   'map.clear': 'Treure la tria',
   'map.hint': 'Tria una conducta o una fletxa per veure’n el detall.',
   'map.strongest': 'Les més probables',

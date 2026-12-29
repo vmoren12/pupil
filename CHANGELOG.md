@@ -4,6 +4,17 @@ Els canvis de cada versió, del més recent al més antic. Segueix [Keep a Chang
 
 ## [Sense publicar]
 
+## [1.10.0] - 2026-12-29
+
+### Afegit
+
+- Mapa de transicions: el requadre del detall es pot minimitzar. A l’ordinador queda com una tira a la dreta i el mapa n’ocupa el lloc; al mòbil, com una sola línia. Minimitzat, continua dient quina conducta hi ha triada.
+
+### Canviat
+
+- A l’ordinador, el requadre del detall té sempre la mateixa mida. El que no hi cap es desplaça a dins, amb el títol sempre a la vista.
+- Estil suau: el costat de la llum dels elements en relleu, a dalt i a l’esquerra, és més nítid i intens, al tema clar i al fosc. Al clar, el fons és un punt més fosc.
+
 ## [1.9.0] - 2026-12-29
 
 ### Afegit

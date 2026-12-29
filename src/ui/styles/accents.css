@@ -49,23 +49,23 @@
 /*
  * Paleta de fons de l'autor (1.7.2): paper clar i neutre, ombres sòlides i botons amb degradat.
  * Des de la 1.9.0, les targetes conserven el seu #EEEDE9, però el fons de darrere és un punt més
- * fosc i les ombres més intenses: amb el fons igual, la llum blanca no es veia i les vores es perdien.
+ * fosc i les ombres més intenses: amb el fons igual, la llum blanca no es veia i les vores es perdien. La 1.10.0 el baixa un punt més.
  */
 :root[data-accent][data-look='soft'][data-theme='light'] {
-  --canvas: #e4e2dc;
+  --canvas: #dedbd4;
   --surface: #eeede9;
-  --fill: #dfdcd5;
-  --line: #d6d2ca;
-  --line-button: #c4bfb5;
-  --groove: #d8d5cd;
+  --fill: #dcd9d1;
+  --line: #d2cec5;
+  --line-button: #c0bbb0;
+  --groove: #d2cfc6;
   /* Il·luminació superior, ombra exterior, ombra interior i ombra profunda. */
   --sh-light: #ffffff;
-  --sh-dark: #bab4a9;
-  --sh-in: #bcb6ab;
-  --sh-deep: #b0a99d;
+  --sh-dark: #b4aea2;
+  --sh-in: #b6b0a4;
+  --sh-deep: #aaa396;
   --press-s: inset 2px 2px 4px var(--sh-in), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-in), inset -3px -3px 7px var(--sh-light);
-  --raise-l: 9px 9px 22px var(--sh-deep), -9px -9px 22px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-deep), var(--glow-l), -9px -9px 20px var(--sh-light);
   --float: 12px 12px 32px var(--sh-deep), -10px -10px 28px var(--sh-light);
   --button-face: linear-gradient(145deg, #fbfaf8, #e9e7e2);
 }
@@ -78,7 +78,7 @@
   --sh-light: rgb(255 255 255 / 92%);
   --press-s: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
   --press: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
-  --raise-l: 9px 9px 22px var(--sh-dark), -9px -9px 22px var(--sh-light);
+  --raise-l: 9px 9px 22px var(--sh-dark), var(--glow-l), -9px -9px 20px var(--sh-light);
   --button-face: var(--surface);
   --canvas: #eeebe5;
   --surface: #eeebe5;
@@ -98,7 +98,8 @@
   --line-button: #4a463f;
   --groove: #141311;
   --sh-dark: rgb(0 0 0 / 68%);
-  --sh-light: rgb(255 255 255 / 7.5%);
+  --sh-light: rgb(255 255 255 / 8%);
+  --sh-glow: rgb(255 255 255 / 14%);
 }
 
 /* ---------- Violeta ---------- */

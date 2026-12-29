@@ -88,6 +88,7 @@ Cada figura té un botó amb l’explicació, una taula amb les xifres i l’opc
 A **Seqüències**, el mapa dibuixa quina conducta porta a quina altra.
 
 - **Triar:** toca un cercle per veure què ve després i què hi havia abans, o una fletxa per veure’n les xifres. La resta del mapa s’esvaeix.
+- **Minimitzar el detall:** la fletxa del requadre del detall el plega i deixa més lloc al mapa. Si el detall és llarg, a l’ordinador es desplaça dins del requadre.
 - **Moure:** arrossega els cercles per recol·locar-los i el fons per desplaçar el mapa. Els botons de dalt amplien, redueixen i ho tornen tot a lloc. Amb el teclat, les fletxes mouen el cercle que té el focus.
 - **Filtrar:** tria quines transicions es dibuixen, a partir de quina probabilitat i amb quines conductes. Els filtres no canvien els càlculs.
 - **Disposició:** **Rodona** les posa en cercle; **Xarxa** acosta les que s’encadenen.
