@@ -30,7 +30,7 @@ jobs:
       # Les proves al navegador fan servir el Google Chrome que ja porta la màquina.
       - run: npm run e2e
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: resultats-e2e
           path: test-results/
